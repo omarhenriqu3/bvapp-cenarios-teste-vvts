@@ -1,0 +1,133 @@
+Commit sob teste: c983d8b783853a615ee836a1fadb5a3d000801c7
+$ uv run python tools/testar_local.py --browser chrome
+Usinas e perfis de demonstração disponíveis.
+Executando testes funcionais com chrome (headless=true, timeout=10s) em http://127.0.0.1:54685
+test_a1_inversor_sem_classificacao (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_a1_inversor_sem_classificacao)
+Só coleta quando o inventário confirma que o inversor está ativo. ... ok
+test_a2_nenhum_inversor_ativo (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_a2_nenhum_inversor_ativo)
+Um inversor inativo permanece sem leituras e sem tentativas. ... ok
+test_fp_coletar_inversores_ativos (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_fp_coletar_inversores_ativos)
+Consulta dois ciclos automáticos para todos os inversores ativos. ... ok
+test_rn1_respeitar_intervalo (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_rn1_respeitar_intervalo)
+Verifica 15 minutos entre as coletas sem ação de coleta na interface. ... ok
+test_a1_associacao_indefinida (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_a1_associacao_indefinida)
+Rejeita uma leitura que a fonte identifica como sendo de outro inversor. ... ok
+test_a2_precisao_timestamp (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_a2_precisao_timestamp)
+Exibe a hora de coleta em UTC-03:00 com precisão de um segundo. ... ok
+test_a3_analise (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_a3_analise)
+Consulta leituras pela identificação do inversor, separadas por usina. ... ok
+test_fp_registrar_leitura (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_fp_registrar_leitura)
+Confere data, hora e associação à usina e ao inversor na consulta. ... ok
+test_rn1_associar_timestamp (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_rn1_associar_timestamp)
+Confere o timestamp de referência no mesmo registro que identifica o inversor. ... ok
+test_rn2_armazenar_leitura (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_rn2_armazenar_leitura)
+Confere que o valor coletado continua disponível em nova requisição. ... ok
+test_a1_rf_nao_disponivel (specs.tests.test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.UC003FunctionalTest.test_a1_rf_nao_disponivel)
+Confere a política configurável adotada para a demonstração. ... ok
+test_a2_tentativas_esgotadas (specs.tests.test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.UC003FunctionalTest.test_a2_tentativas_esgotadas)
+Mostra o inversor offline e a falha de coleta nas duas consultas. ... ok
+test_fp_registrar_falha_e_reagendar (specs.tests.test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.UC003FunctionalTest.test_fp_registrar_falha_e_reagendar)
+Verifica que o timeout da fonte é registrado e uma nova tentativa coleta o valor. ... ok
+test_rn1_politica_de_retentativa (specs.tests.test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.UC003FunctionalTest.test_rn1_politica_de_retentativa)
+Compara o reagendamento com o intervalo parametrizado do ambiente didático. ... ok
+test_a1_indisponibilidade_indefinida (specs.tests.test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.UC004FunctionalTest.test_a1_indisponibilidade_indefinida)
+Considera a indisponibilidade uma falha de resposta da fonte. ... ok
+test_a2_varios_indisponiveis (specs.tests.test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.UC004FunctionalTest.test_a2_varios_indisponiveis)
+Duas falhas de comunicação não impedem a leitura de um terceiro inversor. ... ok
+test_fp_continuar_coleta (specs.tests.test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.UC004FunctionalTest.test_fp_continuar_coleta)
+Consulta o sucesso de INV-02 no mesmo ciclo em que INV-01 está indisponível. ... ok
+test_rn1_isolar_coletas (specs.tests.test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.UC004FunctionalTest.test_rn1_isolar_coletas)
+Confere que a falha registrada para um inversor não afeta o outro. ... ok
+test_a1_falhar_se_fora_do_prazo (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_a1_falhar_se_fora_do_prazo)
+O teste falha se a consulta não encontrar a leitura dentro do prazo de 60 segundos. ... ok
+test_a2_consultar_antes_da_conclusao (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_a2_consultar_antes_da_conclusao)
+Antes da primeira coleta bem-sucedida, a consulta fica vazia. ... ok
+test_fp_consultar_apos_conclusao (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_fp_consultar_apos_conclusao)
+Consulta a leitura após a conclusão do ciclo e valida a associação. ... ok
+test_rn1_disponibilizar_em_um_minuto (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_rn1_disponibilizar_em_um_minuto)
+Calcula o tempo entre a conclusão registrada e a disponibilidade observada. ... ok
+test_a1_campos_e_unidades (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a1_campos_e_unidades)
+Salva zero e centavos nos campos obrigatórios sem exigir anexo. ... ok
+test_a1_preencher_exemplo_de_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a1_preencher_exemplo_de_fatura)
+Abre o cadastro com um exemplo editável e um período livre, sem salvar a ficha. ... ok
+test_a2_prazo_historico (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a2_prazo_historico)
+Mostra a fatura no histórico em até cinco segundos após salvar. ... ok
+test_a3_anexo_pdf (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a3_anexo_pdf)
+Rejeita texto disfarçado de PDF e salva um PDF válido no histórico. ... ok
+test_fp_cadastrar_consultar_editar_excluir_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_fp_cadastrar_consultar_editar_excluir_fatura)
+Executa cadastro, consulta, atualização e exclusão lógica com os perfis prescritos. ... ok
+test_rn1_salvar_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_rn1_salvar_fatura)
+Salva todos os dados da fatura informados pelo Tesoureiro. ... ok
+test_rn2_listar_fatura_apos_salvar (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_rn2_listar_fatura_apos_salvar)
+Confere que a resposta de salvamento já conduz ao histórico com a nova fatura. ... ok
+test_a1_rejeitar_valor_invalido (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_a1_rejeitar_valor_invalido)
+Rejeita valor negativo ou com mais de duas casas decimais. ... ok
+test_a2_aceitar_formulario_completo (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_a2_aceitar_formulario_completo)
+Aceita os campos preenchidos com dados válidos no recorte didático. ... ok
+test_fp_rejeitar_campo_obrigatorio_ausente (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_fp_rejeitar_campo_obrigatorio_ausente)
+Envia a fatura sem energia injetada e verifica mensagem e ausência no histórico. ... ok
+test_rn1_validar_campos_antes_de_salvar (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_rn1_validar_campos_antes_de_salvar)
+Verifica obrigatoriedade e valor inválido antes de qualquer persistência. ... ok
+test_a1_repetir_usina_e_periodo (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_a1_repetir_usina_e_periodo)
+Repete usina e mês/ano com outro valor e verifica a rejeição. ... ok
+test_a2_fatura_excluida_logicamente (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_a2_fatura_excluida_logicamente)
+A exclusão retira a fatura do histórico e conserva a chave de unicidade. ... ok
+test_a3_fatura_substituida (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_a3_fatura_substituida)
+Uma correção altera o registro existente e conserva um único item no histórico. ... ok
+test_fp_bloquear_cadastro_duplicado (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_fp_bloquear_cadastro_duplicado)
+Prepara a fatura existente e confirma que duplicá-la mantém um único registro. ... ok
+test_rn1_garantir_unicidade_por_usina_e_periodo (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_rn1_garantir_unicidade_por_usina_e_periodo)
+Confere que mudar os valores não contorna a unicidade por usina e período. ... ok
+test_a1_bloquear_gestor (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a1_bloquear_gestor)
+Bloqueia acesso direto do Gestor ao cadastro. ... ok
+test_a2_bloquear_operador_de_usina (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a2_bloquear_operador_de_usina)
+Bloqueia acesso direto do Operador ao cadastro. ... ok
+test_a3_bloquear_tecnico_de_manutencao (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a3_bloquear_tecnico_de_manutencao)
+Bloqueia acesso direto do Técnico ao cadastro. ... ok
+test_fp_permitir_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_fp_permitir_tesoureiro)
+Permite ao Tesoureiro autenticado abrir o formulário de cadastro. ... ok
+test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro)
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774. ... ok
+test_a1_dados_incompletos (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_a1_dados_incompletos)
+Uma ocorrência incompleta gera diagnóstico, sem entrar na listagem. ... ok
+test_a2_severidade (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_a2_severidade)
+Exibe a severidade e o tipo informados pela fonte. ... ok
+test_a3_sobreposicao_dos_criterios (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_a3_sobreposicao_dos_criterios)
+Captura e persistência mantêm uma ocorrência após duas coletas do mesmo feed. ... ok
+test_fp_capturar_evento_emitido (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_fp_capturar_evento_emitido)
+Emite um evento pela fonte e consulta o registro obtido automaticamente. ... ok
+test_rn1_capturar_sem_acao_manual (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_rn1_capturar_sem_acao_manual)
+Confere que o coletor registra o evento sem comando de coleta pela interface. ... ok
+test_rn2_exibir_dados_do_evento (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_rn2_exibir_dados_do_evento)
+Compara os seis campos exibidos com os dados da ocorrência e do inversor. ... ok
+test_rn3_persistir_evento (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_rn3_persistir_evento)
+Confere a persistência do evento em nova consulta à aplicação. ... ok
+test_a1_distinguir_horarios (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_a1_distinguir_horarios)
+Confere os dois horários para eventos de mesmo tipo e descrição. ... ok
+test_a2_mesmo_timestamp (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_a2_mesmo_timestamp)
+Descarta uma ocorrência idêntica no mesmo segundo. ... ok
+test_a3_timestamps_proximos (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_a3_timestamps_proximos)
+Descarta a duplicata aos 59 s e preserva a ocorrência aos 60 s. ... ok
+test_fp_manter_ocorrencias_distintas (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_fp_manter_ocorrencias_distintas)
+Consulta os dois eventos semelhantes emitidos em horários diferentes. ... ok
+test_rn1_verificar_ocorrencia_antes_do_descarte (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_rn1_verificar_ocorrencia_antes_do_descarte)
+Verifica que a comparação considera o momento de ocorrência. ... ok
+test_a1_falha_na_validacao_previa (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_a1_falha_na_validacao_previa)
+Registra inversor, data e motivo sem iniciar a consulta ao feed. ... ok
+test_a2_registrar_falha_durante_coleta (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_a2_registrar_falha_durante_coleta)
+Registra falha na etapa de eventos mesmo após a sondagem bem-sucedida. ... ok
+test_a3_timeout_da_comunicacao (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_a3_timeout_da_comunicacao)
+Registra o timeout da sondagem e adia a coleta para o próximo ciclo. ... ok
+test_fp_validar_comunicacao_e_registrar_falha (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_fp_validar_comunicacao_e_registrar_falha)
+Observa uma coleta bem-sucedida e outra com falha após a validação. ... ok
+test_rn1_sondar_antes_de_coletar (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_rn1_sondar_antes_de_coletar)
+Confere a ordem registrada de validação e início da coleta de eventos. ... ok
+test_rn2_registrar_falha_de_comunicacao (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_rn2_registrar_falha_de_comunicacao)
+Confere a falha de comunicação associada a INV-03 na consulta de tentativas. ... ok
+
+----------------------------------------------------------------------
+Ran 61 tests in 111.541s
+
+OK
+
+Código de saída: 0

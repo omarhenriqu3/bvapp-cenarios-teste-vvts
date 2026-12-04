@@ -38,3 +38,13 @@ Os logs originais permanecem acima para mostrar a evolução desde a especifica�
 | Cenários de demonstração | `db2ace3` | Treze cenários passam a usar regras explícitas. UC006 também verifica o preenchimento automático e a sugestão de um mês livre. |
 | RED | `db2ace3` | [Chrome](demo-red.log). A ficha ainda estava vazia, a fonte podia informar um inversor incorreto e o aviso de consulta vazia ainda não tinha identificação para o teste. |
 | GREEN | `604fbad` | [Chrome](demo-green-chrome.log), [Firefox](demo-green-firefox.log) e [unittest](demo-unitarios.log). |
+
+## Adequação do CRUD à entrega em JSON
+
+| Etapa | Revisão executada | Evidência |
+|---|---|---|
+| Escrita dos testes | `eb3d0f8` | UC006 verifica o conteúdo do JSON depois de cadastrar, editar e excluir pela interface. A suíte unitária especifica persistência, consulta, edição, exclusão, concorrência e preservação de um arquivo inválido. |
+| RED | `eb3d0f8` | [Selenium](json-red-funcional.log) registrou a ausência do JSON após salvar pela interface. [unittest](json-red-unitarios.log) registrou que o armazenamento JSON ainda precisava ser implementado. |
+| GREEN | `7b8bd1e` | [21 funcionais do módulo de faturas](json-green-funcional.log) e [18 unitários](json-green-unitarios.log). |
+| REFACTOR | `c983d8b` | Consulta da fatura ativa reaproveitada. As leituras usam a mesma trava das escritas para manter a troca do arquivo estável também no Windows. |
+| Reexecução da suíte | `c983d8b` | [Chrome](json-refactor-chrome.log), [Firefox](json-refactor-firefox.log) e [unittest](json-refactor-unitarios.log). |

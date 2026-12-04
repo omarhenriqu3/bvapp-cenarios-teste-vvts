@@ -11,7 +11,7 @@ A [versão 1.0 dos requisitos](requisitos-v1.md) define as regras usadas no prot
 | Medição | Resposta ausente, inválida ou atribuída a outro inversor gera tentativa com falha. Os outros inversores continuam no mesmo ciclo. |
 | Retentativas | O timeout de coleta é de 30 segundos. Na demonstração, o sistema faz até 2 novas tentativas, com intervalo de 60 segundos. Quantidade e intervalo são decisões configuráveis enquanto faltar o texto da RF-4.1.03. |
 | Consulta | O histórico filtra pelo identificador do inversor. Antes da primeira leitura válida, aparece «Nenhum registro encontrado». As leituras já salvas continuam visíveis. |
-| Correção e exclusão de fatura | Corrigir usa a edição da fatura existente. A exclusão lógica retira a fatura do histórico padrão e conserva a chave usina e período. |
+| Correção e exclusão de fatura | Corrigir usa a edição da fatura existente. A exclusão lógica retira a fatura do histórico padrão e conserva a chave usina e período no arquivo JSON. |
 | Eventos | Uma ocorrência incompleta fica fora da lista e gera diagnóstico. A mesma ocorrência permanece como um único registro após nova coleta. A janela de duplicidade é inferior a 60 segundos. |
 | Sondagem | O protótipo usa o mesmo timeout de 30 segundos para a sondagem HTTP. Uma falha é registrada e a próxima sondagem acontece no próximo ciclo. |
 

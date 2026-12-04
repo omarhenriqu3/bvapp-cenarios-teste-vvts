@@ -6,6 +6,8 @@
 
 Aplicação Django com dashboard de inversores, medições de potência e energia, eventos com severidade e faturas de injeção mensal. O coletor registra medições e eventos a cada 15 minutos. A área de faturas permite consulta histórica, cadastro com PDF opcional, edição e exclusão lógica nos perfis correspondentes.
 
+As quatro operações de faturas usam o arquivo local `faturas.json`, criado na primeira gravação. O SQLite embutido do Django mantém os usuários, as usinas e a telemetria.
+
 ## Executar a aplicação
 
 É necessário Python 3.11+ e `uv`. No Windows, use Git Bash para o script `.sh`. O Django pode ser iniciado pelo PowerShell.
@@ -20,7 +22,7 @@ uv run python manage.py runserver 127.0.0.1:8000
 
 No PowerShell, defina a senha com `$env:BVAPP_DEMO_PASSWORD = Read-Host 'Senha de demonstração'`, digite a senha quando for solicitada e continue com `preparar_demo`. Se a porta 8000 estiver indisponível, inicie com `uv run python manage.py runserver 127.0.0.1:8001 --noreload` e acesse [http://127.0.0.1:8001/entrar/](http://127.0.0.1:8001/entrar/).
 
-Ao atualizar uma instalação, faça uma cópia do seu `db.sqlite3` para a pasta do projeto atualizado, depois de encerrar o servidor e o coletor antigos. Execute `uv sync` e `uv run python manage.py migrate` na nova pasta. As contas e faturas existentes são mantidas.
+Ao atualizar uma instalação, encerre o servidor e o coletor antigos. Copie o `db.sqlite3` para a pasta nova e rode `uv sync` e `uv run python manage.py migrate`. Se a versão anterior tinha faturas no SQLite, rode `uv run python manage.py importar_faturas_legadas` **antes do primeiro cadastro** para copiá-las a um JSON vazio. Se a versão anterior já usava JSON, copie também o `faturas.json` existente.
 
 Acesse [http://localhost:8000](http://localhost:8000). Para entrar, use a senha definida com um dos usuários `tesoureiro`, `gestor`, `operador` ou `tecnico`. O comando de demonstração mantém as senhas de contas já existentes.
 
@@ -41,7 +43,7 @@ O coletor busca a primeira amostra ao encontrar um inversor ativo e usa o relóg
 
 Instale Firefox ou Chrome. O Selenium Manager normalmente resolve o driver na primeira execução. Se já estiver instalado, deixe o executável do driver no `PATH`. Para Chrome fora do local padrão, use `SELENIUM_CHROME_BINARY`.
 
-Este comando inicia uma base SQLite descartável, cria os quatro perfis, sobe o Django e executa um coletor real contra uma fonte isolada. Use-o para repetir a suíte sem interferir na demonstração anterior.
+Este comando inicia um SQLite e um JSON descartáveis, cria os quatro perfis, sobe o Django e executa um coletor real contra uma fonte isolada. Use-o para repetir a suíte sem interferir na demonstração anterior.
 
 ```bash
 uv run python tools/testar_local.py --browser chrome
@@ -65,6 +67,7 @@ O script Bash abaixo roda contra um ambiente de testes já preparado. Os testes 
 | `SELENIUM_HEADLESS` | `true` | Execução sem janela |
 | `SELENIUM_TIMEOUT` | `10` | Espera padrão em segundos |
 | `BVAPP_FAKER_SEED` | Aleatória | Semente opcional em base nova |
+| `BVAPP_INVOICE_FILE` | `faturas.json` na raiz | Caminho do armazenamento de faturas |
 | `BVAPP_SIMULATOR_URL` | `http://127.0.0.1:8765` | Fonte HTTP dos inversores |
 
 ## Testes unitários · unittest
@@ -81,3 +84,9 @@ uv run python -m unittest discover -s unit_tests -v
 - [Rastreabilidade dos 18 CAs](docs/rastreabilidade.md) e [dúvidas para os stakeholders](docs/duvidas_stakeholders.md).
 - [Evidências RED, GREEN e REFACTOR](docs/evidencias/README.md). Use `git log --reverse --oneline` na pasta do projeto para consultar os commits.
 - Referências de implementação do professor. [Aula 06B](https://github.com/maxwellamaral/aula-eng-testes/tree/368bfe6ca28d0e84cac585e63152d5f3f1c9f057/docs/06b-automacao-testes-funcionais), [UC001 — Manter produtos](https://github.com/maxwellamaral/maxwellamaral.github.io/blob/2d2eccd66cf3e9c255c9c422182eaad39f079126/specs/tests/products/test_UCS001_manter_produtos.py) e [run_tests.sh do SCGP](https://github.com/maxwellamaral/maxwellamaral.github.io/blob/2d2eccd66cf3e9c255c9c422182eaad39f079126/specs/tests/run_tests.sh).
+
+## Apresentação e entrega
+
+Inicie o Django, entre como Tesoureiro e abra **Faturas → Cadastrar fatura**. Salve o exemplo, consulte o histórico e edite o valor da fatura. Entre como Gestor e exclua o registro com um motivo. Abra o `faturas.json` local para conferir a alteração e a marca da exclusão. As evidências dos testes funcional e unitário e o histórico de commits estão na [pasta de evidências](docs/evidencias/README.md).
+
+Para entregar, publique a pasta do projeto em um repositório Git acessível ao professor e envie o link. O diretório já contém o histórico de commits. Preserve esse histórico ao configurar o remoto e enviar a branch `main`. Os arquivos de dados locais estão ignorados pelo Git.
