@@ -45,7 +45,8 @@ class InvoiceStore:
         self.path = Path(path)
 
     def list(self, *, period=None, include_deleted=False):
-        records = self._read()
+        with self._lock():
+            records = self._read()
         return sorted(
             (record for record in records
              if (include_deleted or record.deleted_at is None) and (period is None or record.period == period)),
@@ -53,10 +54,9 @@ class InvoiceStore:
         )
 
     def get(self, pk):
-        for record in self._read():
-            if record.pk == pk and record.deleted_at is None:
-                return record
-        raise InvoiceNotFound(pk)
+        with self._lock():
+            records = self._read()
+        return records[self._active_index(records, pk)]
 
     def create(self, **values):
         with self._lock():
@@ -70,14 +70,12 @@ class InvoiceStore:
     def update(self, pk, **values):
         with self._lock():
             records = self._read()
-            for index, current in enumerate(records):
-                if current.pk == pk and current.deleted_at is None:
-                    invoice = replace(current, **values)
-                    self._check_unique(records, invoice)
-                    records[index] = invoice
-                    self._write(records)
-                    return invoice
-            raise InvoiceNotFound(pk)
+            index = self._active_index(records, pk)
+            invoice = replace(records[index], **values)
+            self._check_unique(records, invoice)
+            records[index] = invoice
+            self._write(records)
+            return invoice
 
     def delete(self, pk, *, deleted_at, reason):
         return self.update(pk, deleted_at=deleted_at, deletion_reason=reason)
@@ -93,6 +91,13 @@ class InvoiceStore:
     def _lock(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         return FileLock(f"{self.path}.lock")
+
+    @staticmethod
+    def _active_index(records, pk):
+        for index, record in enumerate(records):
+            if record.pk == pk and record.deleted_at is None:
+                return index
+        raise InvoiceNotFound(pk)
 
     @staticmethod
     def _check_unique(records, invoice):

@@ -1,4 +1,4 @@
-"""Executa a suíte funcional com servidor, SQLite e fonte locais descartáveis."""
+"""Executa a suíte funcional com servidor, SQLite, JSON e fonte locais descartáveis."""
 import os
 import socket
 import subprocess
