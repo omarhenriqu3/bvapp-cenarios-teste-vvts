@@ -1,16 +1,17 @@
 from io import BytesIO
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.db import IntegrityError, transaction
-from django.db.models import Exists, OuterRef, Q, Subquery
+from django.db.models import OuterRef, Q, Subquery
 from django.http import FileResponse, Http404
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from bvapp.forms import InvoiceDeletionForm, InvoiceForm, invoice_example_initial
-from bvapp.models import Attempt, Event, Inverter, Invoice, Reading
+from bvapp.invoice_store import INVOICE_NUMERIC_FIELDS, DuplicateInvoice, InvoiceNotFound, InvoiceStore
+from bvapp.models import Attempt, Event, Inverter, Reading
 from bvapp.rules import may_delete_invoice, may_write_invoice, measurement_timestamp, parse_period
 
 
@@ -29,22 +30,17 @@ def denied(request):
 @login_required
 def invoices(request):
     period = request.GET.get("period", "").strip()
-    queryset = (
-        Invoice.objects.select_related("plant")
-        .defer("pdf_file")
-        .filter(deleted_at__isnull=True)
-        .annotate(has_pdf=Exists(Invoice.objects.filter(pk=OuterRef("pk"), pdf_file__isnull=False)))
-    )
     error = ""
-    if period:
-        try:
-            queryset = queryset.filter(period=parse_period(period))
-        except ValueError as exc:
-            queryset = queryset.none()
-            error = str(exc)
+    try:
+        normalized = parse_period(period) if period else None
+    except ValueError as exc:
+        records = []
+        error = str(exc)
+    else:
+        records = InvoiceStore(settings.BVAPP_INVOICE_FILE).list(period=normalized)
     groups = roles(request)
     return render(request, "bvapp/invoices.html", {
-        "invoices": queryset,
+        "invoices": records,
         "period": period,
         "filter_error": error,
         "may_write": may_write_invoice(groups),
@@ -65,43 +61,61 @@ def invoice_create(request):
 def invoice_edit(request, pk):
     if not may_write_invoice(roles(request)):
         return denied(request)
-    invoice = get_object_or_404(Invoice, pk=pk, deleted_at__isnull=True)
+    invoice = find_invoice(pk)
     return invoice_form(request, invoice)
+
+
+def find_invoice(pk):
+    try:
+        return InvoiceStore(settings.BVAPP_INVOICE_FILE).get(pk)
+    except InvoiceNotFound as error:
+        raise Http404("Fatura não encontrada.") from error
 
 
 def invoice_form(request, invoice=None):
     creating = invoice is None
-    initial = invoice_example_initial() if creating and request.method == "GET" else {}
+    suggested = creating and request.method == "GET"
+    if suggested:
+        initial = invoice_example_initial()
+    elif invoice:
+        initial = {
+            "plant": invoice.plant_id,
+            "period": invoice.period.isoformat()[:7],
+            **{field: getattr(invoice, field) for field in INVOICE_NUMERIC_FIELDS},
+        }
+    else:
+        initial = {}
     form = InvoiceForm(
         request.POST if request.method == "POST" else None,
         request.FILES if request.method == "POST" else None,
-        instance=invoice,
         initial=initial,
     )
     if request.method == "POST" and form.is_valid():
-        values = {field: form.cleaned_data[field] for field in InvoiceForm.Meta.fields}
+        plant = form.cleaned_data["plant"]
+        values = {
+            "plant_id": plant.pk,
+            "plant": plant.name,
+            "period": form.cleaned_data["period"],
+            **{field: form.cleaned_data[field] for field in INVOICE_NUMERIC_FIELDS},
+        }
         if attachment := form.cleaned_data["pdf_file"]:
             values["pdf_file"] = attachment.read()
+        store = InvoiceStore(settings.BVAPP_INVOICE_FILE)
         try:
-            with transaction.atomic():
-                if creating:
-                    Invoice.objects.create(**values)
-                else:
-                    if not Invoice.objects.filter(pk=invoice.pk, deleted_at__isnull=True).update(**values):
-                        raise Http404("Fatura já excluída.")
-        except IntegrityError:
-            conflicting = Invoice.objects.filter(
-                plant=values["plant"], period=values["period"],
-            ).exclude(pk=invoice.pk if invoice else None)
-            if not conflicting.exists():
-                raise
-            form.add_error("period", "Já existe uma fatura para essa usina e período.")
+            if creating:
+                store.create(**values)
+            else:
+                store.update(invoice.pk, **values)
+        except DuplicateInvoice as error:
+            form.add_error("period", str(error))
+        except InvoiceNotFound as error:
+            raise Http404("Fatura já excluída.") from error
         else:
             messages.success(request, "Fatura cadastrada." if creating else "Fatura atualizada.")
             return redirect("invoices")
     title = "Cadastrar fatura" if creating else "Editar fatura"
     return render(request, "bvapp/invoice_form.html", {
-        "form": form, "title": title, "show_example": bool(initial),
+        "form": form, "title": title, "show_example": suggested and bool(initial),
     })
 
 
@@ -110,13 +124,15 @@ def invoice_form(request, invoice=None):
 def invoice_delete(request, pk):
     if not may_delete_invoice(roles(request)):
         return denied(request)
-    invoice = get_object_or_404(Invoice, pk=pk, deleted_at__isnull=True)
+    invoice = find_invoice(pk)
     form = InvoiceDeletionForm(request.POST if request.method == "POST" else None)
     if request.method == "POST" and form.is_valid():
-        if not Invoice.objects.filter(pk=pk, deleted_at__isnull=True).update(
-            deleted_at=timezone.now(), deletion_reason=form.cleaned_data["reason"],
-        ):
-            raise Http404("Fatura já excluída.")
+        try:
+            InvoiceStore(settings.BVAPP_INVOICE_FILE).delete(
+                pk, deleted_at=timezone.now(), reason=form.cleaned_data["reason"],
+            )
+        except InvoiceNotFound as error:
+            raise Http404("Fatura já excluída.") from error
         messages.success(request, "Fatura excluída.")
         return redirect("invoices")
     return render(request, "bvapp/invoice_delete.html", {"invoice": invoice, "form": form})
@@ -124,7 +140,9 @@ def invoice_delete(request, pk):
 
 @login_required
 def invoice_pdf(request, pk):
-    invoice = get_object_or_404(Invoice, pk=pk, deleted_at__isnull=True, pdf_file__isnull=False)
+    invoice = find_invoice(pk)
+    if not invoice.has_pdf:
+        raise Http404("Fatura sem PDF.")
     return FileResponse(
         BytesIO(invoice.pdf_file), as_attachment=True,
         filename=f"fatura-{invoice.pk}.pdf", content_type="application/pdf",

@@ -11,24 +11,6 @@ class Plant(models.Model):
         return self.name
 
 
-class Invoice(models.Model):
-    plant = models.ForeignKey(Plant, on_delete=models.PROTECT)
-    period = models.DateField()
-    injected = models.DecimalField(max_digits=12, decimal_places=2)
-    consumed = models.DecimalField(max_digits=12, decimal_places=2)
-    credits = models.DecimalField(max_digits=12, decimal_places=2)
-    amount = models.DecimalField(max_digits=12, decimal_places=2)
-    deleted_at = models.DateTimeField(null=True, blank=True)
-    deletion_reason = models.CharField(max_length=500, blank=True)
-    pdf_file = models.BinaryField(null=True, blank=True)
-
-    class Meta:
-        ordering = ("-period", "plant__name")
-        constraints = [
-            models.UniqueConstraint(fields=("plant", "period"), name="invoice_plant_period_unique"),
-        ]
-
-
 class Inverter(models.Model):
     code = models.CharField(max_length=100, unique=True)
     plant = models.ForeignKey(Plant, on_delete=models.PROTECT)

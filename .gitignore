@@ -2,3 +2,7 @@ __pycache__/
 *.py[cod]
 .venv/
 db.sqlite3*
+
+faturas.json
+faturas.json.lock
+.faturas-*

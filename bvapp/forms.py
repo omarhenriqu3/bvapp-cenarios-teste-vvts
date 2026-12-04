@@ -1,11 +1,14 @@
 from datetime import timedelta
+from decimal import Decimal
 
 from django import forms
+from django.conf import settings
 from django.utils import timezone
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
-from bvapp.models import Invoice, Plant
+from bvapp.invoice_store import INVOICE_NUMERIC_FIELDS, InvoiceStore
+from bvapp.models import Plant
 from bvapp.rules import parse_period, validate_nonnegative
 
 
@@ -15,7 +18,8 @@ def invoice_example_initial():
         return {}
     day = timedelta(days=1)
     candidate = (timezone.localdate().replace(day=1) - day).replace(day=1)
-    occupied = set(Invoice.objects.filter(plant=plant, period__lte=candidate).values_list("period", flat=True))
+    occupied = {invoice.period for invoice in InvoiceStore(settings.BVAPP_INVOICE_FILE).list(include_deleted=True)
+                if invoice.plant_id == plant.pk}
     while candidate in occupied:
         if candidate.year == 1 and candidate.month == 1:
             return {}
@@ -31,38 +35,36 @@ def invoice_example_initial():
     }
 
 
-class InvoiceForm(forms.ModelForm):
+def invoice_number(label):
+    return forms.DecimalField(
+        label=label,
+        max_digits=12,
+        decimal_places=2,
+        error_messages={"required": "Campo obrigatório."},
+    )
+
+
+class InvoiceForm(forms.Form):
+    plant = forms.ModelChoiceField(
+        label="Usina",
+        queryset=Plant.objects.all(),
+        error_messages={"required": "Campo obrigatório."},
+    )
     period = forms.CharField(
         label="Mês/ano", max_length=7,
         widget=forms.TextInput(attrs={"placeholder": "AAAA-MM"}),
         error_messages={"required": "Campo obrigatório."},
     )
 
+    injected = invoice_number("Energia injetada (kWh)")
+    consumed = invoice_number("Energia consumida (kWh)")
+    credits = invoice_number("Créditos de energia (kWh)")
+    amount = invoice_number("Valor financeiro (R$)")
     pdf_file = forms.FileField(
         label="PDF da fatura (opcional)",
         required=False,
         widget=forms.FileInput(attrs={"accept": ".pdf,application/pdf"}),
     )
-
-    class Meta:
-        model = Invoice
-        fields = ("plant", "period", "injected", "consumed", "credits", "amount")
-        labels = {
-            "plant": "Usina",
-            "injected": "Energia injetada (kWh)",
-            "consumed": "Energia consumida (kWh)",
-            "credits": "Créditos de energia (kWh)",
-            "amount": "Valor financeiro (R$)",
-        }
-        error_messages = {
-            field: {"required": "Campo obrigatório."}
-            for field in ("plant", "injected", "consumed", "credits", "amount")
-        }
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        if self.instance.pk and self.instance.period:
-            self.initial["period"] = self.instance.period.isoformat()[:7]
 
     def clean_period(self):
         try:
@@ -85,16 +87,12 @@ class InvoiceForm(forms.ModelForm):
 
     def clean(self):
         data = super().clean()
-        for field in ("injected", "consumed", "credits", "amount"):
+        for field in INVOICE_NUMERIC_FIELDS:
             if field in data:
                 try:
-                    validate_nonnegative(data[field])
+                    data[field] = validate_nonnegative(data[field]).quantize(Decimal("0.01"))
                 except ValueError as error:
                     self.add_error(field, str(error))
-        plant = data.get("plant")
-        period = data.get("period")
-        if plant and period and Invoice.objects.filter(plant=plant, period=period).exclude(pk=self.instance.pk).exists():
-            self.add_error("period", "Já existe uma fatura para essa usina e período.")
         return data
 
 

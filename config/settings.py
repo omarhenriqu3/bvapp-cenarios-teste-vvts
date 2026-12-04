@@ -41,6 +41,7 @@ DATABASES = {"default": {
     "NAME": os.getenv("BVAPP_DATABASE", str(BASE_DIR / "db.sqlite3")),
     "OPTIONS": {"timeout": 10, "init_command": "PRAGMA journal_mode=WAL"},
 }}
+BVAPP_INVOICE_FILE = Path(os.getenv("BVAPP_INVOICE_FILE", str(BASE_DIR / "faturas.json")))
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LANGUAGE_CODE = "pt-br"
 TIME_ZONE = "America/Sao_Paulo"

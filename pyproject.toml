@@ -8,6 +8,7 @@ dependencies = [
     "selenium>=4.32,<5",
     "Faker>=37,<41",
     "pypdf>=6,<7",
+    "filelock>=3.18,<4",
 ]
 
 [tool.uv]
