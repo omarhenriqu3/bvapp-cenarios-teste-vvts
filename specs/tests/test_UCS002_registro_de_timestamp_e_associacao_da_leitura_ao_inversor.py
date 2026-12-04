@@ -13,7 +13,7 @@ Pré-condições:
 - Há um ciclo de coleta concluído para INV-01, da Usina Solar Alfa.
 
 Dados de teste:
-- INV-01; Usina Solar Alfa; data/hora de referência 2026-03-01 10:00; precisão e fuso do timestamp não definidos (D02).
+- INV-01; Usina Solar Alfa; data/hora de referência 2026-03-01 10:00; fuso UTC-03:00 e precisão de um segundo.
 
 Resultado esperado (resumo):
 - Cada coleta registra data e hora associadas ao inversor correspondente e toda leitura obtida é armazenada.

@@ -10,13 +10,13 @@ Ator:
 - Sistema BVapp (processo automático)
 
 Pré-condições:
-- INV-03 está associado à Usina Solar Beta; método e timeout da validação precisam ser definidos pelos stakeholders (D13).
+- INV-03 está associado à Usina Solar Beta; a consulta do feed depende de uma validação bem-sucedida. O timeout próprio da sondagem permanece em aberto.
 
 Dados de teste:
 - INV-03; Usina Solar Beta; período 03/2026; estados de comunicação disponível e falha simulada.
 
 Resultado esperado (resumo):
-- O sistema valida a comunicação antes de iniciar a coleta e registra falhas de comunicação ocorridas durante a coleta.
+- O sistema valida a comunicação antes de iniciar a coleta e registra suas falhas, com inversor, data, hora e motivo.
 
 Autor: Omar Henrique
 

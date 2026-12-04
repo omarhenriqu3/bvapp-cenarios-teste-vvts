@@ -10,18 +10,15 @@ Ator:
 - Tesoureiro
 
 Pré-condições:
-- A lista de campos obrigatórios e as regras de validade devem ser definidas pelos stakeholders; consultar D07.
+- Os campos da fatura são obrigatórios, com exceção do PDF.
 
 Dados de teste:
-- Usina Solar Alfa; 03/2026; campos numéricos de referência: 1200, 400, 200 e 500; obrigatoriedade, unidade e faixa NÃO DEFINIDAS (D07).
+- Usina Solar Alfa; 03/2026; campos numéricos de referência: 1200, 400, 200 e 500; valores não negativos com até duas casas decimais.
 
 Resultado esperado (resumo):
 - Todos os campos obrigatórios são validados antes do salvamento; campos inválidos geram erro.
 
 Autor: Omar Henrique
-
-Dúvidas para os stakeholders:
-- D07
 """
 
 import os
@@ -105,9 +102,11 @@ class UC007FunctionalTest(InvoiceActions, unittest.TestCase):
         self._verificar_rejeicao(self._gerar_fatura(), "injected", "", "Campo obrigatório")
 
     def test_a1_rejeitar_valor_invalido(self):
-        """Rejeita valor financeiro negativo segundo a regra provisória do protótipo."""
+        """Rejeita valor negativo ou com mais de duas casas decimais."""
         self._login("tesoureiro")
-        self._verificar_rejeicao(self._gerar_fatura(), "amount", "-1", "zero ou maior")
+        for value, message in (("-1", "zero ou maior"), ("1.234", "2 casas decimais")):
+            with self.subTest(value=value):
+                self._verificar_rejeicao(self._gerar_fatura(), "amount", value, message)
 
     def test_a2_aceitar_formulario_completo(self):
         """Aceita os campos preenchidos com dados válidos no recorte didático."""

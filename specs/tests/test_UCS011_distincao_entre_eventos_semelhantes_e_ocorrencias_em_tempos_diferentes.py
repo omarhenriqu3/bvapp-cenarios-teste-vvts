@@ -10,7 +10,7 @@ Ator:
 - Sistema BVapp (processo automático)
 
 Pré-condições:
-- O inversor pode emitir dois eventos com os mesmos campos descritivos e timestamps distintos; regra de duplicidade e janela temporal não definidas (D12).
+- O inversor pode emitir dois eventos com os mesmos campos descritivos e timestamps distintos; ocorrências com a mesma identificação, tipo e descrição são duplicadas se separadas por menos de 60 segundos.
 
 Dados de teste:
 - INV-01; Usina Solar Alfa; 03/2026; dois eventos com mesmo tipo e descrição e timestamps de ocorrência diferentes.
@@ -19,9 +19,6 @@ Resultado esperado (resumo):
 - O sistema verifica se eventos aparentemente duplicados são ocorrências distintas no tempo antes de descartá-los.
 
 Autor: Omar Henrique
-
-Dúvidas para os stakeholders:
-- D12
 """
 
 import os

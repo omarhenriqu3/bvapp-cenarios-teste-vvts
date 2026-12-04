@@ -14,16 +14,12 @@ Pré-condições:
 - A edição (Feature 28855) e a exclusão (Feature 23853) são pré-condições/etapas de fechamento do CRUD; não ampliam a rastreabilidade dos CAs próprios da Feature 23849.
 
 Dados de teste:
-- Usina Solar Alfa; 03/2026; Energia Injetada=1200; Energia Consumida=400; Créditos de Energia=200; Valores Financeiros=500; unidade e faixas NÃO DEFINIDAS (D07).
+- Usina Solar Alfa; 03/2026; Energia Injetada=1200; Energia Consumida=400; Créditos de Energia=200; Valores Financeiros=500; energias em kWh, valor em R$ e PDF opcional.
 
 Resultado esperado (resumo):
-- A fatura é salva e aparece na consulta histórica; a atualização reflete na consulta posterior e a exclusão lógica a retira da listagem padrão conforme as features externas.
+- A fatura é salva e aparece em até cinco segundos na consulta histórica; a atualização reflete na consulta posterior e a exclusão lógica a retira da listagem padrão conforme as features externas.
 
 Autor: Omar Henrique
-
-Dúvidas para os stakeholders:
-- D07
-- D09
 """
 
 import os
@@ -52,7 +48,6 @@ ROUTES = {
 LOCATORS = {
     "pdf_input": (By.ID, "id_pdf_file"),
     "pdf_download": (By.LINK_TEXT, "Baixar PDF"),
-    "form": (By.ID, "form-fatura"),
     "username": (By.ID, "id_username"),
     "password": (By.ID, "id_password"),
     "login": (By.ID, "entrar"),

@@ -10,18 +10,17 @@ Ator:
 - Sistema BVapp (processo automático)
 
 Pré-condições:
-- INV-01 está associado à Usina Solar Alfa; o gatilho ou a periodicidade da captura precisa de definição dos stakeholders (D10).
+- INV-01 está associado à Usina Solar Alfa; a captura ocorre a cada 15 minutos.
 
 Dados de teste:
-- INV-01; Usina Solar Alfa; 03/2026; evento de teste emitido pelo inversor; tipo, descrição e timestamp conforme fonte do evento; tipos e severidade não definidos (D11).
+- INV-01; Usina Solar Alfa; 03/2026; evento de teste emitido pelo inversor; tipo, descrição e timestamp conforme fonte do evento; tipo e severidade no catálogo da versão 1.0.
 
 Resultado esperado (resumo):
-- Os eventos são capturados sem intervenção manual e registrados com ID do inversor, usina, timestamp de ocorrência, tipo e descrição; os eventos obtidos com sucesso são persistidos.
+- Os eventos são capturados sem intervenção manual e registrados com ID do inversor, usina, timestamp de ocorrência, tipo, descrição e severidade; os eventos obtidos com sucesso são persistidos.
 
 Autor: Omar Henrique
 
 Dúvidas para os stakeholders:
-- D10
 - D11
 - D14
 """

@@ -10,19 +10,18 @@ Ator:
 - Sistema BVapp (processo automático)
 
 Pré-condições:
-- A política de timeout e novas tentativas de RF-4.1.03 precisa ser fornecida para uma execução objetiva; está ausente do backlog consultado (D03).
+- O timeout de 30 segundos está definido. A quantidade e o intervalo das retentativas aguardam confirmação da RF-4.1.03 (D03).
 
 Dados de teste:
-- INV-01; Usina Solar Alfa; ciclo 03/2026; limite de tempo, quantidade e intervalo de tentativas NÃO DEFINIDOS (D03).
+- INV-01; Usina Solar Alfa; ciclo 03/2026; tempo limite de 30 segundos e retentativas configuráveis.
 
 Resultado esperado (resumo):
-- Quando uma coleta não é concluída no tempo esperado, o sistema registra a tentativa como falha e agenda nova tentativa conforme RF-4.1.03.
+- Quando uma coleta não é concluída no tempo esperado, o sistema registra a tentativa como falha e agenda nova tentativa. Após esgotá-las, mostra o inversor offline e registra a falha.
 
 Autor: Omar Henrique
 
 Dúvidas para os stakeholders:
 - D03
-- D04
 """
 
 import os
