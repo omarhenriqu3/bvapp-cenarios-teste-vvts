@@ -9,7 +9,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
-from bvapp.forms import InvoiceDeletionForm, InvoiceForm
+from bvapp.forms import InvoiceDeletionForm, InvoiceForm, invoice_example_initial
 from bvapp.models import Attempt, Event, Inverter, Invoice, Reading
 from bvapp.rules import may_delete_invoice, may_write_invoice, measurement_timestamp, parse_period
 
@@ -71,10 +71,12 @@ def invoice_edit(request, pk):
 
 def invoice_form(request, invoice=None):
     creating = invoice is None
+    initial = invoice_example_initial() if creating and request.method == "GET" else {}
     form = InvoiceForm(
         request.POST if request.method == "POST" else None,
         request.FILES if request.method == "POST" else None,
         instance=invoice,
+        initial=initial,
     )
     if request.method == "POST" and form.is_valid():
         values = {field: form.cleaned_data[field] for field in InvoiceForm.Meta.fields}
@@ -98,7 +100,9 @@ def invoice_form(request, invoice=None):
             messages.success(request, "Fatura cadastrada." if creating else "Fatura atualizada.")
             return redirect("invoices")
     title = "Cadastrar fatura" if creating else "Editar fatura"
-    return render(request, "bvapp/invoice_form.html", {"form": form, "title": title})
+    return render(request, "bvapp/invoice_form.html", {
+        "form": form, "title": title, "show_example": bool(initial),
+    })
 
 
 @login_required

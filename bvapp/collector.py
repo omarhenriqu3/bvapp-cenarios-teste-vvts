@@ -110,6 +110,10 @@ class Collector:
         values = {}
         try:
             payload = self.source.call(inverter.code, "reading")
+            if not isinstance(payload, dict):
+                raise ValueError("Resposta de medição inválida.")
+            if payload.get("code", inverter.code) != inverter.code:
+                raise ValueError("A leitura informa o identificador de outro inversor.")
             for field in ("power", "energy"):
                 value = Decimal(str(payload[field]))
                 if not value.is_finite() or abs(value) >= Decimal("1000000000000"):

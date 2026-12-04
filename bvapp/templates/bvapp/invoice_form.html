@@ -4,6 +4,7 @@
 <h1>{{ title }}</h1>
 <form id="form-fatura" method="post" enctype="multipart/form-data" class="card narrow" novalidate>
   {% csrf_token %}
+  {% if show_example %}<p class="muted">Os campos trazem um exemplo fictício. Você pode editar os valores antes de salvar.</p>{% endif %}
   {{ form.as_p }}
   <div class="actions"><button id="salvar" type="submit">Salvar</button>
   <a href="{% url 'invoices' %}">Cancelar</a></div>

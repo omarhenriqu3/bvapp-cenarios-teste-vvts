@@ -1,9 +1,34 @@
+from datetime import timedelta
+
 from django import forms
+from django.utils import timezone
 from pypdf import PdfReader
 from pypdf.errors import PyPdfError
 
-from bvapp.models import Invoice
+from bvapp.models import Invoice, Plant
 from bvapp.rules import parse_period, validate_nonnegative
+
+
+def invoice_example_initial():
+    plant = Plant.objects.order_by("name").first()
+    if plant is None:
+        return {}
+    day = timedelta(days=1)
+    candidate = (timezone.localdate().replace(day=1) - day).replace(day=1)
+    occupied = set(Invoice.objects.filter(plant=plant, period__lte=candidate).values_list("period", flat=True))
+    while candidate in occupied:
+        if candidate.year == 1 and candidate.month == 1:
+            return {}
+        candidate = (candidate - day).replace(day=1)
+
+    return {
+        "plant": plant.pk,
+        "period": candidate.isoformat()[:7],
+        "injected": "950.00",
+        "consumed": "320.00",
+        "credits": "120.00",
+        "amount": "185.50",
+    }
 
 
 class InvoiceForm(forms.ModelForm):
