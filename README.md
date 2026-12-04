@@ -1,14 +1,14 @@
-# BVapp didático
+# BVapp didático · requisitos 1.0
 
 **Autor do trabalho** Omar Henrique
 
 **Features** 23817 · Coleta automática de dados, 23849 · Cadastro manual de injeção mensal e 23879 · Coleta automática de eventos.
 
-Aplicação Django com três áreas de consulta. O coletor registra medições dos inversores ativos a cada 15 minutos, registra e reagenda tentativas e verifica a comunicação antes de coletar eventos. A área de faturas permite cadastro e edição pelo Tesoureiro, consulta histórica e exclusão lógica pelo Gestor.
+Aplicação Django com dashboard de inversores, medições de potência e energia, eventos com severidade e faturas de injeção mensal. O coletor registra medições e eventos a cada 15 minutos. A área de faturas permite consulta histórica, cadastro com PDF opcional, edição e exclusão lógica nos perfis correspondentes.
 
 ## Executar a aplicação
 
-É necessário Python 3.11+ e `uv`. No Windows, use Git Bash para o script `.sh`.
+É necessário Python 3.11+ e `uv`. No Windows, use Git Bash para o script `.sh`. O Django pode ser iniciado pelo PowerShell.
 
 ```bash
 uv sync
@@ -17,6 +17,10 @@ export BVAPP_DEMO_PASSWORD='escolha-uma-senha-local'
 uv run python manage.py preparar_demo
 uv run python manage.py runserver 127.0.0.1:8000
 ```
+
+No PowerShell, defina a senha com `$env:BVAPP_DEMO_PASSWORD = Read-Host 'Senha de demonstração'`, digite a senha quando for solicitada e continue com `preparar_demo`. Se a porta 8000 estiver indisponível, inicie com `uv run python manage.py runserver 127.0.0.1:8001 --noreload` e acesse [http://127.0.0.1:8001/entrar/](http://127.0.0.1:8001/entrar/).
+
+Ao atualizar uma instalação, faça uma cópia do seu `db.sqlite3` para a pasta do projeto atualizado, depois de encerrar o servidor e o coletor antigos. Execute `uv sync` e `uv run python manage.py migrate` na nova pasta. As contas e faturas existentes são mantidas.
 
 Acesse [http://localhost:8000](http://localhost:8000). Para entrar, use a senha definida com um dos usuários `tesoureiro`, `gestor`, `operador` ou `tecnico`. O comando de demonstração mantém as senhas de contas já existentes.
 
@@ -71,6 +75,7 @@ uv run python -m unittest discover -s unit_tests -v
 
 - `specs/tests/` contém um arquivo por caso de uso, o runner Bash e as ações Selenium reutilizadas.
 - `functional_tests/` guarda os cenários descritivos do ZIP original com a numeração UC001–UC012.
+- [Requisitos 1.0](docs/requisitos-v1.md).
 - [Rastreabilidade dos 18 CAs](docs/rastreabilidade.md) e [dúvidas para os stakeholders](docs/duvidas_stakeholders.md).
 - [Evidências RED, GREEN e REFACTOR](docs/evidencias/README.md). Use `git log --reverse --oneline` na pasta do projeto para consultar os commits.
 - Referências de implementação do professor. [Aula 06B](https://github.com/maxwellamaral/aula-eng-testes/tree/368bfe6ca28d0e84cac585e63152d5f3f1c9f057/docs/06b-automacao-testes-funcionais), [UC001 — Manter produtos](https://github.com/maxwellamaral/maxwellamaral.github.io/blob/2d2eccd66cf3e9c255c9c422182eaad39f079126/specs/tests/products/test_UCS001_manter_produtos.py) e [run_tests.sh do SCGP](https://github.com/maxwellamaral/maxwellamaral.github.io/blob/2d2eccd66cf3e9c255c9c422182eaad39f079126/specs/tests/run_tests.sh).

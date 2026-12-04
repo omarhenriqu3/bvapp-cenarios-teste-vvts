@@ -1,0 +1,25 @@
+Commit sob teste: 8b1fc803c5e7265ee5e08c342d740c3c9318795f
+
+$ uv run python tools/testar_local.py --browser chrome -- -k test_a1_rejeitar_valor_invalido
+Usinas e perfis de demonstração disponíveis.
+Executando testes funcionais com chrome (headless=true, timeout=10s) em http://127.0.0.1:47821
+test_a1_rejeitar_valor_invalido (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_a1_rejeitar_valor_invalido)
+Rejeita valor negativo ou com mais de duas casas decimais. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.579s
+
+OK
+
+$ uv run python tools/testar_local.py --browser firefox -- -k test_a1_rejeitar_valor_invalido
+Usinas e perfis de demonstração disponíveis.
+Executando testes funcionais com firefox (headless=true, timeout=10s) em http://127.0.0.1:55467
+test_a1_rejeitar_valor_invalido (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_a1_rejeitar_valor_invalido)
+Rejeita valor negativo ou com mais de duas casas decimais. ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 3.307s
+
+OK
+
+Código de saída: 0

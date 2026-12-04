@@ -16,3 +16,23 @@
 | D12 | 23879 / 24843 | Quais campos definem duplicidade e qual janela temporal distingue ocorrências? | UC011 |
 | D13 | 23879 / 28867-28868 | Como validar comunicação e timeout? O que ocorre se a validação falhar? Quais dados são registrados e onde a falha pode ser consultada? | UC012 |
 | D14 | 23879 / 24841 e 28869 | CA 28869 sobrepõe o registro automático de CA 24841; confirmar se devem ser unidos ou mantidos separados. | UC010 |
+
+## Atualização após os requisitos 1.0
+
+| Código | Situação |
+|---|---|
+| D01 | Potência e energia gerada definidas. Critério de classificação como ativo e comportamento sem inversores ativos ainda em aberto. |
+| D02 | UTC−03:00 e precisão de um segundo definidos. Tratamento de associação inconclusiva ainda em aberto. |
+| D03 | Timeout de 30 segundos definido. Quantidade e intervalo de novas tentativas aguardam a RF-4.1.03. |
+| D04 | Offline e consulta da falha no dashboard e na listagem de eventos definidos. |
+| D05 | Continuidade da coleta exigida. Classificação oficial da indisponibilidade e detalhes para múltiplos casos simultâneos ainda em aberto. |
+| D06 | Consulta disponível. Escopo de análise ainda em aberto. |
+| D07 | Campos obrigatórios, unidades, formato numérico e PDF opcional definidos. |
+| D08 | Unicidade por usina e período confirmada. Exclusão lógica e estado «substituída» ainda requerem esclarecimento. |
+| D09 | Histórico em até cinco segundos após salvar. |
+| D10 | Captura periódica a cada 15 minutos. |
+| D11 | Tipos e severidades definidos. Tratamento de dados incompletos ainda em aberto. |
+| D12 | Identidade por inversor, tipo e descrição com janela inferior a um minuto. |
+| D13 | Falha na validação impede a coleta. O registro contém inversor, momento e motivo e fica na listagem de eventos. O timeout próprio da sondagem ainda está em aberto. |
+| D14 | Captura, campos e persistência mantêm rastreabilidade nos CAs originais. Decisão de unificar os critérios ainda em aberto. |
+| UC005 A2 | Comportamento esperado em consulta antes da conclusão do ciclo segue em aberto. |

@@ -17,3 +17,16 @@ O primeiro commit importa o conteúdo do ZIP de cenários. Os commits seguintes 
 | Reexecução unitária | `5717312` | 11 aprovados. [unittest](refactor-unitarios.log) |
 
 As saídas mostram o commit executado e o código de retorno. O RED aponta os elementos que não existiam no frontend inicial. Nos dados de coleta, a fonte local fornece entradas e estados de comunicação controlados para o coletor. Os testes verificam a aplicação pelo navegador.
+
+## Atualização para os requisitos 1.0
+
+| Etapa | Revisão executada | Evidência |
+|---|---|---|
+| Testes dos critérios esclarecidos | `1bd612f` | Casos existentes de potência, energia, fuso, estado offline, PDF, severidade e duplicidade atualizados |
+| RED | `1bd612f` | [Chrome](v1-red.log). Seis casos selecionados falharam no protótipo anterior |
+| GREEN | `4bd0a49` | [Chrome](v1-green-chrome.log). 47 funcionais aprovados e 13 ignorados |
+| REFACTOR e reexecução | `e838c5c` | [Chrome](v1-refactor-chrome.log), [Firefox](v1-refactor-firefox.log) e [unittest](v1-unitarios.log) |
+| Limite de casas decimais | `8b1fc80` | [Caso UC007 nos dois navegadores](v1-uc007-decimais.log) |
+| Timeout HTTP padrão | `8b1fc80` | [Coleta com duas respostas independentes](v1-timeout-http.log). O inversor rápido é registrado enquanto a outra resposta ainda está pendente |
+
+Os logs originais permanecem acima para mostrar a evolução desde a especificação inicial. A única parte da política de novas tentativas parametrizada sem regra oficial é a quantidade e o intervalo de retentativas.
