@@ -1,0 +1,33 @@
+{% extends "bvapp/base.html" %}
+{% block title %}{{ title }} · BVapp{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="get" class="filter">
+  <div><label for="id_inverter">Identificador do inversor</label>
+  <input id="id_inverter" name="inverter" value="{{ code }}" placeholder="INV-01"></div>
+  <button id="filtrar" type="submit">Filtrar</button>
+</form>
+<div class="card table-wrap">
+  <table id="registros">
+    <thead><tr>{% for header in headers %}<th scope="col">{{ header }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if not rows %}<p id="sem-registros" class="muted">Nenhum registro encontrado.</p>{% endif %}
+</div>
+
+<h2>Tentativas de coleta</h2>
+<div class="card table-wrap">
+  <table id="tentativas">
+    <thead><tr>
+      <th scope="col">Inversor</th><th scope="col">Etapa</th><th scope="col">Resultado</th>
+      <th scope="col">Agendado para</th><th scope="col">Próxima execução</th><th scope="col">Detalhe</th><th scope="col">Registrado em</th>
+    </tr></thead>
+    <tbody>
+      {% for row in attempts %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if not attempts %}<p class="muted">Nenhuma tentativa encontrada.</p>{% endif %}
+</div>
+{% endblock %}

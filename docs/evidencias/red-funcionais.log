@@ -1,0 +1,2066 @@
+Commit sob teste: d9cbc6b7609472042cc5e1c2f5ca3b7391b62c73
+Google Chrome for Testing 158.0.8127.107
+ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963})
+$ ./specs/tests/run_tests.sh --browser chrome --url http://127.0.0.1:8000 --timeout 1
+Executando testes funcionais com chrome (headless=true, timeout=1s) em http://127.0.0.1:8000
+test_a1_inversor_sem_classificacao (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_a1_inversor_sem_classificacao)
+D01: critério de classificação de ativo em aberto. ... skipped 'D01: critério de classificação de ativo em aberto.'
+test_a2_nenhum_inversor_ativo (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_a2_nenhum_inversor_ativo)
+D01: comportamento do ciclo global em aberto. ... skipped 'D01: comportamento do ciclo global em aberto.'
+test_fp_coletar_inversores_ativos (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_fp_coletar_inversores_ativos)
+Consulta dois ciclos automáticos para todos os inversores ativos. ... FAIL
+test_rn1_respeitar_intervalo (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_rn1_respeitar_intervalo)
+Verifica 15 minutos entre as coletas sem ação de coleta na interface. ... FAIL
+test_a1_associacao_indefinida (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_a1_associacao_indefinida)
+D02: resposta a uma associação inconclusiva em aberto. ... skipped 'D02: resposta a uma associação inconclusiva em aberto.'
+test_a2_precisao_timestamp (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_a2_precisao_timestamp)
+D02: tolerância e fuso oficiais em aberto. ... skipped 'D02: tolerância e fuso oficiais em aberto.'
+test_a3_analise (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_a3_analise)
+D06: escopo da análise em aberto. ... skipped 'D06: escopo da análise em aberto.'
+test_fp_registrar_leitura (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_fp_registrar_leitura)
+Confere data, hora e associação à usina e ao inversor na consulta. ... FAIL
+test_rn1_associar_timestamp (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_rn1_associar_timestamp)
+Confere o timestamp de referência no mesmo registro que identifica o inversor. ... FAIL
+test_rn2_armazenar_leitura (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_rn2_armazenar_leitura)
+Confere que o valor coletado continua disponível em nova requisição. ... FAIL
+test_a1_rf_nao_disponivel (specs.tests.test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.UC003FunctionalTest.test_a1_rf_nao_disponivel)
+D03: texto da RF-4.1.03 não fornecido. ... skipped 'D03: texto da RF-4.1.03 não fornecido.'
+test_a2_tentativas_esgotadas (specs.tests.test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.UC003FunctionalTest.test_a2_tentativas_esgotadas)
+D04: estado final esperado em aberto. ... skipped 'D04: estado final esperado em aberto.'
+test_fp_registrar_falha_e_reagendar (specs.tests.test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.UC003FunctionalTest.test_fp_registrar_falha_e_reagendar)
+Verifica que o timeout da fonte é registrado e uma nova tentativa coleta o valor. ... FAIL
+test_rn1_politica_de_retentativa (specs.tests.test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.UC003FunctionalTest.test_rn1_politica_de_retentativa)
+Compara o reagendamento com o intervalo parametrizado do ambiente didático. ... FAIL
+test_a1_indisponibilidade_indefinida (specs.tests.test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.UC004FunctionalTest.test_a1_indisponibilidade_indefinida)
+D05: classificação oficial em aberto. ... skipped 'D05: classificação oficial em aberto.'
+test_a2_varios_indisponiveis (specs.tests.test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.UC004FunctionalTest.test_a2_varios_indisponiveis)
+D05: resultado do cenário adicional em aberto. ... skipped 'D05: resultado do cenário adicional em aberto.'
+test_fp_continuar_coleta (specs.tests.test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.UC004FunctionalTest.test_fp_continuar_coleta)
+Consulta o sucesso de INV-02 no mesmo ciclo em que INV-01 está indisponível. ... FAIL
+test_rn1_isolar_coletas (specs.tests.test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.UC004FunctionalTest.test_rn1_isolar_coletas)
+Confere que a falha registrada para um inversor não afeta o outro. ... FAIL
+test_a1_falhar_se_fora_do_prazo (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_a1_falhar_se_fora_do_prazo)
+O teste falha se a consulta não encontrar a leitura dentro do prazo de 60 segundos. ... FAIL
+test_a2_consultar_antes_da_conclusao (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_a2_consultar_antes_da_conclusao)
+UC005 A2: resultado anterior à conclusão em aberto. ... skipped 'UC005 A2: resultado anterior à conclusão em aberto.'
+test_fp_consultar_apos_conclusao (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_fp_consultar_apos_conclusao)
+Consulta a leitura após a conclusão do ciclo e valida a associação. ... FAIL
+test_rn1_disponibilizar_em_um_minuto (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_rn1_disponibilizar_em_um_minuto)
+Calcula o tempo entre a conclusão registrada e a disponibilidade observada. ... FAIL
+test_a1_campos_e_unidades (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a1_campos_e_unidades)
+D07: unidades e faixas oficiais em aberto. ... skipped 'D07: unidades e faixas oficiais em aberto.'
+test_a2_prazo_historico (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a2_prazo_historico)
+D09: limite mensurável oficial em aberto. ... skipped 'D09: limite mensurável oficial em aberto.'
+test_a3_anexo_pdf (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a3_anexo_pdf)
+D07: exigência do anexo PDF em aberto. ... skipped 'D07: exigência do anexo PDF em aberto.'
+test_fp_cadastrar_consultar_editar_excluir_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_fp_cadastrar_consultar_editar_excluir_fatura)
+Executa cadastro, consulta, atualização e exclusão lógica com os perfis prescritos. ... FAIL
+test_rn1_salvar_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_rn1_salvar_fatura)
+Salva todos os dados da fatura informados pelo Tesoureiro. ... FAIL
+test_rn2_listar_fatura_apos_salvar (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_rn2_listar_fatura_apos_salvar)
+Confere que a resposta de salvamento já conduz ao histórico com a nova fatura. ... FAIL
+test_a1_rejeitar_valor_invalido (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_a1_rejeitar_valor_invalido)
+Rejeita valor financeiro negativo segundo a regra provisória do protótipo. ... FAIL
+test_a2_aceitar_formulario_completo (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_a2_aceitar_formulario_completo)
+Aceita os campos preenchidos com dados válidos no recorte didático. ... FAIL
+test_fp_rejeitar_campo_obrigatorio_ausente (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_fp_rejeitar_campo_obrigatorio_ausente)
+Envia a fatura sem energia injetada e verifica mensagem e ausência no histórico. ... FAIL
+test_rn1_validar_campos_antes_de_salvar (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_rn1_validar_campos_antes_de_salvar)
+Verifica obrigatoriedade e valor inválido antes de qualquer persistência. ... FAIL
+test_a1_repetir_usina_e_periodo (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_a1_repetir_usina_e_periodo)
+Repete usina e mês/ano com outro valor e verifica a rejeição. ... FAIL
+test_a2_fatura_excluida_logicamente (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_a2_fatura_excluida_logicamente)
+D08: efeito da exclusão lógica na unicidade em aberto. ... skipped 'D08: efeito da exclusão lógica na unicidade em aberto.'
+test_a3_fatura_substituida (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_a3_fatura_substituida)
+D08: significado do status substituída em aberto. ... skipped 'D08: significado do status substituída em aberto.'
+test_fp_bloquear_cadastro_duplicado (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_fp_bloquear_cadastro_duplicado)
+Prepara a fatura existente e confirma que duplicá-la mantém um único registro. ... FAIL
+test_rn1_garantir_unicidade_por_usina_e_periodo (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_rn1_garantir_unicidade_por_usina_e_periodo)
+Confere que mudar os valores não contorna a unicidade por usina e período. ... FAIL
+test_a1_bloquear_gestor (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a1_bloquear_gestor)
+Bloqueia acesso direto do Gestor ao cadastro. ... FAIL
+test_a2_bloquear_operador_de_usina (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a2_bloquear_operador_de_usina)
+Bloqueia acesso direto do Operador ao cadastro. ... FAIL
+test_a3_bloquear_tecnico_de_manutencao (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a3_bloquear_tecnico_de_manutencao)
+Bloqueia acesso direto do Técnico ao cadastro. ... FAIL
+test_fp_permitir_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_fp_permitir_tesoureiro)
+Permite ao Tesoureiro autenticado abrir o formulário de cadastro. ... FAIL
+test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro)
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774. ... 
+  test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro) (user='tesoureiro')
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774. ... FAIL
+  test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro) (user='gestor')
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774. ... FAIL
+  test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro) (user='operador')
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774. ... FAIL
+  test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro) (user='tecnico')
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774. ... FAIL
+test_a1_dados_incompletos (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_a1_dados_incompletos)
+D11: tratamento de evento incompleto em aberto. ... skipped 'D11: tratamento de evento incompleto em aberto.'
+test_a2_severidade (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_a2_severidade)
+D11: catálogo de severidade em aberto. ... skipped 'D11: catálogo de severidade em aberto.'
+test_a3_sobreposicao_dos_criterios (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_a3_sobreposicao_dos_criterios)
+D14: relação normativa entre CAs em aberto. ... skipped 'D14: relação normativa entre CAs em aberto.'
+test_fp_capturar_evento_emitido (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_fp_capturar_evento_emitido)
+Emite um evento pela fonte e consulta o registro obtido automaticamente. ... FAIL
+test_rn1_capturar_sem_acao_manual (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_rn1_capturar_sem_acao_manual)
+Confere que o coletor registra o evento sem comando de coleta pela interface. ... FAIL
+test_rn2_exibir_dados_do_evento (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_rn2_exibir_dados_do_evento)
+Compara os cinco campos exibidos com os dados da ocorrência e do inversor. ... FAIL
+test_rn3_persistir_evento (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_rn3_persistir_evento)
+Confere a persistência do evento em nova consulta à aplicação. ... FAIL
+test_a1_distinguir_horarios (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_a1_distinguir_horarios)
+Confere os dois horários para eventos de mesmo tipo e descrição. ... FAIL
+test_a2_mesmo_timestamp (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_a2_mesmo_timestamp)
+D12: chave normativa de duplicidade em aberto. ... skipped 'D12: chave normativa de duplicidade em aberto.'
+test_a3_timestamps_proximos (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_a3_timestamps_proximos)
+D12: janela temporal oficial em aberto. ... skipped 'D12: janela temporal oficial em aberto.'
+test_fp_manter_ocorrencias_distintas (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_fp_manter_ocorrencias_distintas)
+Consulta os dois eventos semelhantes emitidos em horários diferentes. ... FAIL
+test_rn1_verificar_ocorrencia_antes_do_descarte (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_rn1_verificar_ocorrencia_antes_do_descarte)
+Verifica que a comparação considera o momento de ocorrência. ... FAIL
+test_a1_falha_na_validacao_previa (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_a1_falha_na_validacao_previa)
+D13: comportamento após falha da validação em aberto. ... skipped 'D13: comportamento após falha da validação em aberto.'
+test_a2_registrar_falha_durante_coleta (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_a2_registrar_falha_durante_coleta)
+Registra falha na etapa de eventos mesmo após a sondagem bem-sucedida. ... FAIL
+test_a3_timeout_da_comunicacao (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_a3_timeout_da_comunicacao)
+D13: timeout normativo em aberto. ... skipped 'D13: timeout normativo em aberto.'
+test_fp_validar_comunicacao_e_registrar_falha (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_fp_validar_comunicacao_e_registrar_falha)
+Observa uma coleta bem-sucedida e outra com falha após a validação. ... FAIL
+test_rn1_sondar_antes_de_coletar (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_rn1_sondar_antes_de_coletar)
+Confere a ordem registrada de validação e início da coleta de eventos. ... FAIL
+test_rn2_registrar_falha_de_comunicacao (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_rn2_registrar_falha_de_comunicacao)
+Confere a falha de comunicação associada a INV-03 na consulta de tentativas. ... FAIL
+
+======================================================================
+FAIL: test_fp_coletar_inversores_ativos (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_fp_coletar_inversores_ativos)
+Consulta dois ciclos automáticos para todos os inversores ativos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x5602012a887a <unknown>
+#1 0x560200a93f75 <unknown>
+#2 0x560200ad52f1 <unknown>
+#3 0x560200ad54e1 <unknown>
+#4 0x560200b13984 <unknown>
+#5 0x560200b12003 <unknown>
+#6 0x560200b11911 <unknown>
+#7 0x560200acc147 <unknown>
+#8 0x560200acb45e <unknown>
+#9 0x560200acbf31 <unknown>
+#10 0x56020126a1ac <unknown>
+#11 0x5602012689eb <unknown>
+#12 0x5602012536d8 <unknown>
+#13 0x56020126961a <unknown>
+#14 0x56020123bfb9 <unknown>
+#15 0x560201291ff8 <unknown>
+#16 0x560201292195 <unknown>
+#17 0x5602012a7142 <unknown>
+#18 0x7f33efcf88bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.py", line 104, in test_fp_coletar_inversores_ativos
+    self._verificar_ciclos_automaticos()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.py", line 87, in _verificar_ciclos_automaticos
+    self._registros("medicoes", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_respeitar_intervalo (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_rn1_respeitar_intervalo)
+Verifica 15 minutos entre as coletas sem ação de coleta na interface.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x559844fcc87a <unknown>
+#1 0x5598447b7f75 <unknown>
+#2 0x5598447f92f1 <unknown>
+#3 0x5598447f94e1 <unknown>
+#4 0x559844837984 <unknown>
+#5 0x559844836003 <unknown>
+#6 0x559844835911 <unknown>
+#7 0x5598447f0147 <unknown>
+#8 0x5598447ef45e <unknown>
+#9 0x5598447eff31 <unknown>
+#10 0x559844f8e1ac <unknown>
+#11 0x559844f8c9eb <unknown>
+#12 0x559844f776d8 <unknown>
+#13 0x559844f8d61a <unknown>
+#14 0x559844f5ffb9 <unknown>
+#15 0x559844fb5ff8 <unknown>
+#16 0x559844fb6195 <unknown>
+#17 0x559844fcb142 <unknown>
+#18 0x7f51523a78bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.py", line 108, in test_rn1_respeitar_intervalo
+    self._verificar_ciclos_automaticos()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.py", line 87, in _verificar_ciclos_automaticos
+    self._registros("medicoes", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_registrar_leitura (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_fp_registrar_leitura)
+Confere data, hora e associação à usina e ao inversor na consulta.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x5569dc11d87a <unknown>
+#1 0x5569db908f75 <unknown>
+#2 0x5569db94a2f1 <unknown>
+#3 0x5569db94a4e1 <unknown>
+#4 0x5569db988984 <unknown>
+#5 0x5569db987003 <unknown>
+#6 0x5569db986911 <unknown>
+#7 0x5569db941147 <unknown>
+#8 0x5569db94045e <unknown>
+#9 0x5569db940f31 <unknown>
+#10 0x5569dc0df1ac <unknown>
+#11 0x5569dc0dd9eb <unknown>
+#12 0x5569dc0c86d8 <unknown>
+#13 0x5569dc0de61a <unknown>
+#14 0x5569dc0b0fb9 <unknown>
+#15 0x5569dc106ff8 <unknown>
+#16 0x5569dc107195 <unknown>
+#17 0x5569dc11c142 <unknown>
+#18 0x7f2a497a28bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.py", line 93, in test_fp_registrar_leitura
+    self._consultar_leitura_persistida()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.py", line 85, in _consultar_leitura_persistida
+    self._registros("medicoes", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_associar_timestamp (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_rn1_associar_timestamp)
+Confere o timestamp de referência no mesmo registro que identifica o inversor.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55ecc852187a <unknown>
+#1 0x55ecc7d0cf75 <unknown>
+#2 0x55ecc7d4e2f1 <unknown>
+#3 0x55ecc7d4e4e1 <unknown>
+#4 0x55ecc7d8c984 <unknown>
+#5 0x55ecc7d8b003 <unknown>
+#6 0x55ecc7d8a911 <unknown>
+#7 0x55ecc7d45147 <unknown>
+#8 0x55ecc7d4445e <unknown>
+#9 0x55ecc7d44f31 <unknown>
+#10 0x55ecc84e31ac <unknown>
+#11 0x55ecc84e19eb <unknown>
+#12 0x55ecc84cc6d8 <unknown>
+#13 0x55ecc84e261a <unknown>
+#14 0x55ecc84b4fb9 <unknown>
+#15 0x55ecc850aff8 <unknown>
+#16 0x55ecc850b195 <unknown>
+#17 0x55ecc8520142 <unknown>
+#18 0x7f36f4b708bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.py", line 97, in test_rn1_associar_timestamp
+    self._consultar_leitura_persistida()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.py", line 85, in _consultar_leitura_persistida
+    self._registros("medicoes", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn2_armazenar_leitura (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_rn2_armazenar_leitura)
+Confere que o valor coletado continua disponível em nova requisição.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x564713efe87a <unknown>
+#1 0x5647136e9f75 <unknown>
+#2 0x56471372b2f1 <unknown>
+#3 0x56471372b4e1 <unknown>
+#4 0x564713769984 <unknown>
+#5 0x564713768003 <unknown>
+#6 0x564713767911 <unknown>
+#7 0x564713722147 <unknown>
+#8 0x56471372145e <unknown>
+#9 0x564713721f31 <unknown>
+#10 0x564713ec01ac <unknown>
+#11 0x564713ebe9eb <unknown>
+#12 0x564713ea96d8 <unknown>
+#13 0x564713ebf61a <unknown>
+#14 0x564713e91fb9 <unknown>
+#15 0x564713ee7ff8 <unknown>
+#16 0x564713ee8195 <unknown>
+#17 0x564713efd142 <unknown>
+#18 0x7fdcc725c8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.py", line 101, in test_rn2_armazenar_leitura
+    self._consultar_leitura_persistida()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.py", line 85, in _consultar_leitura_persistida
+    self._registros("medicoes", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_registrar_falha_e_reagendar (specs.tests.test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.UC003FunctionalTest.test_fp_registrar_falha_e_reagendar)
+Verifica que o timeout da fonte é registrado e uma nova tentativa coleta o valor.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x5562861ef87a <unknown>
+#1 0x5562859daf75 <unknown>
+#2 0x556285a1c2f1 <unknown>
+#3 0x556285a1c4e1 <unknown>
+#4 0x556285a5a984 <unknown>
+#5 0x556285a59003 <unknown>
+#6 0x556285a58911 <unknown>
+#7 0x556285a13147 <unknown>
+#8 0x556285a1245e <unknown>
+#9 0x556285a12f31 <unknown>
+#10 0x5562861b11ac <unknown>
+#11 0x5562861af9eb <unknown>
+#12 0x55628619a6d8 <unknown>
+#13 0x5562861b061a <unknown>
+#14 0x556286182fb9 <unknown>
+#15 0x5562861d8ff8 <unknown>
+#16 0x5562861d9195 <unknown>
+#17 0x5562861ee142 <unknown>
+#18 0x7f952c46e8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.py", line 100, in test_fp_registrar_falha_e_reagendar
+    self._verificar_falha_e_retentativa()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.py", line 86, in _verificar_falha_e_retentativa
+    self._registros("medicoes", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_politica_de_retentativa (specs.tests.test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.UC003FunctionalTest.test_rn1_politica_de_retentativa)
+Compara o reagendamento com o intervalo parametrizado do ambiente didático.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x5613fcfd187a <unknown>
+#1 0x5613fc7bcf75 <unknown>
+#2 0x5613fc7fe2f1 <unknown>
+#3 0x5613fc7fe4e1 <unknown>
+#4 0x5613fc83c984 <unknown>
+#5 0x5613fc83b003 <unknown>
+#6 0x5613fc83a911 <unknown>
+#7 0x5613fc7f5147 <unknown>
+#8 0x5613fc7f445e <unknown>
+#9 0x5613fc7f4f31 <unknown>
+#10 0x5613fcf931ac <unknown>
+#11 0x5613fcf919eb <unknown>
+#12 0x5613fcf7c6d8 <unknown>
+#13 0x5613fcf9261a <unknown>
+#14 0x5613fcf64fb9 <unknown>
+#15 0x5613fcfbaff8 <unknown>
+#16 0x5613fcfbb195 <unknown>
+#17 0x5613fcfd0142 <unknown>
+#18 0x7f5e0578c8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.py", line 104, in test_rn1_politica_de_retentativa
+    self._verificar_falha_e_retentativa()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS003_falha_na_coleta_e_agendamento_de_nova_tentativa.py", line 86, in _verificar_falha_e_retentativa
+    self._registros("medicoes", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_continuar_coleta (specs.tests.test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.UC004FunctionalTest.test_fp_continuar_coleta)
+Consulta o sucesso de INV-02 no mesmo ciclo em que INV-01 está indisponível.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x564e13e6e87a <unknown>
+#1 0x564e13659f75 <unknown>
+#2 0x564e1369b2f1 <unknown>
+#3 0x564e1369b4e1 <unknown>
+#4 0x564e136d9984 <unknown>
+#5 0x564e136d8003 <unknown>
+#6 0x564e136d7911 <unknown>
+#7 0x564e13692147 <unknown>
+#8 0x564e1369145e <unknown>
+#9 0x564e13691f31 <unknown>
+#10 0x564e13e301ac <unknown>
+#11 0x564e13e2e9eb <unknown>
+#12 0x564e13e196d8 <unknown>
+#13 0x564e13e2f61a <unknown>
+#14 0x564e13e01fb9 <unknown>
+#15 0x564e13e57ff8 <unknown>
+#16 0x564e13e58195 <unknown>
+#17 0x564e13e6d142 <unknown>
+#18 0x7fb6c23798bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.py", line 94, in test_fp_continuar_coleta
+    self._verificar_continuidade()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.py", line 85, in _verificar_continuidade
+    self._registros("medicoes", indisponivel)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_isolar_coletas (specs.tests.test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.UC004FunctionalTest.test_rn1_isolar_coletas)
+Confere que a falha registrada para um inversor não afeta o outro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x561c191d887a <unknown>
+#1 0x561c189c3f75 <unknown>
+#2 0x561c18a052f1 <unknown>
+#3 0x561c18a054e1 <unknown>
+#4 0x561c18a43984 <unknown>
+#5 0x561c18a42003 <unknown>
+#6 0x561c18a41911 <unknown>
+#7 0x561c189fc147 <unknown>
+#8 0x561c189fb45e <unknown>
+#9 0x561c189fbf31 <unknown>
+#10 0x561c1919a1ac <unknown>
+#11 0x561c191989eb <unknown>
+#12 0x561c191836d8 <unknown>
+#13 0x561c1919961a <unknown>
+#14 0x561c1916bfb9 <unknown>
+#15 0x561c191c1ff8 <unknown>
+#16 0x561c191c2195 <unknown>
+#17 0x561c191d7142 <unknown>
+#18 0x7fce6d6348bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.py", line 98, in test_rn1_isolar_coletas
+    self._verificar_continuidade()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS004_continuidade_das_coletas_quando_um_inversor_esta_indisponivel.py", line 85, in _verificar_continuidade
+    self._registros("medicoes", indisponivel)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_a1_falhar_se_fora_do_prazo (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_a1_falhar_se_fora_do_prazo)
+O teste falha se a consulta não encontrar a leitura dentro do prazo de 60 segundos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x5642b25fc87a <unknown>
+#1 0x5642b1de7f75 <unknown>
+#2 0x5642b1e292f1 <unknown>
+#3 0x5642b1e294e1 <unknown>
+#4 0x5642b1e67984 <unknown>
+#5 0x5642b1e66003 <unknown>
+#6 0x5642b1e65911 <unknown>
+#7 0x5642b1e20147 <unknown>
+#8 0x5642b1e1f45e <unknown>
+#9 0x5642b1e1ff31 <unknown>
+#10 0x5642b25be1ac <unknown>
+#11 0x5642b25bc9eb <unknown>
+#12 0x5642b25a76d8 <unknown>
+#13 0x5642b25bd61a <unknown>
+#14 0x5642b258ffb9 <unknown>
+#15 0x5642b25e5ff8 <unknown>
+#16 0x5642b25e6195 <unknown>
+#17 0x5642b25fb142 <unknown>
+#18 0x7f59218c58bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.py", line 99, in test_a1_falhar_se_fora_do_prazo
+    self._verificar_prazo()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.py", line 85, in _verificar_prazo
+    self._registros("medicoes", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_consultar_apos_conclusao (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_fp_consultar_apos_conclusao)
+Consulta a leitura após a conclusão do ciclo e valida a associação.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x5618b7e2e87a <unknown>
+#1 0x5618b7619f75 <unknown>
+#2 0x5618b765b2f1 <unknown>
+#3 0x5618b765b4e1 <unknown>
+#4 0x5618b7699984 <unknown>
+#5 0x5618b7698003 <unknown>
+#6 0x5618b7697911 <unknown>
+#7 0x5618b7652147 <unknown>
+#8 0x5618b765145e <unknown>
+#9 0x5618b7651f31 <unknown>
+#10 0x5618b7df01ac <unknown>
+#11 0x5618b7dee9eb <unknown>
+#12 0x5618b7dd96d8 <unknown>
+#13 0x5618b7def61a <unknown>
+#14 0x5618b7dc1fb9 <unknown>
+#15 0x5618b7e17ff8 <unknown>
+#16 0x5618b7e18195 <unknown>
+#17 0x5618b7e2d142 <unknown>
+#18 0x7fbd367448bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.py", line 95, in test_fp_consultar_apos_conclusao
+    self._verificar_prazo()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.py", line 85, in _verificar_prazo
+    self._registros("medicoes", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_disponibilizar_em_um_minuto (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_rn1_disponibilizar_em_um_minuto)
+Calcula o tempo entre a conclusão registrada e a disponibilidade observada.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x555eaba7287a <unknown>
+#1 0x555eab25df75 <unknown>
+#2 0x555eab29f2f1 <unknown>
+#3 0x555eab29f4e1 <unknown>
+#4 0x555eab2dd984 <unknown>
+#5 0x555eab2dc003 <unknown>
+#6 0x555eab2db911 <unknown>
+#7 0x555eab296147 <unknown>
+#8 0x555eab29545e <unknown>
+#9 0x555eab295f31 <unknown>
+#10 0x555eaba341ac <unknown>
+#11 0x555eaba329eb <unknown>
+#12 0x555eaba1d6d8 <unknown>
+#13 0x555eaba3361a <unknown>
+#14 0x555eaba05fb9 <unknown>
+#15 0x555eaba5bff8 <unknown>
+#16 0x555eaba5c195 <unknown>
+#17 0x555eaba71142 <unknown>
+#18 0x7efe114568bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.py", line 103, in test_rn1_disponibilizar_em_um_minuto
+    self._verificar_prazo()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.py", line 85, in _verificar_prazo
+    self._registros("medicoes", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/medicoes/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_cadastrar_consultar_editar_excluir_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_fp_cadastrar_consultar_editar_excluir_fatura)
+Executa cadastro, consulta, atualização e exclusão lógica com os perfis prescritos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x5584d6b8787a <unknown>
+#1 0x5584d6372f75 <unknown>
+#2 0x5584d63b42f1 <unknown>
+#3 0x5584d63b44e1 <unknown>
+#4 0x5584d63f2984 <unknown>
+#5 0x5584d63f1003 <unknown>
+#6 0x5584d63f0911 <unknown>
+#7 0x5584d63ab147 <unknown>
+#8 0x5584d63aa45e <unknown>
+#9 0x5584d63aaf31 <unknown>
+#10 0x5584d6b491ac <unknown>
+#11 0x5584d6b479eb <unknown>
+#12 0x5584d6b326d8 <unknown>
+#13 0x5584d6b4861a <unknown>
+#14 0x5584d6b1afb9 <unknown>
+#15 0x5584d6b70ff8 <unknown>
+#16 0x5584d6b71195 <unknown>
+#17 0x5584d6b86142 <unknown>
+#18 0x7f6ee1fae8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.py", line 102, in test_fp_cadastrar_consultar_editar_excluir_fatura
+    self._login("tesoureiro")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_salvar_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_rn1_salvar_fatura)
+Salva todos os dados da fatura informados pelo Tesoureiro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55737fe4c87a <unknown>
+#1 0x55737f637f75 <unknown>
+#2 0x55737f6792f1 <unknown>
+#3 0x55737f6794e1 <unknown>
+#4 0x55737f6b7984 <unknown>
+#5 0x55737f6b6003 <unknown>
+#6 0x55737f6b5911 <unknown>
+#7 0x55737f670147 <unknown>
+#8 0x55737f66f45e <unknown>
+#9 0x55737f66ff31 <unknown>
+#10 0x55737fe0e1ac <unknown>
+#11 0x55737fe0c9eb <unknown>
+#12 0x55737fdf76d8 <unknown>
+#13 0x55737fe0d61a <unknown>
+#14 0x55737fddffb9 <unknown>
+#15 0x55737fe35ff8 <unknown>
+#16 0x55737fe36195 <unknown>
+#17 0x55737fe4b142 <unknown>
+#18 0x7f0a419568bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.py", line 124, in test_rn1_salvar_fatura
+    self._login("tesoureiro")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn2_listar_fatura_apos_salvar (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_rn2_listar_fatura_apos_salvar)
+Confere que a resposta de salvamento já conduz ao histórico com a nova fatura.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x560af549587a <unknown>
+#1 0x560af4c80f75 <unknown>
+#2 0x560af4cc22f1 <unknown>
+#3 0x560af4cc24e1 <unknown>
+#4 0x560af4d00984 <unknown>
+#5 0x560af4cff003 <unknown>
+#6 0x560af4cfe911 <unknown>
+#7 0x560af4cb9147 <unknown>
+#8 0x560af4cb845e <unknown>
+#9 0x560af4cb8f31 <unknown>
+#10 0x560af54571ac <unknown>
+#11 0x560af54559eb <unknown>
+#12 0x560af54406d8 <unknown>
+#13 0x560af545661a <unknown>
+#14 0x560af5428fb9 <unknown>
+#15 0x560af547eff8 <unknown>
+#16 0x560af547f195 <unknown>
+#17 0x560af5494142 <unknown>
+#18 0x7f25b2bde8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.py", line 132, in test_rn2_listar_fatura_apos_salvar
+    self._login("tesoureiro")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_a1_rejeitar_valor_invalido (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_a1_rejeitar_valor_invalido)
+Rejeita valor financeiro negativo segundo a regra provisória do protótipo.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55cdc4af187a <unknown>
+#1 0x55cdc42dcf75 <unknown>
+#2 0x55cdc431e2f1 <unknown>
+#3 0x55cdc431e4e1 <unknown>
+#4 0x55cdc435c984 <unknown>
+#5 0x55cdc435b003 <unknown>
+#6 0x55cdc435a911 <unknown>
+#7 0x55cdc4315147 <unknown>
+#8 0x55cdc431445e <unknown>
+#9 0x55cdc4314f31 <unknown>
+#10 0x55cdc4ab31ac <unknown>
+#11 0x55cdc4ab19eb <unknown>
+#12 0x55cdc4a9c6d8 <unknown>
+#13 0x55cdc4ab261a <unknown>
+#14 0x55cdc4a84fb9 <unknown>
+#15 0x55cdc4adaff8 <unknown>
+#16 0x55cdc4adb195 <unknown>
+#17 0x55cdc4af0142 <unknown>
+#18 0x7f1ad2d268bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.py", line 109, in test_a1_rejeitar_valor_invalido
+    self._login("tesoureiro")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_a2_aceitar_formulario_completo (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_a2_aceitar_formulario_completo)
+Aceita os campos preenchidos com dados válidos no recorte didático.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x560bf40a687a <unknown>
+#1 0x560bf3891f75 <unknown>
+#2 0x560bf38d32f1 <unknown>
+#3 0x560bf38d34e1 <unknown>
+#4 0x560bf3911984 <unknown>
+#5 0x560bf3910003 <unknown>
+#6 0x560bf390f911 <unknown>
+#7 0x560bf38ca147 <unknown>
+#8 0x560bf38c945e <unknown>
+#9 0x560bf38c9f31 <unknown>
+#10 0x560bf40681ac <unknown>
+#11 0x560bf40669eb <unknown>
+#12 0x560bf40516d8 <unknown>
+#13 0x560bf406761a <unknown>
+#14 0x560bf4039fb9 <unknown>
+#15 0x560bf408fff8 <unknown>
+#16 0x560bf4090195 <unknown>
+#17 0x560bf40a5142 <unknown>
+#18 0x7ff7487c78bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.py", line 114, in test_a2_aceitar_formulario_completo
+    self._login("tesoureiro")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_rejeitar_campo_obrigatorio_ausente (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_fp_rejeitar_campo_obrigatorio_ausente)
+Envia a fatura sem energia injetada e verifica mensagem e ausência no histórico.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x562f0b26887a <unknown>
+#1 0x562f0aa53f75 <unknown>
+#2 0x562f0aa952f1 <unknown>
+#3 0x562f0aa954e1 <unknown>
+#4 0x562f0aad3984 <unknown>
+#5 0x562f0aad2003 <unknown>
+#6 0x562f0aad1911 <unknown>
+#7 0x562f0aa8c147 <unknown>
+#8 0x562f0aa8b45e <unknown>
+#9 0x562f0aa8bf31 <unknown>
+#10 0x562f0b22a1ac <unknown>
+#11 0x562f0b2289eb <unknown>
+#12 0x562f0b2136d8 <unknown>
+#13 0x562f0b22961a <unknown>
+#14 0x562f0b1fbfb9 <unknown>
+#15 0x562f0b251ff8 <unknown>
+#16 0x562f0b252195 <unknown>
+#17 0x562f0b267142 <unknown>
+#18 0x7f0ca47b28bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.py", line 104, in test_fp_rejeitar_campo_obrigatorio_ausente
+    self._login("tesoureiro")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_validar_campos_antes_de_salvar (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_rn1_validar_campos_antes_de_salvar)
+Verifica obrigatoriedade e valor inválido antes de qualquer persistência.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x56193e81d87a <unknown>
+#1 0x56193e008f75 <unknown>
+#2 0x56193e04a2f1 <unknown>
+#3 0x56193e04a4e1 <unknown>
+#4 0x56193e088984 <unknown>
+#5 0x56193e087003 <unknown>
+#6 0x56193e086911 <unknown>
+#7 0x56193e041147 <unknown>
+#8 0x56193e04045e <unknown>
+#9 0x56193e040f31 <unknown>
+#10 0x56193e7df1ac <unknown>
+#11 0x56193e7dd9eb <unknown>
+#12 0x56193e7c86d8 <unknown>
+#13 0x56193e7de61a <unknown>
+#14 0x56193e7b0fb9 <unknown>
+#15 0x56193e806ff8 <unknown>
+#16 0x56193e807195 <unknown>
+#17 0x56193e81c142 <unknown>
+#18 0x7fbb9ee678bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.py", line 122, in test_rn1_validar_campos_antes_de_salvar
+    self._login("tesoureiro")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_a1_repetir_usina_e_periodo (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_a1_repetir_usina_e_periodo)
+Repete usina e mês/ano com outro valor e verifica a rejeição.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55af4179c87a <unknown>
+#1 0x55af40f87f75 <unknown>
+#2 0x55af40fc92f1 <unknown>
+#3 0x55af40fc94e1 <unknown>
+#4 0x55af41007984 <unknown>
+#5 0x55af41006003 <unknown>
+#6 0x55af41005911 <unknown>
+#7 0x55af40fc0147 <unknown>
+#8 0x55af40fbf45e <unknown>
+#9 0x55af40fbff31 <unknown>
+#10 0x55af4175e1ac <unknown>
+#11 0x55af4175c9eb <unknown>
+#12 0x55af417476d8 <unknown>
+#13 0x55af4175d61a <unknown>
+#14 0x55af4172ffb9 <unknown>
+#15 0x55af41785ff8 <unknown>
+#16 0x55af41786195 <unknown>
+#17 0x55af4179b142 <unknown>
+#18 0x7f617fd318bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.py", line 113, in test_a1_repetir_usina_e_periodo
+    self._verificar_duplicidade()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.py", line 99, in _verificar_duplicidade
+    self._login("tesoureiro")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_bloquear_cadastro_duplicado (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_fp_bloquear_cadastro_duplicado)
+Prepara a fatura existente e confirma que duplicá-la mantém um único registro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55d46f6ae87a <unknown>
+#1 0x55d46ee99f75 <unknown>
+#2 0x55d46eedb2f1 <unknown>
+#3 0x55d46eedb4e1 <unknown>
+#4 0x55d46ef19984 <unknown>
+#5 0x55d46ef18003 <unknown>
+#6 0x55d46ef17911 <unknown>
+#7 0x55d46eed2147 <unknown>
+#8 0x55d46eed145e <unknown>
+#9 0x55d46eed1f31 <unknown>
+#10 0x55d46f6701ac <unknown>
+#11 0x55d46f66e9eb <unknown>
+#12 0x55d46f6596d8 <unknown>
+#13 0x55d46f66f61a <unknown>
+#14 0x55d46f641fb9 <unknown>
+#15 0x55d46f697ff8 <unknown>
+#16 0x55d46f698195 <unknown>
+#17 0x55d46f6ad142 <unknown>
+#18 0x7f54646f18bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.py", line 109, in test_fp_bloquear_cadastro_duplicado
+    self._verificar_duplicidade()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.py", line 99, in _verificar_duplicidade
+    self._login("tesoureiro")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_garantir_unicidade_por_usina_e_periodo (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_rn1_garantir_unicidade_por_usina_e_periodo)
+Confere que mudar os valores não contorna a unicidade por usina e período.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55750a98987a <unknown>
+#1 0x55750a174f75 <unknown>
+#2 0x55750a1b62f1 <unknown>
+#3 0x55750a1b64e1 <unknown>
+#4 0x55750a1f4984 <unknown>
+#5 0x55750a1f3003 <unknown>
+#6 0x55750a1f2911 <unknown>
+#7 0x55750a1ad147 <unknown>
+#8 0x55750a1ac45e <unknown>
+#9 0x55750a1acf31 <unknown>
+#10 0x55750a94b1ac <unknown>
+#11 0x55750a9499eb <unknown>
+#12 0x55750a9346d8 <unknown>
+#13 0x55750a94a61a <unknown>
+#14 0x55750a91cfb9 <unknown>
+#15 0x55750a972ff8 <unknown>
+#16 0x55750a973195 <unknown>
+#17 0x55750a988142 <unknown>
+#18 0x7f9f0d7178bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.py", line 117, in test_rn1_garantir_unicidade_por_usina_e_periodo
+    self._verificar_duplicidade()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.py", line 99, in _verificar_duplicidade
+    self._login("tesoureiro")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_a1_bloquear_gestor (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a1_bloquear_gestor)
+Bloqueia acesso direto do Gestor ao cadastro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55d0b529787a <unknown>
+#1 0x55d0b4a82f75 <unknown>
+#2 0x55d0b4ac42f1 <unknown>
+#3 0x55d0b4ac44e1 <unknown>
+#4 0x55d0b4b02984 <unknown>
+#5 0x55d0b4b01003 <unknown>
+#6 0x55d0b4b00911 <unknown>
+#7 0x55d0b4abb147 <unknown>
+#8 0x55d0b4aba45e <unknown>
+#9 0x55d0b4abaf31 <unknown>
+#10 0x55d0b52591ac <unknown>
+#11 0x55d0b52579eb <unknown>
+#12 0x55d0b52426d8 <unknown>
+#13 0x55d0b525861a <unknown>
+#14 0x55d0b522afb9 <unknown>
+#15 0x55d0b5280ff8 <unknown>
+#16 0x55d0b5281195 <unknown>
+#17 0x55d0b5296142 <unknown>
+#18 0x7f33079298bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 111, in test_a1_bloquear_gestor
+    self._verificar_perfil("gestor", False)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 98, in _verificar_perfil
+    self._login(username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_a2_bloquear_operador_de_usina (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a2_bloquear_operador_de_usina)
+Bloqueia acesso direto do Operador ao cadastro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x556522ac687a <unknown>
+#1 0x5565222b1f75 <unknown>
+#2 0x5565222f32f1 <unknown>
+#3 0x5565222f34e1 <unknown>
+#4 0x556522331984 <unknown>
+#5 0x556522330003 <unknown>
+#6 0x55652232f911 <unknown>
+#7 0x5565222ea147 <unknown>
+#8 0x5565222e945e <unknown>
+#9 0x5565222e9f31 <unknown>
+#10 0x556522a881ac <unknown>
+#11 0x556522a869eb <unknown>
+#12 0x556522a716d8 <unknown>
+#13 0x556522a8761a <unknown>
+#14 0x556522a59fb9 <unknown>
+#15 0x556522aafff8 <unknown>
+#16 0x556522ab0195 <unknown>
+#17 0x556522ac5142 <unknown>
+#18 0x7f2bd8a1b8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 115, in test_a2_bloquear_operador_de_usina
+    self._verificar_perfil("operador", False)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 98, in _verificar_perfil
+    self._login(username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_a3_bloquear_tecnico_de_manutencao (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a3_bloquear_tecnico_de_manutencao)
+Bloqueia acesso direto do Técnico ao cadastro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55c219b8b87a <unknown>
+#1 0x55c219376f75 <unknown>
+#2 0x55c2193b82f1 <unknown>
+#3 0x55c2193b84e1 <unknown>
+#4 0x55c2193f6984 <unknown>
+#5 0x55c2193f5003 <unknown>
+#6 0x55c2193f4911 <unknown>
+#7 0x55c2193af147 <unknown>
+#8 0x55c2193ae45e <unknown>
+#9 0x55c2193aef31 <unknown>
+#10 0x55c219b4d1ac <unknown>
+#11 0x55c219b4b9eb <unknown>
+#12 0x55c219b366d8 <unknown>
+#13 0x55c219b4c61a <unknown>
+#14 0x55c219b1efb9 <unknown>
+#15 0x55c219b74ff8 <unknown>
+#16 0x55c219b75195 <unknown>
+#17 0x55c219b8a142 <unknown>
+#18 0x7f4a007c78bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 119, in test_a3_bloquear_tecnico_de_manutencao
+    self._verificar_perfil("tecnico", False)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 98, in _verificar_perfil
+    self._login(username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_permitir_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_fp_permitir_tesoureiro)
+Permite ao Tesoureiro autenticado abrir o formulário de cadastro.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55673b75187a <unknown>
+#1 0x55673af3cf75 <unknown>
+#2 0x55673af7e2f1 <unknown>
+#3 0x55673af7e4e1 <unknown>
+#4 0x55673afbc984 <unknown>
+#5 0x55673afbb003 <unknown>
+#6 0x55673afba911 <unknown>
+#7 0x55673af75147 <unknown>
+#8 0x55673af7445e <unknown>
+#9 0x55673af74f31 <unknown>
+#10 0x55673b7131ac <unknown>
+#11 0x55673b7119eb <unknown>
+#12 0x55673b6fc6d8 <unknown>
+#13 0x55673b71261a <unknown>
+#14 0x55673b6e4fb9 <unknown>
+#15 0x55673b73aff8 <unknown>
+#16 0x55673b73b195 <unknown>
+#17 0x55673b750142 <unknown>
+#18 0x7fb84b9438bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 107, in test_fp_permitir_tesoureiro
+    self._verificar_perfil("tesoureiro", True)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 98, in _verificar_perfil
+    self._login(username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro) (user='tesoureiro')
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55f78012587a <unknown>
+#1 0x55f77f910f75 <unknown>
+#2 0x55f77f9522f1 <unknown>
+#3 0x55f77f9524e1 <unknown>
+#4 0x55f77f990984 <unknown>
+#5 0x55f77f98f003 <unknown>
+#6 0x55f77f98e911 <unknown>
+#7 0x55f77f949147 <unknown>
+#8 0x55f77f94845e <unknown>
+#9 0x55f77f948f31 <unknown>
+#10 0x55f7800e71ac <unknown>
+#11 0x55f7800e59eb <unknown>
+#12 0x55f7800d06d8 <unknown>
+#13 0x55f7800e661a <unknown>
+#14 0x55f7800b8fb9 <unknown>
+#15 0x55f78010eff8 <unknown>
+#16 0x55f78010f195 <unknown>
+#17 0x55f780124142 <unknown>
+#18 0x7f870f7c88bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 125, in test_rn1_restringir_cadastro_ao_tesoureiro
+    self._verificar_perfil(user, allowed)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 98, in _verificar_perfil
+    self._login(username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro) (user='gestor')
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55f78012587a <unknown>
+#1 0x55f77f910f75 <unknown>
+#2 0x55f77f9522f1 <unknown>
+#3 0x55f77f9524e1 <unknown>
+#4 0x55f77f990984 <unknown>
+#5 0x55f77f98f003 <unknown>
+#6 0x55f77f98e911 <unknown>
+#7 0x55f77f949147 <unknown>
+#8 0x55f77f94845e <unknown>
+#9 0x55f77f948f31 <unknown>
+#10 0x55f7800e71ac <unknown>
+#11 0x55f7800e59eb <unknown>
+#12 0x55f7800d06d8 <unknown>
+#13 0x55f7800e661a <unknown>
+#14 0x55f7800b8fb9 <unknown>
+#15 0x55f78010eff8 <unknown>
+#16 0x55f78010f195 <unknown>
+#17 0x55f780124142 <unknown>
+#18 0x7f870f7c88bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 125, in test_rn1_restringir_cadastro_ao_tesoureiro
+    self._verificar_perfil(user, allowed)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 98, in _verificar_perfil
+    self._login(username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro) (user='operador')
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55f78012587a <unknown>
+#1 0x55f77f910f75 <unknown>
+#2 0x55f77f9522f1 <unknown>
+#3 0x55f77f9524e1 <unknown>
+#4 0x55f77f990984 <unknown>
+#5 0x55f77f98f003 <unknown>
+#6 0x55f77f98e911 <unknown>
+#7 0x55f77f949147 <unknown>
+#8 0x55f77f94845e <unknown>
+#9 0x55f77f948f31 <unknown>
+#10 0x55f7800e71ac <unknown>
+#11 0x55f7800e59eb <unknown>
+#12 0x55f7800d06d8 <unknown>
+#13 0x55f7800e661a <unknown>
+#14 0x55f7800b8fb9 <unknown>
+#15 0x55f78010eff8 <unknown>
+#16 0x55f78010f195 <unknown>
+#17 0x55f780124142 <unknown>
+#18 0x7f870f7c88bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 125, in test_rn1_restringir_cadastro_ao_tesoureiro
+    self._verificar_perfil(user, allowed)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 98, in _verificar_perfil
+    self._login(username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro) (user='tecnico')
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55f78012587a <unknown>
+#1 0x55f77f910f75 <unknown>
+#2 0x55f77f9522f1 <unknown>
+#3 0x55f77f9524e1 <unknown>
+#4 0x55f77f990984 <unknown>
+#5 0x55f77f98f003 <unknown>
+#6 0x55f77f98e911 <unknown>
+#7 0x55f77f949147 <unknown>
+#8 0x55f77f94845e <unknown>
+#9 0x55f77f948f31 <unknown>
+#10 0x55f7800e71ac <unknown>
+#11 0x55f7800e59eb <unknown>
+#12 0x55f7800d06d8 <unknown>
+#13 0x55f7800e661a <unknown>
+#14 0x55f7800b8fb9 <unknown>
+#15 0x55f78010eff8 <unknown>
+#16 0x55f78010f195 <unknown>
+#17 0x55f780124142 <unknown>
+#18 0x7f870f7c88bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 125, in test_rn1_restringir_cadastro_ao_tesoureiro
+    self._verificar_perfil(user, allowed)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.py", line 98, in _verificar_perfil
+    self._login(username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 61, in _login
+    self._fill_text("username", username)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 45, in _fill_text
+    element = self._find(key)
+              ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'username' ausente em http://127.0.0.1:8000/entrar/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_capturar_evento_emitido (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_fp_capturar_evento_emitido)
+Emite um evento pela fonte e consulta o registro obtido automaticamente.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55a98ea8887a <unknown>
+#1 0x55a98e273f75 <unknown>
+#2 0x55a98e2b52f1 <unknown>
+#3 0x55a98e2b54e1 <unknown>
+#4 0x55a98e2f3984 <unknown>
+#5 0x55a98e2f2003 <unknown>
+#6 0x55a98e2f1911 <unknown>
+#7 0x55a98e2ac147 <unknown>
+#8 0x55a98e2ab45e <unknown>
+#9 0x55a98e2abf31 <unknown>
+#10 0x55a98ea4a1ac <unknown>
+#11 0x55a98ea489eb <unknown>
+#12 0x55a98ea336d8 <unknown>
+#13 0x55a98ea4961a <unknown>
+#14 0x55a98ea1bfb9 <unknown>
+#15 0x55a98ea71ff8 <unknown>
+#16 0x55a98ea72195 <unknown>
+#17 0x55a98ea87142 <unknown>
+#18 0x7f295859b8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.py", line 97, in test_fp_capturar_evento_emitido
+    self._verificar_evento()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.py", line 88, in _verificar_evento
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_capturar_sem_acao_manual (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_rn1_capturar_sem_acao_manual)
+Confere que o coletor registra o evento sem comando de coleta pela interface.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55bb5105587a <unknown>
+#1 0x55bb50840f75 <unknown>
+#2 0x55bb508822f1 <unknown>
+#3 0x55bb508824e1 <unknown>
+#4 0x55bb508c0984 <unknown>
+#5 0x55bb508bf003 <unknown>
+#6 0x55bb508be911 <unknown>
+#7 0x55bb50879147 <unknown>
+#8 0x55bb5087845e <unknown>
+#9 0x55bb50878f31 <unknown>
+#10 0x55bb510171ac <unknown>
+#11 0x55bb510159eb <unknown>
+#12 0x55bb510006d8 <unknown>
+#13 0x55bb5101661a <unknown>
+#14 0x55bb50fe8fb9 <unknown>
+#15 0x55bb5103eff8 <unknown>
+#16 0x55bb5103f195 <unknown>
+#17 0x55bb51054142 <unknown>
+#18 0x7fd420f798bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.py", line 101, in test_rn1_capturar_sem_acao_manual
+    self._verificar_evento()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.py", line 88, in _verificar_evento
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn2_exibir_dados_do_evento (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_rn2_exibir_dados_do_evento)
+Compara os cinco campos exibidos com os dados da ocorrência e do inversor.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x560b2831387a <unknown>
+#1 0x560b27afef75 <unknown>
+#2 0x560b27b402f1 <unknown>
+#3 0x560b27b404e1 <unknown>
+#4 0x560b27b7e984 <unknown>
+#5 0x560b27b7d003 <unknown>
+#6 0x560b27b7c911 <unknown>
+#7 0x560b27b37147 <unknown>
+#8 0x560b27b3645e <unknown>
+#9 0x560b27b36f31 <unknown>
+#10 0x560b282d51ac <unknown>
+#11 0x560b282d39eb <unknown>
+#12 0x560b282be6d8 <unknown>
+#13 0x560b282d461a <unknown>
+#14 0x560b282a6fb9 <unknown>
+#15 0x560b282fcff8 <unknown>
+#16 0x560b282fd195 <unknown>
+#17 0x560b28312142 <unknown>
+#18 0x7fac0d81c8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.py", line 105, in test_rn2_exibir_dados_do_evento
+    self._verificar_evento()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.py", line 88, in _verificar_evento
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn3_persistir_evento (specs.tests.test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.UC010FunctionalTest.test_rn3_persistir_evento)
+Confere a persistência do evento em nova consulta à aplicação.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x5607e370f87a <unknown>
+#1 0x5607e2efaf75 <unknown>
+#2 0x5607e2f3c2f1 <unknown>
+#3 0x5607e2f3c4e1 <unknown>
+#4 0x5607e2f7a984 <unknown>
+#5 0x5607e2f79003 <unknown>
+#6 0x5607e2f78911 <unknown>
+#7 0x5607e2f33147 <unknown>
+#8 0x5607e2f3245e <unknown>
+#9 0x5607e2f32f31 <unknown>
+#10 0x5607e36d11ac <unknown>
+#11 0x5607e36cf9eb <unknown>
+#12 0x5607e36ba6d8 <unknown>
+#13 0x5607e36d061a <unknown>
+#14 0x5607e36a2fb9 <unknown>
+#15 0x5607e36f8ff8 <unknown>
+#16 0x5607e36f9195 <unknown>
+#17 0x5607e370e142 <unknown>
+#18 0x7f31844328bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.py", line 109, in test_rn3_persistir_evento
+    self._verificar_evento()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS010_captura_e_persistencia_automatica_de_evento_com_dados_do_inversor.py", line 88, in _verificar_evento
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_a1_distinguir_horarios (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_a1_distinguir_horarios)
+Confere os dois horários para eventos de mesmo tipo e descrição.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x556efff7487a <unknown>
+#1 0x556eff75ff75 <unknown>
+#2 0x556eff7a12f1 <unknown>
+#3 0x556eff7a14e1 <unknown>
+#4 0x556eff7df984 <unknown>
+#5 0x556eff7de003 <unknown>
+#6 0x556eff7dd911 <unknown>
+#7 0x556eff798147 <unknown>
+#8 0x556eff79745e <unknown>
+#9 0x556eff797f31 <unknown>
+#10 0x556efff361ac <unknown>
+#11 0x556efff349eb <unknown>
+#12 0x556efff1f6d8 <unknown>
+#13 0x556efff3561a <unknown>
+#14 0x556efff07fb9 <unknown>
+#15 0x556efff5dff8 <unknown>
+#16 0x556efff5e195 <unknown>
+#17 0x556efff73142 <unknown>
+#18 0x7ff7938608bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.py", line 102, in test_a1_distinguir_horarios
+    self._verificar_ocorrencias_distintas()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.py", line 91, in _verificar_ocorrencias_distintas
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_manter_ocorrencias_distintas (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_fp_manter_ocorrencias_distintas)
+Consulta os dois eventos semelhantes emitidos em horários diferentes.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x5586127da87a <unknown>
+#1 0x558611fc5f75 <unknown>
+#2 0x5586120072f1 <unknown>
+#3 0x5586120074e1 <unknown>
+#4 0x558612045984 <unknown>
+#5 0x558612044003 <unknown>
+#6 0x558612043911 <unknown>
+#7 0x558611ffe147 <unknown>
+#8 0x558611ffd45e <unknown>
+#9 0x558611ffdf31 <unknown>
+#10 0x55861279c1ac <unknown>
+#11 0x55861279a9eb <unknown>
+#12 0x5586127856d8 <unknown>
+#13 0x55861279b61a <unknown>
+#14 0x55861276dfb9 <unknown>
+#15 0x5586127c3ff8 <unknown>
+#16 0x5586127c4195 <unknown>
+#17 0x5586127d9142 <unknown>
+#18 0x7f1b08c0a8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.py", line 98, in test_fp_manter_ocorrencias_distintas
+    self._verificar_ocorrencias_distintas()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.py", line 91, in _verificar_ocorrencias_distintas
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_verificar_ocorrencia_antes_do_descarte (specs.tests.test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.UC011FunctionalTest.test_rn1_verificar_ocorrencia_antes_do_descarte)
+Verifica que a comparação considera o momento de ocorrência.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55ee05f0087a <unknown>
+#1 0x55ee056ebf75 <unknown>
+#2 0x55ee0572d2f1 <unknown>
+#3 0x55ee0572d4e1 <unknown>
+#4 0x55ee0576b984 <unknown>
+#5 0x55ee0576a003 <unknown>
+#6 0x55ee05769911 <unknown>
+#7 0x55ee05724147 <unknown>
+#8 0x55ee0572345e <unknown>
+#9 0x55ee05723f31 <unknown>
+#10 0x55ee05ec21ac <unknown>
+#11 0x55ee05ec09eb <unknown>
+#12 0x55ee05eab6d8 <unknown>
+#13 0x55ee05ec161a <unknown>
+#14 0x55ee05e93fb9 <unknown>
+#15 0x55ee05ee9ff8 <unknown>
+#16 0x55ee05eea195 <unknown>
+#17 0x55ee05eff142 <unknown>
+#18 0x7fc4dad7b8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.py", line 106, in test_rn1_verificar_ocorrencia_antes_do_descarte
+    self._verificar_ocorrencias_distintas()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS011_distincao_entre_eventos_semelhantes_e_ocorrencias_em_tempos_diferentes.py", line 91, in _verificar_ocorrencias_distintas
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_a2_registrar_falha_durante_coleta (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_a2_registrar_falha_durante_coleta)
+Registra falha na etapa de eventos mesmo após a sondagem bem-sucedida.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x5582c98f387a <unknown>
+#1 0x5582c90def75 <unknown>
+#2 0x5582c91202f1 <unknown>
+#3 0x5582c91204e1 <unknown>
+#4 0x5582c915e984 <unknown>
+#5 0x5582c915d003 <unknown>
+#6 0x5582c915c911 <unknown>
+#7 0x5582c9117147 <unknown>
+#8 0x5582c911645e <unknown>
+#9 0x5582c9116f31 <unknown>
+#10 0x5582c98b51ac <unknown>
+#11 0x5582c98b39eb <unknown>
+#12 0x5582c989e6d8 <unknown>
+#13 0x5582c98b461a <unknown>
+#14 0x5582c9886fb9 <unknown>
+#15 0x5582c98dcff8 <unknown>
+#16 0x5582c98dd195 <unknown>
+#17 0x5582c98f2142 <unknown>
+#18 0x7f5012abe8bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.py", line 103, in test_a2_registrar_falha_durante_coleta
+    self._verificar_fluxo_comunicacao(check_initial=False)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.py", line 84, in _verificar_fluxo_comunicacao
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_fp_validar_comunicacao_e_registrar_falha (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_fp_validar_comunicacao_e_registrar_falha)
+Observa uma coleta bem-sucedida e outra com falha após a validação.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x557144c9687a <unknown>
+#1 0x557144481f75 <unknown>
+#2 0x5571444c32f1 <unknown>
+#3 0x5571444c34e1 <unknown>
+#4 0x557144501984 <unknown>
+#5 0x557144500003 <unknown>
+#6 0x5571444ff911 <unknown>
+#7 0x5571444ba147 <unknown>
+#8 0x5571444b945e <unknown>
+#9 0x5571444b9f31 <unknown>
+#10 0x557144c581ac <unknown>
+#11 0x557144c569eb <unknown>
+#12 0x557144c416d8 <unknown>
+#13 0x557144c5761a <unknown>
+#14 0x557144c29fb9 <unknown>
+#15 0x557144c7fff8 <unknown>
+#16 0x557144c80195 <unknown>
+#17 0x557144c95142 <unknown>
+#18 0x7f84f18478bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.py", line 99, in test_fp_validar_comunicacao_e_registrar_falha
+    self._verificar_fluxo_comunicacao()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.py", line 84, in _verificar_fluxo_comunicacao
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn1_sondar_antes_de_coletar (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_rn1_sondar_antes_de_coletar)
+Confere a ordem registrada de validação e início da coleta de eventos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x555cdb8a587a <unknown>
+#1 0x555cdb090f75 <unknown>
+#2 0x555cdb0d22f1 <unknown>
+#3 0x555cdb0d24e1 <unknown>
+#4 0x555cdb110984 <unknown>
+#5 0x555cdb10f003 <unknown>
+#6 0x555cdb10e911 <unknown>
+#7 0x555cdb0c9147 <unknown>
+#8 0x555cdb0c845e <unknown>
+#9 0x555cdb0c8f31 <unknown>
+#10 0x555cdb8671ac <unknown>
+#11 0x555cdb8659eb <unknown>
+#12 0x555cdb8506d8 <unknown>
+#13 0x555cdb86661a <unknown>
+#14 0x555cdb838fb9 <unknown>
+#15 0x555cdb88eff8 <unknown>
+#16 0x555cdb88f195 <unknown>
+#17 0x555cdb8a4142 <unknown>
+#18 0x7f64b10218bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.py", line 107, in test_rn1_sondar_antes_de_coletar
+    self._verificar_fluxo_comunicacao()
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.py", line 84, in _verificar_fluxo_comunicacao
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+======================================================================
+FAIL: test_rn2_registrar_falha_de_comunicacao (specs.tests.test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.UC012FunctionalTest.test_rn2_registrar_falha_de_comunicacao)
+Confere a falha de comunicação associada a INV-03 na consulta de tentativas.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 37, in _find
+    return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: 
+Stacktrace:
+#0 0x55f7bf4c087a <unknown>
+#1 0x55f7becabf75 <unknown>
+#2 0x55f7beced2f1 <unknown>
+#3 0x55f7beced4e1 <unknown>
+#4 0x55f7bed2b984 <unknown>
+#5 0x55f7bed2a003 <unknown>
+#6 0x55f7bed29911 <unknown>
+#7 0x55f7bece4147 <unknown>
+#8 0x55f7bece345e <unknown>
+#9 0x55f7bece3f31 <unknown>
+#10 0x55f7bf4821ac <unknown>
+#11 0x55f7bf4809eb <unknown>
+#12 0x55f7bf46b6d8 <unknown>
+#13 0x55f7bf48161a <unknown>
+#14 0x55f7bf453fb9 <unknown>
+#15 0x55f7bf4a9ff8 <unknown>
+#16 0x55f7bf4aa195 <unknown>
+#17 0x55f7bf4bf142 <unknown>
+#18 0x7f748f2c18bb <unknown>
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.py", line 111, in test_rn2_registrar_falha_de_comunicacao
+    self._verificar_fluxo_comunicacao(check_initial=False)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS012_verificacao_da_comunicacao_e_registro_de_falha_na_coleta_de_eventos.py", line 84, in _verificar_fluxo_comunicacao
+    self._registros("eventos", inverter)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 136, in _registros
+    self._find("table")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 39, in _find
+    self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
+AssertionError: Elemento 'table' ausente em http://127.0.0.1:8000/eventos/ — The install worked successfully! Congratulations!
+
+----------------------------------------------------------------------
+Ran 60 tests in 50.361s
+
+FAILED (failures=41, skipped=22)
+
+Código de saída: 1

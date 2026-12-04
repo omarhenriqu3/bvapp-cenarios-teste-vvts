@@ -1,0 +1,53 @@
+Commit sob teste: 7b8bd1ef0b56c9ba2da76c2ac244c28f7f25fe5e
+$ uv run python tools/testar_local.py --browser chrome --pattern test_UCS00[6789]_*.py
+Usinas e perfis de demonstração disponíveis.
+Executando testes funcionais com chrome (headless=true, timeout=10s) em http://127.0.0.1:41393
+test_a1_campos_e_unidades (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a1_campos_e_unidades)
+Salva zero e centavos nos campos obrigatórios sem exigir anexo. ... ok
+test_a1_preencher_exemplo_de_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a1_preencher_exemplo_de_fatura)
+Abre o cadastro com um exemplo editável e um período livre, sem salvar a ficha. ... ok
+test_a2_prazo_historico (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a2_prazo_historico)
+Mostra a fatura no histórico em até cinco segundos após salvar. ... ok
+test_a3_anexo_pdf (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a3_anexo_pdf)
+Rejeita texto disfarçado de PDF e salva um PDF válido no histórico. ... ok
+test_fp_cadastrar_consultar_editar_excluir_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_fp_cadastrar_consultar_editar_excluir_fatura)
+Executa cadastro, consulta, atualização e exclusão lógica com os perfis prescritos. ... ok
+test_rn1_salvar_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_rn1_salvar_fatura)
+Salva todos os dados da fatura informados pelo Tesoureiro. ... ok
+test_rn2_listar_fatura_apos_salvar (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_rn2_listar_fatura_apos_salvar)
+Confere que a resposta de salvamento já conduz ao histórico com a nova fatura. ... ok
+test_a1_rejeitar_valor_invalido (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_a1_rejeitar_valor_invalido)
+Rejeita valor negativo ou com mais de duas casas decimais. ... ok
+test_a2_aceitar_formulario_completo (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_a2_aceitar_formulario_completo)
+Aceita os campos preenchidos com dados válidos no recorte didático. ... ok
+test_fp_rejeitar_campo_obrigatorio_ausente (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_fp_rejeitar_campo_obrigatorio_ausente)
+Envia a fatura sem energia injetada e verifica mensagem e ausência no histórico. ... ok
+test_rn1_validar_campos_antes_de_salvar (specs.tests.test_UCS007_validacao_dos_campos_obrigatorios_e_invalidos_da_fatura.UC007FunctionalTest.test_rn1_validar_campos_antes_de_salvar)
+Verifica obrigatoriedade e valor inválido antes de qualquer persistência. ... ok
+test_a1_repetir_usina_e_periodo (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_a1_repetir_usina_e_periodo)
+Repete usina e mês/ano com outro valor e verifica a rejeição. ... ok
+test_a2_fatura_excluida_logicamente (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_a2_fatura_excluida_logicamente)
+A exclusão retira a fatura do histórico e conserva a chave de unicidade. ... ok
+test_a3_fatura_substituida (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_a3_fatura_substituida)
+Uma correção altera o registro existente e conserva um único item no histórico. ... ok
+test_fp_bloquear_cadastro_duplicado (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_fp_bloquear_cadastro_duplicado)
+Prepara a fatura existente e confirma que duplicá-la mantém um único registro. ... ok
+test_rn1_garantir_unicidade_por_usina_e_periodo (specs.tests.test_UCS008_bloqueio_de_fatura_duplicada_para_a_mesma_usina_e_mes_ano.UC008FunctionalTest.test_rn1_garantir_unicidade_por_usina_e_periodo)
+Confere que mudar os valores não contorna a unicidade por usina e período. ... ok
+test_a1_bloquear_gestor (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a1_bloquear_gestor)
+Bloqueia acesso direto do Gestor ao cadastro. ... ok
+test_a2_bloquear_operador_de_usina (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a2_bloquear_operador_de_usina)
+Bloqueia acesso direto do Operador ao cadastro. ... ok
+test_a3_bloquear_tecnico_de_manutencao (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_a3_bloquear_tecnico_de_manutencao)
+Bloqueia acesso direto do Técnico ao cadastro. ... ok
+test_fp_permitir_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_fp_permitir_tesoureiro)
+Permite ao Tesoureiro autenticado abrir o formulário de cadastro. ... ok
+test_rn1_restringir_cadastro_ao_tesoureiro (specs.tests.test_UCS009_restricao_do_cadastro_de_fatura_ao_perfil_tesoureiro.UC009FunctionalTest.test_rn1_restringir_cadastro_ao_tesoureiro)
+Compara os quatro perfis para a regra comum aos CAs 25772 e 25774. ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 38.624s
+
+OK
+
+Código de saída: 0

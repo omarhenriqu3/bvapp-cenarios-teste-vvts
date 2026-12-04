@@ -1,0 +1,41 @@
+{% extends "bvapp/base.html" %}
+{% load l10n %}
+{% block title %}Faturas de injeção mensal · BVapp{% endblock %}
+{% block content %}
+<h1>Faturas de injeção mensal</h1>
+<div class="actions">
+  <form method="get" class="filter">
+    <div><label for="id_filter_period">Mês/ano</label>
+    <input id="id_filter_period" name="period" value="{{ period }}" placeholder="AAAA-MM"></div>
+    <button id="filtrar" type="submit">Filtrar</button>
+  </form>
+  {% if may_write %}<a class="button" href="{% url 'invoice_create' %}">Cadastrar fatura</a>{% endif %}
+</div>
+{% if filter_error %}<p role="alert">{{ filter_error }}</p>{% endif %}
+<div class="card table-wrap">
+  <table id="faturas">
+    <thead><tr>
+      <th scope="col">Usina</th><th scope="col">Mês/ano</th>
+      <th scope="col">Injetada (kWh)</th><th scope="col">Consumida (kWh)</th>
+      <th scope="col">Créditos (kWh)</th><th scope="col">Valor (R$)</th>
+      <th scope="col">Comprovante</th>
+      {% if may_write or may_delete %}<th scope="col">Ações</th>{% endif %}
+    </tr></thead>
+    <tbody>
+      {% for invoice in invoices %}
+      <tr data-period="{{ invoice.period|date:'Y-m' }}">
+        <td>{{ invoice.plant }}</td><td>{{ invoice.period|date:'Y-m' }}</td>
+        <td>{{ invoice.injected|unlocalize }}</td><td>{{ invoice.consumed|unlocalize }}</td>
+        <td>{{ invoice.credits|unlocalize }}</td><td>{{ invoice.amount|unlocalize }}</td>
+        <td>{% if invoice.has_pdf %}<a href="{% url 'invoice_pdf' invoice.pk %}">Baixar PDF</a>{% else %}—{% endif %}</td>
+        {% if may_write or may_delete %}<td>
+          {% if may_write %}<a data-action="editar" href="{% url 'invoice_edit' invoice.pk %}">Editar</a>{% endif %}
+          {% if may_delete %}<a data-action="excluir" href="{% url 'invoice_delete' invoice.pk %}">Excluir</a>{% endif %}
+        </td>{% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if not invoices %}<p class="muted">Nenhuma fatura encontrada.</p>{% endif %}
+</div>
+{% endblock %}

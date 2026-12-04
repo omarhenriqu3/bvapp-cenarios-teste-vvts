@@ -3,7 +3,13 @@ name = "bvapp-didatico"
 version = "0.1.0"
 description = "Documentação de cenários funcionais do BVapp"
 requires-python = ">=3.11"
-dependencies = ["django>=5.2"]
+dependencies = [
+    "django>=5.2,<5.3",
+    "selenium>=4.32,<5",
+    "Faker>=37,<41",
+    "pypdf>=6,<7",
+    "filelock>=3.18,<4",
+]
 
 [tool.uv]
 package = false

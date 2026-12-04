@@ -1,0 +1,13 @@
+{% extends "bvapp/base.html" %}
+{% block title %}Operação solar · BVapp{% endblock %}
+{% block content %}
+<h1>Operação solar</h1>
+<div class="home-links">
+  <section class="card"><a href="{% url 'measurements' %}">Medições dos inversores</a>
+    <p class="muted">Consulte leituras e tentativas de coleta por inversor.</p></section>
+  <section class="card"><a href="{% url 'events' %}">Eventos dos inversores</a>
+    <p class="muted">Consulte ocorrências e registros de comunicação.</p></section>
+  <section class="card"><a href="{% url 'invoices' %}">Faturas de injeção mensal</a>
+    <p class="muted">Acesse o histórico do mês por usina.</p></section>
+</div>
+{% endblock %}

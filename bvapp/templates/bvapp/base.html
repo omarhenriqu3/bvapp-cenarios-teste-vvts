@@ -1,0 +1,33 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}BVapp{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'bvapp/site.css' %}">
+</head>
+<body>
+<header>
+  <nav aria-label="Principal">
+    <a class="brand" href="{% url 'home' %}">BVapp</a>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'measurements' %}">Medições</a>
+    <a href="{% url 'events' %}">Eventos</a>
+    <a href="{% url 'invoices' %}">Faturas</a>
+    <div class="session">
+      {% if user.is_authenticated %}
+      <span id="usuario-atual">{{ user.get_username }}</span>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sair</button></form>
+      {% else %}
+      <a href="{% url 'login' %}">Entrar</a>
+      {% endif %}
+    </div>
+  </nav>
+</header>
+<main>
+  {% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

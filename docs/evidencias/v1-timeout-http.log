@@ -1,0 +1,6 @@
+Commit sob teste: 8b1fc803c5e7265ee5e08c342d740c3c9318795f
+Fonte HTTP local: um inversor responde imediatamente e o outro leva 35 segundos. Timeout padrão sem override.
+Leitura do inversor rápido disponível após 0.30 s.
+Falha real de HTTP registrada e reagendada após 30.38 s.
+
+Código de saída: 0

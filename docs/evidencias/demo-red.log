@@ -1,0 +1,105 @@
+Commit sob teste: db2ace3d961110bb83a40bef9d67c97f7b17134c
+Usinas e perfis de demonstração disponíveis.
+Executando testes funcionais com chrome (headless=true, timeout=2s) em http://127.0.0.1:60313
+test_a1_associacao_indefinida (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_a1_associacao_indefinida)
+Rejeita uma leitura que a fonte identifica como sendo de outro inversor. ... FAIL
+test_a2_consultar_antes_da_conclusao (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_a2_consultar_antes_da_conclusao)
+Antes da primeira coleta bem-sucedida, a consulta fica vazia. ... ERROR
+test_a1_preencher_exemplo_de_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a1_preencher_exemplo_de_fatura)
+Abre o cadastro com um exemplo editável e um período livre, sem salvar a ficha. ... FAIL
+
+======================================================================
+ERROR: test_a2_consultar_antes_da_conclusao (specs.tests.test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.UC005FunctionalTest.test_a2_consultar_antes_da_conclusao)
+Antes da primeira coleta bem-sucedida, a consulta fica vazia.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS005_disponibilizacao_dos_dados_para_consulta_em_ate_1_minuto.py", line 122, in test_a2_consultar_antes_da_conclusao
+    self._message("empty", "Nenhum registro encontrado")
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 80, in _message
+    self._wait_for_dom(
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/support.py", line 49, in _wait_for_dom
+    return wait.until(during_navigation, message)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/.venv/lib/python3.12/site-packages/selenium/webdriver/support/wait.py", line 121, in until
+    raise TimeoutException(message, screen, stacktrace)
+selenium.common.exceptions.TimeoutException: Message: Mensagem esperada em 'empty': 'Nenhum registro encontrado'
+Stacktrace:
+#0 0x55cdc629387a <unknown>
+#1 0x55cdc5a7ef75 <unknown>
+#2 0x55cdc5ac02f1 <unknown>
+#3 0x55cdc5ac04e1 <unknown>
+#4 0x55cdc5afe984 <unknown>
+#5 0x55cdc5afd003 <unknown>
+#6 0x55cdc5afc911 <unknown>
+#7 0x55cdc5ab7147 <unknown>
+#8 0x55cdc5ab645e <unknown>
+#9 0x55cdc5ab6f31 <unknown>
+#10 0x55cdc62551ac <unknown>
+#11 0x55cdc62539eb <unknown>
+#12 0x55cdc623e6d8 <unknown>
+#13 0x55cdc625461a <unknown>
+#14 0x55cdc6226fb9 <unknown>
+#15 0x55cdc627cff8 <unknown>
+#16 0x55cdc627d195 <unknown>
+#17 0x55cdc6292142 <unknown>
+#18 0x7f31e042e8bb <unknown>
+
+
+======================================================================
+FAIL: test_a1_associacao_indefinida (specs.tests.test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.UC002FunctionalTest.test_a1_associacao_indefinida)
+Rejeita uma leitura que a fonte identifica como sendo de outro inversor.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS002_registro_de_timestamp_e_associacao_da_leitura_ao_inversor.py", line 111, in test_a1_associacao_indefinida
+    self.assertEqual(attempt[:3], [inverter["code"], "leitura", "falha"])
+AssertionError: Lists differ: ['INV-01-fb05a03a25b5', 'leitura', 'ok'] != ['INV-01-fb05a03a25b5', 'leitura', 'falha']
+
+First differing element 2:
+'ok'
+'falha'
+
+- ['INV-01-fb05a03a25b5', 'leitura', 'ok']
+?                                     ^^
+
++ ['INV-01-fb05a03a25b5', 'leitura', 'falha']
+?                                     ^^^^^
+
+
+======================================================================
+FAIL: test_a1_preencher_exemplo_de_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_a1_preencher_exemplo_de_fatura)
+Abre o cadastro com um exemplo editável e um período livre, sem salvar a ficha.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.py", line 149, in test_a1_preencher_exemplo_de_fatura
+    self.assertRegex(first_period, r"^[0-9]{4}-[0-9]{2}$")
+AssertionError: Regex didn't match: '^[0-9]{4}-[0-9]{2}$' not found in ''
+
+----------------------------------------------------------------------
+Ran 3 tests in 5.752s
+
+FAILED (failures=2, errors=1)
+
+Últimas linhas de simulador:
+
+
+Últimas linhas de django:
+[04/Dec/2026 00:05:39] "GET /medicoes/ HTTP/1.1" 200 1811
+[04/Dec/2026 00:05:39] "GET /static/bvapp/site.css HTTP/1.1" 200 2694
+[04/Dec/2026 00:05:40] "GET /medicoes/?inverter=INV-01-fb05a03a25b5 HTTP/1.1" 200 2074
+[04/Dec/2026 00:05:40] "GET /entrar/ HTTP/1.1" 200 1257
+[04/Dec/2026 00:05:40] "GET /static/bvapp/site.css HTTP/1.1" 200 2694
+[04/Dec/2026 00:05:40] "POST /entrar/ HTTP/1.1" 302 0
+[04/Dec/2026 00:05:40] "GET /faturas/ HTTP/1.1" 200 1619
+[04/Dec/2026 00:05:41] "GET /medicoes/ HTTP/1.1" 200 2272
+[04/Dec/2026 00:05:41] "GET /medicoes/?inverter=INV-01-f201d2c8d4fd HTTP/1.1" 200 2047
+[04/Dec/2026 00:05:41] "GET /medicoes/?inverter=INV-01-f201d2c8d4fd HTTP/1.1" 200 2182
+[04/Dec/2026 00:05:44] "GET /entrar/ HTTP/1.1" 200 1257
+[04/Dec/2026 00:05:44] "GET /static/bvapp/site.css HTTP/1.1" 200 2694
+[04/Dec/2026 00:05:44] "POST /entrar/ HTTP/1.1" 302 0
+[04/Dec/2026 00:05:44] "GET /faturas/ HTTP/1.1" 200 1709
+[04/Dec/2026 00:05:45] "GET /faturas/nova/ HTTP/1.1" 200 2499
+
+Últimas linhas de coletor:
+
+
+Código de saída: 1
