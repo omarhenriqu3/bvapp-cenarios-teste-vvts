@@ -6,7 +6,7 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 
 from selenium import webdriver
-from selenium.common.exceptions import TimeoutException
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select
 
@@ -53,6 +53,13 @@ class BrowserActions:
     def _visit(self, name):
         self.driver.get(self.routes[name])
 
+    def _aplicar_filtro(self, field, value):
+        table = self._find("table")
+        self._fill_text(field, value)
+        self._click("filter")
+        self.wait.until(EC.staleness_of(table))
+        self._find("table")
+
     def _message(self, key, expected):
         self.assertIn(expected, self._find(key).text)
 
@@ -90,9 +97,7 @@ class InvoiceActions(BrowserActions):
 
     def _linhas_periodo(self, period):
         self._visit("historico")
-        self._fill_text("filter_period", period)
-        self._click("filter")
-        self._find("table")
+        self._aplicar_filtro("filter_period", period)
         return [row for row in self.driver.find_elements(*self.locators["rows"])
                 if row.is_displayed() and row.get_dom_attribute("data-period") == period]
 
@@ -133,10 +138,7 @@ class TelemetryActions(BrowserActions):
 
     def _registros(self, page, inverter):
         self._visit(page)
-        self._find("table")
-        self._fill_text("filter_inverter", inverter["code"])
-        self._click("filter")
-        self._find("table")
+        self._aplicar_filtro("filter_inverter", inverter["code"])
 
     def _aguardar_registros(self, table, minimum, *, timeout=None):
         def read_rows(driver):
@@ -152,5 +154,11 @@ class TelemetryActions(BrowserActions):
             driver.refresh()
             return False
 
+        def rows_after_navigation(driver):
+            try:
+                return expected_rows(driver)
+            except StaleElementReferenceException:
+                return False
+
         wait = self.wait if timeout is None else type(self.wait)(self.driver, timeout)
-        return wait.until(expected_rows, f"{minimum} linha(s) esperada(s) em {table}")
+        return wait.until(rows_after_navigation, f"{minimum} linha(s) esperada(s) em {table}")
