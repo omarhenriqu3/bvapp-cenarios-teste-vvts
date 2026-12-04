@@ -1,0 +1,37 @@
+Commit sob teste: 5717312f56556e63074373c5386b4a0fa3d2600c
+
+$ uv run python tools/testar_local.py --browser chrome -- specs/tests/test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.py
+Usinas e perfis de demonstração disponíveis.
+Executando testes funcionais com chrome (headless=true, timeout=10s) em http://127.0.0.1:60605
+test_a1_inversor_sem_classificacao (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_a1_inversor_sem_classificacao)
+D01: critério de classificação de ativo em aberto. ... skipped 'D01: critério de classificação de ativo em aberto.'
+test_a2_nenhum_inversor_ativo (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_a2_nenhum_inversor_ativo)
+D01: comportamento do ciclo global em aberto. ... skipped 'D01: comportamento do ciclo global em aberto.'
+test_fp_coletar_inversores_ativos (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_fp_coletar_inversores_ativos)
+Consulta dois ciclos automáticos para todos os inversores ativos. ... ok
+test_rn1_respeitar_intervalo (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_rn1_respeitar_intervalo)
+Verifica 15 minutos entre as coletas sem ação de coleta na interface. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 10.947s
+
+OK (skipped=2)
+
+$ uv run python tools/testar_local.py --browser firefox -- specs/tests/test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.py
+Usinas e perfis de demonstração disponíveis.
+Executando testes funcionais com firefox (headless=true, timeout=10s) em http://127.0.0.1:40693
+test_a1_inversor_sem_classificacao (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_a1_inversor_sem_classificacao)
+D01: critério de classificação de ativo em aberto. ... skipped 'D01: critério de classificação de ativo em aberto.'
+test_a2_nenhum_inversor_ativo (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_a2_nenhum_inversor_ativo)
+D01: comportamento do ciclo global em aberto. ... skipped 'D01: comportamento do ciclo global em aberto.'
+test_fp_coletar_inversores_ativos (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_fp_coletar_inversores_ativos)
+Consulta dois ciclos automáticos para todos os inversores ativos. ... ok
+test_rn1_respeitar_intervalo (specs.tests.test_UCS001_coleta_automatica_dos_inversores_ativos_a_cada_15_minutos.UC001FunctionalTest.test_rn1_respeitar_intervalo)
+Verifica 15 minutos entre as coletas sem ação de coleta na interface. ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 12.406s
+
+OK (skipped=2)
+
+Código de saída: 0
