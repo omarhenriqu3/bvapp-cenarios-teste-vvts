@@ -30,3 +30,11 @@ As saídas mostram o commit executado e o código de retorno. O RED aponta os el
 | Timeout HTTP padrão | `8b1fc80` | [Coleta com duas respostas independentes](v1-timeout-http.log). O inversor rápido é registrado enquanto a outra resposta ainda está pendente |
 
 Os logs originais permanecem acima para mostrar a evolução desde a especificação inicial. A única parte da política de novas tentativas parametrizada sem regra oficial é a quantidade e o intervalo de retentativas.
+
+## Dados e regras de demonstração
+
+| Etapa | Revisão executada | Evidência |
+|---|---|---|
+| Cenários de demonstração | `db2ace3` | Treze cenários passam a usar regras explícitas. UC006 também verifica o preenchimento automático e a sugestão de um mês livre. |
+| RED | `db2ace3` | [Chrome](demo-red.log). A ficha ainda estava vazia, a fonte podia informar um inversor incorreto e o aviso de consulta vazia ainda não tinha identificação para o teste. |
+| GREEN | `604fbad` | [Chrome](demo-green-chrome.log), [Firefox](demo-green-firefox.log) e [unittest](demo-unitarios.log). |

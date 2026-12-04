@@ -36,3 +36,7 @@
 | D13 | Falha na validação impede a coleta. O registro contém inversor, momento e motivo e fica na listagem de eventos. O timeout próprio da sondagem ainda está em aberto. |
 | D14 | Captura, campos e persistência mantêm rastreabilidade nos CAs originais. Decisão de unificar os critérios ainda em aberto. |
 | UC005 A2 | Comportamento esperado em consulta antes da conclusão do ciclo segue em aberto. |
+
+## Decisões para a demonstração
+
+As [regras didáticas](decisoes_didaticas.md) fornecem os resultados esperados para os cenários que estavam em aberto. A classificação de inversores vem do inventário; a análise usa a consulta histórica; a correção de fatura é uma edição; um evento incompleto gera diagnóstico. Os CAs de captura e persistência continuam rastreáveis. A quantidade e o intervalo oficiais de retentativas ainda dependem da RF-4.1.03.

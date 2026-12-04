@@ -24,6 +24,8 @@ Ao atualizar uma instalação, faça uma cópia do seu `db.sqlite3` para a pasta
 
 Acesse [http://localhost:8000](http://localhost:8000). Para entrar, use a senha definida com um dos usuários `tesoureiro`, `gestor`, `operador` ou `tecnico`. O comando de demonstração mantém as senhas de contas já existentes.
 
+Em **Faturas → Cadastrar fatura**, o formulário abre com dados fictícios e um mês livre. Você pode editar tudo antes de salvar e usar o mesmo fluxo para mostrar a consulta, a edição ou a validação de campos.
+
 Para ver medições e eventos, inicie a fonte e o coletor em dois terminais adicionais, na raiz do projeto.
 
 ```bash
