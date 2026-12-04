@@ -89,8 +89,20 @@ class UC001FunctionalTest(TelemetryActions, unittest.TestCase):
             self.assertEqual(len(primeiro), 1)
             self.assertEqual(primeiro[0][:4], [inverter["code"], inverter["plant"], inverter["now"], inverter["value"]])
         for inverter in ativos:
-            self._avancar_relogio(inverter, seconds=15 * 60)
+            self._avancar_relogio(inverter, seconds=15 * 60 - 1)
+
+        # A primeira leitura deste inversor comprova que o coletor já consultou
+        # o inventário atualizado com o relógio dos inversores anteriores.
+        controle = self._gerar_inversor("INV-CONTROLE")
+        self._publicar_fonte(controle)
+        self._registros("medicoes", controle)
+        self._aguardar_registros("readings", 1)
+
+        for inverter in ativos:
             self._registros("medicoes", inverter)
+            linhas = self._aguardar_registros("readings", 1)
+            self.assertEqual(len(linhas), 1, "O inversor foi coletado antes de completar 15 minutos.")
+            self._avancar_relogio(inverter, seconds=1)
             linhas = self._aguardar_registros("readings", 2)
             self.assertEqual(len(linhas), 2)
             self.assertEqual(linhas[1][2], inverter["now"])
