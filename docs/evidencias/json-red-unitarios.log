@@ -1,0 +1,24 @@
+Commit sob teste: eb3d0f8d6192adc6fdcf14281ebe825f06169686
+test_invoice_store (unittest.loader._FailedTest.test_invoice_store) ... ERROR
+
+======================================================================
+ERROR: test_invoice_store (unittest.loader._FailedTest.test_invoice_store)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_invoice_store
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/unit_tests/test_invoice_store.py", line 10, in <module>
+    from bvapp.invoice_store import DuplicateInvoice, InvoiceNotFound, InvoiceStore
+ModuleNotFoundError: No module named 'bvapp.invoice_store'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+
+Código de saída: 1

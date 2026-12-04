@@ -1,0 +1,42 @@
+Commit sob teste: eb3d0f8d6192adc6fdcf14281ebe825f06169686
+Usinas e perfis de demonstração disponíveis.
+Executando testes funcionais com chrome (headless=true, timeout=10s) em http://127.0.0.1:60643
+test_fp_cadastrar_consultar_editar_excluir_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_fp_cadastrar_consultar_editar_excluir_fatura)
+Executa cadastro, consulta, atualização e exclusão lógica com os perfis prescritos. ... Error sending stats to Plausible: error sending request for url (https://plausible.io/api/event)
+FAIL
+
+======================================================================
+FAIL: test_fp_cadastrar_consultar_editar_excluir_fatura (specs.tests.test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.UC006FunctionalTest.test_fp_cadastrar_consultar_editar_excluir_fatura)
+Executa cadastro, consulta, atualização e exclusão lógica com os perfis prescritos.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.py", line 126, in test_fp_cadastrar_consultar_editar_excluir_fatura
+    self._verificar_arquivo_fatura(data)
+  File "/workspace/scratch/28e4633e6ee5/bvapp-cenarios-teste-vvts-main/specs/tests/test_UCS006_ciclo_crud_da_fatura_mensal_de_injecao.py", line 108, in _verificar_arquivo_fatura
+    self.assertTrue(file.is_file(), "A interface deve persistir o CRUD em faturas.json.")
+AssertionError: False is not true : A interface deve persistir o CRUD em faturas.json.
+
+----------------------------------------------------------------------
+Ran 1 test in 7.993s
+
+FAILED (failures=1)
+
+Últimas linhas de simulador:
+
+
+Últimas linhas de django:
+[04/Dec/2026 00:20:54] "GET / HTTP/1.1" 200 1161
+[04/Dec/2026 00:21:00] "GET /entrar/ HTTP/1.1" 200 1257
+[04/Dec/2026 00:21:00] "GET /static/bvapp/site.css HTTP/1.1" 200 2694
+[04/Dec/2026 00:21:01] "POST /entrar/ HTTP/1.1" 302 0
+[04/Dec/2026 00:21:01] "GET /faturas/ HTTP/1.1" 200 1709
+[04/Dec/2026 00:21:01] "GET /faturas/nova/ HTTP/1.1" 200 2683
+[04/Dec/2026 00:21:01] "POST /faturas/nova/ HTTP/1.1" 302 0
+[04/Dec/2026 00:21:01] "GET /faturas/ HTTP/1.1" 200 2006
+[04/Dec/2026 00:21:02] "GET /faturas/ HTTP/1.1" 200 1967
+[04/Dec/2026 00:21:02] "GET /faturas/?period=2028-10 HTTP/1.1" 200 1974
+
+Últimas linhas de coletor:
+
+
+Código de saída: 1
