@@ -82,13 +82,13 @@ class UC010FunctionalTest(TelemetryActions, unittest.TestCase):
 
     def _verificar_evento(self):
         inverter = self._gerar_inversor()
-        event = {"occurred_at": REFERENCE.isoformat(), "kind": "Alerta", "description": self.fake.sentence()}
+        event = {"occurred_at": REFERENCE.isoformat(), "kind": "alarme", "severity": "Alerta", "description": self.fake.sentence()}
         inverter["events"].append(event)
         self._publicar_fonte(inverter)
         self._registros("eventos", inverter)
         row, = self._aguardar_registros("events", 1)
         self.assertEqual(row, [inverter["code"], inverter["plant"], event["occurred_at"],
-                               event["kind"], event["description"]])
+                               "Alarme", event["description"], event["severity"]])
         self.driver.refresh()
         self.assertEqual(self._aguardar_registros("events", 1), [row])
 
@@ -101,7 +101,7 @@ class UC010FunctionalTest(TelemetryActions, unittest.TestCase):
         self._verificar_evento()
 
     def test_rn2_exibir_dados_do_evento(self):
-        """Compara os cinco campos exibidos com os dados da ocorrência e do inversor."""
+        """Compara os seis campos exibidos com os dados da ocorrência e do inversor."""
         self._verificar_evento()
 
     def test_rn3_persistir_evento(self):
@@ -112,9 +112,19 @@ class UC010FunctionalTest(TelemetryActions, unittest.TestCase):
     def test_a1_dados_incompletos(self):
         """D11: tratamento de evento incompleto em aberto."""
 
-    @unittest.skip("D11: catálogo de severidade em aberto.")
     def test_a2_severidade(self):
-        """D11: catálogo de severidade em aberto."""
+        """Exibe a severidade e o tipo informados pela fonte."""
+        inverter = self._gerar_inversor()
+        for kind, severity in (("alarme", "Alerta"), ("aviso", "Informação"), ("falha", "Crítico")):
+            inverter["events"].append({
+                "occurred_at": REFERENCE.isoformat(), "kind": kind,
+                "description": self.fake.sentence(), "severity": severity,
+            })
+        self._publicar_fonte(inverter)
+        self._registros("eventos", inverter)
+        rows = self._aguardar_registros("events", 3)
+        self.assertEqual({(row[3], row[-1]) for row in rows},
+                         {("Alarme", "Alerta"), ("Aviso", "Informação"), ("Falha", "Crítico")})
 
     @unittest.skip("D14: relação normativa entre CAs em aberto.")
     def test_a3_sobreposicao_dos_criterios(self):

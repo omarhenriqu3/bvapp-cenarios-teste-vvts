@@ -84,14 +84,14 @@ class UC011FunctionalTest(TelemetryActions, unittest.TestCase):
         first = REFERENCE - timedelta(hours=1)
         second = REFERENCE
         description = self.fake.sentence()
-        occurrences = [{"occurred_at": t.isoformat(), "kind": "Alerta", "description": description}
+        occurrences = [{"occurred_at": t.isoformat(), "kind": "alarme", "description": description, "severity": "Alerta"}
                        for t in (first, second)]
         inverter["events"] = occurrences
         self._publicar_fonte(inverter)
         self._registros("eventos", inverter)
         rows = self._aguardar_registros("events", 2)
         self.assertEqual(rows, [[inverter["code"], inverter["plant"], occurrence["occurred_at"],
-                                occurrence["kind"], occurrence["description"]] for occurrence in occurrences])
+                                "Alarme", occurrence["description"], "Alerta"] for occurrence in occurrences])
 
     def test_fp_manter_ocorrencias_distintas(self):
         """Consulta os dois eventos semelhantes emitidos em horários diferentes."""
@@ -105,13 +105,27 @@ class UC011FunctionalTest(TelemetryActions, unittest.TestCase):
         """Verifica que a comparação considera o momento de ocorrência."""
         self._verificar_ocorrencias_distintas()
 
-    @unittest.skip("D12: chave normativa de duplicidade em aberto.")
     def test_a2_mesmo_timestamp(self):
-        """D12: chave normativa de duplicidade em aberto."""
+        """Descarta uma ocorrência idêntica no mesmo segundo."""
+        self._verificar_janela_duplicidade(offset=0)
 
-    @unittest.skip("D12: janela temporal oficial em aberto.")
     def test_a3_timestamps_proximos(self):
-        """D12: janela temporal oficial em aberto."""
+        """Descarta a duplicata aos 59 s e preserva a ocorrência aos 60 s."""
+        self._verificar_janela_duplicidade(offset=59)
+
+    def _verificar_janela_duplicidade(self, *, offset):
+        inverter = self._gerar_inversor()
+        description = self.fake.sentence()
+        inverter["events"] = [
+            {"occurred_at": (REFERENCE + timedelta(seconds=seconds)).isoformat(),
+             "kind": "alarme", "description": description, "severity": "Alerta"}
+            for seconds in (0, offset, 60)
+        ]
+        self._publicar_fonte(inverter)
+        self._registros("eventos", inverter)
+        rows = self._aguardar_registros("events", 2)
+        self.assertEqual([row[2] for row in rows],
+                         [REFERENCE.isoformat(), (REFERENCE + timedelta(seconds=60)).isoformat()])
 
 
 if __name__ == "__main__":

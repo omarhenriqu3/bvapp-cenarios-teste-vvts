@@ -110,9 +110,18 @@ class UC012FunctionalTest(TelemetryActions, unittest.TestCase):
         """Confere a falha de comunicação associada a INV-03 na consulta de tentativas."""
         self._verificar_fluxo_comunicacao(check_initial=False)
 
-    @unittest.skip("D13: comportamento após falha da validação em aberto.")
     def test_a1_falha_na_validacao_previa(self):
-        """D13: comportamento após falha da validação em aberto."""
+        """Registra inversor, data e motivo sem iniciar a consulta ao feed."""
+        inverter = self._gerar_inversor("INV-03", "Solar Beta", mode="offline")
+        inverter["events"] = [{"occurred_at": inverter["now"], "kind": "falha",
+                               "description": self.fake.sentence(), "severity": "Crítico"}]
+        self._publicar_fonte(inverter)
+        self._registros("eventos", inverter)
+        rows = self._aguardar_registros("attempts", 1)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][:4], [inverter["code"], "sondagem", "falha", inverter["now"]])
+        self.assertTrue(rows[0][5].strip())
+        self.assertEqual(self.driver.find_elements(*LOCATORS["events"]), [])
 
     @unittest.skip("D13: timeout normativo em aberto.")
     def test_a3_timeout_da_comunicacao(self):

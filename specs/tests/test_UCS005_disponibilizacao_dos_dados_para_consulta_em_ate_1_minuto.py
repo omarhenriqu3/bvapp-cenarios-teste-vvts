@@ -90,8 +90,10 @@ class UC005FunctionalTest(TelemetryActions, unittest.TestCase):
         self._publicar_fonte(inverter)
         self._registros("medicoes", inverter)
         row, = self._aguardar_registros("readings", 1, timeout=60)
-        self.assertEqual(row[:4], [inverter["code"], inverter["plant"], inverter["now"], inverter["value"]])
-        completed_at = datetime.fromisoformat(row[4])
+        self.assertEqual(row[:5], [inverter["code"], inverter["plant"],
+            self._hora_da_medicao(inverter), inverter["power"], inverter["energy"],
+        ])
+        completed_at = datetime.fromisoformat(row[5])
         elapsed = (datetime.now(timezone.utc) - completed_at).total_seconds()
         self.assertGreaterEqual(elapsed, 0)
         self.assertLessEqual(elapsed, 60, "A leitura ultrapassou o prazo de disponibilização.")

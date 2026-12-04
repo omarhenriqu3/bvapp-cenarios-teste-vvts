@@ -87,7 +87,9 @@ class UC004FunctionalTest(TelemetryActions, unittest.TestCase):
         self.assertEqual(attempt[0:3], [indisponivel["code"], "leitura", "falha"])
         self._registros("medicoes", disponivel)
         reading, = self._aguardar_registros("readings", 1)
-        self.assertEqual(reading[:4], [disponivel["code"], disponivel["plant"], disponivel["now"], disponivel["value"]])
+        self.assertEqual(reading[:5], [disponivel["code"], disponivel["plant"],
+            self._hora_da_medicao(disponivel), disponivel["power"], disponivel["energy"],
+        ])
 
     def test_fp_continuar_coleta(self):
         """Consulta o sucesso de INV-02 no mesmo ciclo em que INV-01 está indisponível."""

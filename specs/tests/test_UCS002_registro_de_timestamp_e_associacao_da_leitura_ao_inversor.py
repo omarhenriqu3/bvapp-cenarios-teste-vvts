@@ -84,7 +84,9 @@ class UC002FunctionalTest(TelemetryActions, unittest.TestCase):
         self._publicar_fonte(inverter)
         self._registros("medicoes", inverter)
         row, = self._aguardar_registros("readings", 1)
-        self.assertEqual(row[:4], [inverter["code"], inverter["plant"], inverter["now"], inverter["value"]])
+        self.assertEqual(row[:5], [inverter["code"], inverter["plant"],
+            self._hora_da_medicao(inverter), inverter["power"], inverter["energy"],
+        ])
         self.driver.refresh()
         self.assertEqual(self._aguardar_registros("readings", 1), [row])
 
@@ -104,9 +106,13 @@ class UC002FunctionalTest(TelemetryActions, unittest.TestCase):
     def test_a1_associacao_indefinida(self):
         """D02: resposta a uma associação inconclusiva em aberto."""
 
-    @unittest.skip("D02: tolerância e fuso oficiais em aberto.")
     def test_a2_precisao_timestamp(self):
-        """D02: tolerância e fuso oficiais em aberto."""
+        """Exibe a hora de coleta em UTC-03:00 com precisão de um segundo."""
+        inverter = self._gerar_inversor(now="2026-03-01T13:00:00.987654+00:00")
+        self._publicar_fonte(inverter)
+        self._registros("medicoes", inverter)
+        reading, = self._aguardar_registros("readings", 1)
+        self.assertEqual(reading[2], "2026-03-01T10:00:00-03:00")
 
     @unittest.skip("D06: escopo da análise em aberto.")
     def test_a3_analise(self):

@@ -148,10 +148,17 @@ class TelemetryActions(BrowserActions):
             "mode": "online",
             "active": True,
             "value": str(self.fake.random_int(50, 2000)),
+            "power": str(self.fake.random_int(5, 49)),
+            "energy": str(self.fake.random_int(50, 2000)),
             "events": [],
             "now": REFERENCE.isoformat(),
             **overrides,
         }
+
+    @staticmethod
+    def _hora_da_medicao(inverter):
+        offset = timezone(timedelta(hours=-3))
+        return datetime.fromisoformat(inverter["now"]).astimezone(offset).isoformat(timespec="seconds")
 
     def _publicar_fonte(self, *fixtures):
         request = Request(f"{SIMULATOR_URL}/fixtures", data=json.dumps(fixtures).encode(),

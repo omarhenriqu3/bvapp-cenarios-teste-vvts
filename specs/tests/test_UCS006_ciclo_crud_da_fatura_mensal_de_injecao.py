@@ -28,6 +28,9 @@ Dúvidas para os stakeholders:
 
 import os
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import monotonic
 
 from faker import Faker
 from selenium.webdriver.common.by import By
@@ -47,6 +50,9 @@ ROUTES = {
 }
 
 LOCATORS = {
+    "pdf_input": (By.ID, "id_pdf_file"),
+    "pdf_download": (By.LINK_TEXT, "Baixar PDF"),
+    "form": (By.ID, "form-fatura"),
     "username": (By.ID, "id_username"),
     "password": (By.ID, "id_password"),
     "login": (By.ID, "entrar"),
@@ -139,17 +145,54 @@ class UC006FunctionalTest(InvoiceActions, unittest.TestCase):
         self.assertTrue(any(row.get_dom_attribute("data-period") == data["period"]
                             for row in self.driver.find_elements(*LOCATORS["rows"])))
 
-    @unittest.skip("D07: unidades e faixas oficiais em aberto.")
     def test_a1_campos_e_unidades(self):
-        """D07: unidades e faixas oficiais em aberto."""
+        """Salva zero e centavos nos campos obrigatórios sem exigir anexo."""
+        self._login("tesoureiro")
+        data = self._gerar_fatura()
+        data.update(injected="0", consumed="0.09", credits="1.01", amount="0.24")
+        self._cadastrar(data)
+        self._message("success", "Fatura cadastrada")
+        self._verificar_fatura(data)
 
-    @unittest.skip("D09: limite mensurável oficial em aberto.")
     def test_a2_prazo_historico(self):
-        """D09: limite mensurável oficial em aberto."""
+        """Mostra a fatura no histórico em até cinco segundos após salvar."""
+        self._login("tesoureiro")
+        data = self._gerar_fatura()
+        self._visit("cadastrar")
+        self._preencher_fatura(data)
+        started = monotonic()
+        self._click("save")
+        self._wait_for_dom(
+            lambda driver: driver.current_url == ROUTES["historico"] and any(
+                row.get_dom_attribute("data-period") == data["period"]
+                for row in driver.find_elements(*LOCATORS["rows"])
+            ),
+            timeout=max(0, 5 - (monotonic() - started)),
+        )
+        self.assertLessEqual(monotonic() - started, 5)
 
-    @unittest.skip("D07: exigência do anexo PDF em aberto.")
     def test_a3_anexo_pdf(self):
-        """D07: exigência do anexo PDF em aberto."""
+        """Rejeita texto disfarçado de PDF e salva um PDF válido no histórico."""
+        self._login("tesoureiro")
+        data = self._gerar_fatura()
+        pdf = Path(__file__).with_name("fixtures") / "fatura.pdf"
+        with TemporaryDirectory() as directory:
+            forged = Path(directory) / "fatura.pdf"
+            forged.write_text("texto com extensao pdf")
+            self._visit("cadastrar")
+            self._preencher_fatura(data)
+            self._find("pdf_input").send_keys(str(forged))
+            self._click("save")
+            self._message("error", "PDF válido")
+            self.assertEqual(self._linhas_periodo(data["period"]), [])
+
+        self._visit("cadastrar")
+        self._preencher_fatura(data)
+        self._find("pdf_input").send_keys(str(pdf))
+        self._click("save")
+        self._message("success", "Fatura cadastrada")
+        row = self._verificar_fatura(data)
+        self.assertTrue(row.find_element(*LOCATORS["pdf_download"]).is_displayed())
 
 
 if __name__ == "__main__":

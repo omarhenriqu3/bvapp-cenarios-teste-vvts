@@ -87,7 +87,9 @@ class UC001FunctionalTest(TelemetryActions, unittest.TestCase):
             self._registros("medicoes", inverter)
             primeiro = self._aguardar_registros("readings", 1)
             self.assertEqual(len(primeiro), 1)
-            self.assertEqual(primeiro[0][:4], [inverter["code"], inverter["plant"], inverter["now"], inverter["value"]])
+            self.assertEqual(primeiro[0][:5], [inverter["code"], inverter["plant"],
+            self._hora_da_medicao(inverter), inverter["power"], inverter["energy"],
+        ])
         for inverter in ativos:
             self._avancar_relogio(inverter, seconds=15 * 60 - 1)
 
@@ -105,7 +107,7 @@ class UC001FunctionalTest(TelemetryActions, unittest.TestCase):
             self._avancar_relogio(inverter, seconds=1)
             linhas = self._aguardar_registros("readings", 2)
             self.assertEqual(len(linhas), 2)
-            self.assertEqual(linhas[1][2], inverter["now"])
+            self.assertEqual(linhas[1][2], self._hora_da_medicao(inverter))
             self.assertEqual(datetime.fromisoformat(linhas[1][2]) - datetime.fromisoformat(linhas[0][2]),
                              timedelta(minutes=15))
         self._registros("medicoes", inativo)

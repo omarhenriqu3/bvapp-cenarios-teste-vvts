@@ -41,11 +41,13 @@ HEADLESS = os.getenv("SELENIUM_HEADLESS", "true").lower() in ("1", "true", "yes"
 WAIT_TIMEOUT = int(os.getenv("SELENIUM_TIMEOUT", "10"))
 
 ROUTES = {
+    "dashboard": f"{BASE_URL}/dashboard/",
     "medicoes": f"{BASE_URL}/medicoes/",
     "eventos": f"{BASE_URL}/eventos/",
 }
 
 LOCATORS = {
+    "dashboard_status": (By.CSS_SELECTOR, "[data-status='offline']"),
     "table": (By.ID, "registros"),
     "filter_inverter": (By.ID, "id_inverter"),
     "filter": (By.ID, "filtrar"),
@@ -92,7 +94,7 @@ class UC003FunctionalTest(TelemetryActions, unittest.TestCase):
         self._avancar_relogio(inverter, seconds=delay, mode="online")
         self._registros("medicoes", inverter)
         reading, = self._aguardar_registros("readings", 1)
-        self.assertEqual(reading[2:4], [retry_at.isoformat(), inverter["value"]])
+        self.assertEqual(reading[2:5], [self._hora_da_medicao(inverter), inverter["power"], inverter["energy"]])
         self.assertEqual(self._aguardar_registros("attempts", 2)[1][2], "ok")
 
     def test_fp_registrar_falha_e_reagendar(self):
@@ -107,9 +109,22 @@ class UC003FunctionalTest(TelemetryActions, unittest.TestCase):
     def test_a1_rf_nao_disponivel(self):
         """D03: texto da RF-4.1.03 não fornecido."""
 
-    @unittest.skip("D04: estado final esperado em aberto.")
     def test_a2_tentativas_esgotadas(self):
-        """D04: estado final esperado em aberto."""
+        """Mostra o inversor offline e a falha de coleta nas duas consultas."""
+        inverter = self._gerar_inversor(mode="timeout")
+        self._publicar_fonte(inverter)
+        delay = int(os.getenv("BVAPP_RETRY_INTERVAL", "60"))
+        retries = int(os.getenv("BVAPP_RETRIES", "2"))
+        for attempt in range(retries + 1):
+            self._registros("medicoes", inverter)
+            self._aguardar_registros("attempts", attempt + 1)
+            if attempt < retries:
+                self._avancar_relogio(inverter, seconds=delay)
+        self._registros("dashboard", inverter)
+        self._message("dashboard_status", "Offline")
+        self._registros("eventos", inverter)
+        attempts = self._aguardar_registros("attempts", 3)
+        self.assertTrue(any(row[:3] == [inverter["code"], "leitura", "falha"] for row in attempts))
 
 
 if __name__ == "__main__":
