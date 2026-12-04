@@ -1,0 +1,154 @@
+"""
+UC006 - Ciclo CRUD da fatura mensal de injeção
+
+Objetivo: Documentar o fluxo completo de cadastro, consulta, atualização e exclusão lógica de uma fatura mensal.
+
+Requisitos:
+- Feature 23849 - Cadastro manual de Injeção de Energia mensal; CAs 25769 e 25773. Para fechar CRUD, atualização da Feature 28855 e exclusão da Feature 23853 são incluídas somente neste cenário.
+
+Ator:
+- Tesoureiro; Gestor para a etapa de exclusão, conforme feature externa usada para fechar CRUD.
+
+Pré-condições:
+- Cadastro, consulta histórica, edição e exclusão lógica estão disponíveis para a execução documental.
+- A edição (Feature 28855) e a exclusão (Feature 23853) são pré-condições/etapas de fechamento do CRUD; não ampliam a rastreabilidade dos CAs próprios da Feature 23849.
+
+Dados de teste:
+- Usina Solar Alfa; 03/2026; Energia Injetada=1200; Energia Consumida=400; Créditos de Energia=200; Valores Financeiros=500; unidade e faixas NÃO DEFINIDAS (D07).
+
+Resultado esperado (resumo):
+- A fatura é salva e aparece na consulta histórica; a atualização reflete na consulta posterior e a exclusão lógica a retira da listagem padrão conforme as features externas.
+
+Autor: Omar Henrique
+
+Dúvidas para os stakeholders:
+- D07
+- D09
+"""
+
+import os
+import unittest
+
+from faker import Faker
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+
+from specs.tests.support import InvoiceActions, create_driver
+
+BASE_URL = os.getenv("APP_BASE_URL", "http://localhost:8000").rstrip("/")
+BROWSER = os.getenv("SELENIUM_BROWSER", "firefox").lower()
+HEADLESS = os.getenv("SELENIUM_HEADLESS", "true").lower() in ("1", "true", "yes")
+WAIT_TIMEOUT = int(os.getenv("SELENIUM_TIMEOUT", "10"))
+
+ROUTES = {
+    "login": f"{BASE_URL}/entrar/",
+    "historico": f"{BASE_URL}/faturas/",
+    "cadastrar": f"{BASE_URL}/faturas/nova/",
+}
+
+LOCATORS = {
+    "username": (By.ID, "id_username"),
+    "password": (By.ID, "id_password"),
+    "login": (By.ID, "entrar"),
+    "user": (By.ID, "usuario-atual"),
+    "plant": (By.ID, "id_plant"),
+    "period": (By.ID, "id_period"),
+    "injected": (By.ID, "id_injected"),
+    "consumed": (By.ID, "id_consumed"),
+    "credits": (By.ID, "id_credits"),
+    "amount": (By.ID, "id_amount"),
+    "save": (By.ID, "salvar"),
+    "success": (By.CSS_SELECTOR, "[role='status']"),
+    "error": (By.CSS_SELECTOR, ".errorlist"),
+    "denied": (By.ID, "acesso-negado"),
+    "table": (By.ID, "faturas"),
+    "filter_period": (By.ID, "id_filter_period"),
+    "filter": (By.ID, "filtrar"),
+    "rows": (By.CSS_SELECTOR, "#faturas tbody tr[data-period]"),
+    "cells": (By.TAG_NAME, "td"),
+    "edit": (By.CSS_SELECTOR, "[data-action='editar']"),
+    "delete": (By.CSS_SELECTOR, "[data-action='excluir']"),
+    "confirm": (By.ID, "confirmar"),
+}
+
+
+def build_driver():
+    """Inicializa Firefox ou Chrome conforme as variáveis de ambiente."""
+    return create_driver(BROWSER, HEADLESS)
+
+
+class UC006FunctionalTest(InvoiceActions, unittest.TestCase):
+    """Cenários funcionais de UC006 pelo navegador."""
+
+    routes = ROUTES
+    locators = LOCATORS
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.fake = Faker("pt_BR")
+        if seed := os.getenv("BVAPP_FAKER_SEED"):
+            cls.fake.seed_instance(int(seed) + 6)
+
+    def setUp(self) -> None:
+        self.driver = build_driver()
+        self.wait = WebDriverWait(self.driver, WAIT_TIMEOUT)
+
+    def tearDown(self) -> None:
+        self.driver.quit()
+
+    def test_fp_cadastrar_consultar_editar_excluir_fatura(self):
+        """Executa cadastro, consulta, atualização e exclusão lógica com os perfis prescritos."""
+        data = self._gerar_fatura()
+        self._login("tesoureiro")
+        self._cadastrar(data)
+        self._message("success", "Fatura cadastrada")
+        row = self._verificar_fatura(data)
+
+        row.find_element(*LOCATORS["edit"]).click()
+        data["injected"] = str(int(data["injected"]) + 50)
+        self._fill_text("injected", data["injected"])
+        self._click("save")
+        self._message("success", "Fatura atualizada")
+        self._verificar_fatura(data)
+
+        self._login("gestor")
+        row = self._verificar_fatura(data)
+        row.find_element(*LOCATORS["delete"]).click()
+        self._click("confirm")
+        self._message("success", "Fatura excluída")
+        self.assertEqual(self._linhas_periodo(data["period"]), [])
+
+    def test_rn1_salvar_fatura(self):
+        """Salva todos os dados da fatura informados pelo Tesoureiro."""
+        data = self._gerar_fatura()
+        self._login("tesoureiro")
+        self._cadastrar(data)
+        self._message("success", "Fatura cadastrada")
+        self._verificar_fatura(data)
+
+    def test_rn2_listar_fatura_apos_salvar(self):
+        """Confere que a resposta de salvamento já conduz ao histórico com a nova fatura."""
+        data = self._gerar_fatura()
+        self._login("tesoureiro")
+        self._cadastrar(data)
+        self._message("success", "Fatura cadastrada")
+        self.assertEqual(self.driver.current_url, ROUTES["historico"])
+        self._find("table")
+        self.assertTrue(any(row.get_dom_attribute("data-period") == data["period"]
+                            for row in self.driver.find_elements(*LOCATORS["rows"])))
+
+    @unittest.skip("D07: unidades e faixas oficiais em aberto.")
+    def test_a1_campos_e_unidades(self):
+        """D07: unidades e faixas oficiais em aberto."""
+
+    @unittest.skip("D09: limite mensurável oficial em aberto.")
+    def test_a2_prazo_historico(self):
+        """D09: limite mensurável oficial em aberto."""
+
+    @unittest.skip("D07: exigência do anexo PDF em aberto.")
+    def test_a3_anexo_pdf(self):
+        """D07: exigência do anexo PDF em aberto."""
+
+
+if __name__ == "__main__":
+    unittest.main()

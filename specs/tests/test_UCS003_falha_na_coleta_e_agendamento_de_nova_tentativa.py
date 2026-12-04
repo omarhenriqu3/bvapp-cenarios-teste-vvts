@@ -1,0 +1,116 @@
+"""
+UC003 - Falha na coleta e agendamento de nova tentativa
+
+Objetivo: Verificar o registro de uma tentativa de coleta falha e o agendamento de nova tentativa.
+
+Requisitos:
+- Feature 23817 - Coleta automática de dados; CA 24965.
+
+Ator:
+- Sistema BVapp (processo automático)
+
+Pré-condições:
+- A política de timeout e novas tentativas de RF-4.1.03 precisa ser fornecida para uma execução objetiva; está ausente do backlog consultado (D03).
+
+Dados de teste:
+- INV-01; Usina Solar Alfa; ciclo 03/2026; limite de tempo, quantidade e intervalo de tentativas NÃO DEFINIDOS (D03).
+
+Resultado esperado (resumo):
+- Quando uma coleta não é concluída no tempo esperado, o sistema registra a tentativa como falha e agenda nova tentativa conforme RF-4.1.03.
+
+Autor: Omar Henrique
+
+Dúvidas para os stakeholders:
+- D03
+- D04
+"""
+
+import os
+import unittest
+from datetime import datetime, timedelta
+
+from faker import Faker
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+
+from specs.tests.support import TelemetryActions, create_driver
+
+BASE_URL = os.getenv("APP_BASE_URL", "http://localhost:8000").rstrip("/")
+BROWSER = os.getenv("SELENIUM_BROWSER", "firefox").lower()
+HEADLESS = os.getenv("SELENIUM_HEADLESS", "true").lower() in ("1", "true", "yes")
+WAIT_TIMEOUT = int(os.getenv("SELENIUM_TIMEOUT", "10"))
+
+ROUTES = {
+    "medicoes": f"{BASE_URL}/medicoes/",
+    "eventos": f"{BASE_URL}/eventos/",
+}
+
+LOCATORS = {
+    "table": (By.ID, "registros"),
+    "filter_inverter": (By.ID, "id_inverter"),
+    "filter": (By.ID, "filtrar"),
+    "readings": (By.CSS_SELECTOR, "#registros tbody tr"),
+    "events": (By.CSS_SELECTOR, "#registros tbody tr"),
+    "attempts": (By.CSS_SELECTOR, "#tentativas tbody tr"),
+    "cells": (By.TAG_NAME, "td"),
+}
+
+
+def build_driver():
+    """Inicializa Firefox ou Chrome conforme as variáveis de ambiente."""
+    return create_driver(BROWSER, HEADLESS)
+
+
+class UC003FunctionalTest(TelemetryActions, unittest.TestCase):
+    """Cenários funcionais de UC003 pelo navegador."""
+
+    routes = ROUTES
+    locators = LOCATORS
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.fake = Faker("pt_BR")
+        if seed := os.getenv("BVAPP_FAKER_SEED"):
+            cls.fake.seed_instance(int(seed) + 3)
+
+    def setUp(self) -> None:
+        self.driver = build_driver()
+        self.wait = WebDriverWait(self.driver, WAIT_TIMEOUT)
+
+    def tearDown(self) -> None:
+        self.driver.quit()
+
+    def _verificar_falha_e_retentativa(self):
+        inverter = self._gerar_inversor(mode="timeout")
+        self._publicar_fonte(inverter)
+        self._registros("medicoes", inverter)
+        attempt, = self._aguardar_registros("attempts", 1)
+        self.assertEqual(attempt[:4], [inverter["code"], "leitura", "falha", inverter["now"]])
+        retry_at = datetime.fromisoformat(attempt[4])
+        delay = int(os.getenv("BVAPP_RETRY_INTERVAL", "60"))
+        self.assertEqual(retry_at, datetime.fromisoformat(inverter["now"]) + timedelta(seconds=delay))
+        self._avancar_relogio(inverter, seconds=delay, mode="online")
+        self._registros("medicoes", inverter)
+        reading, = self._aguardar_registros("readings", 1)
+        self.assertEqual(reading[2:4], [retry_at.isoformat(), inverter["value"]])
+        self.assertEqual(self._aguardar_registros("attempts", 2)[1][2], "ok")
+
+    def test_fp_registrar_falha_e_reagendar(self):
+        """Verifica que o timeout da fonte é registrado e uma nova tentativa coleta o valor."""
+        self._verificar_falha_e_retentativa()
+
+    def test_rn1_politica_de_retentativa(self):
+        """Compara o reagendamento com o intervalo parametrizado do ambiente didático."""
+        self._verificar_falha_e_retentativa()
+
+    @unittest.skip("D03: texto da RF-4.1.03 não fornecido.")
+    def test_a1_rf_nao_disponivel(self):
+        """D03: texto da RF-4.1.03 não fornecido."""
+
+    @unittest.skip("D04: estado final esperado em aberto.")
+    def test_a2_tentativas_esgotadas(self):
+        """D04: estado final esperado em aberto."""
+
+
+if __name__ == "__main__":
+    unittest.main()

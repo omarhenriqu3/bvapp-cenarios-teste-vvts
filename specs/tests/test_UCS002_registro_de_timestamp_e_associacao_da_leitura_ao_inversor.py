@@ -1,0 +1,117 @@
+"""
+UC002 - Registro de timestamp e associação da leitura ao inversor
+
+Objetivo: Verificar o registro de data e hora e a persistência das leituras associadas ao inversor correspondente.
+
+Requisitos:
+- Feature 23817 - Coleta automática de dados; CAs 24963 e 28851.
+
+Ator:
+- Sistema BVapp (processo automático)
+
+Pré-condições:
+- Há um ciclo de coleta concluído para INV-01, da Usina Solar Alfa.
+
+Dados de teste:
+- INV-01; Usina Solar Alfa; data/hora de referência 2026-03-01 10:00; precisão e fuso do timestamp não definidos (D02).
+
+Resultado esperado (resumo):
+- Cada coleta registra data e hora associadas ao inversor correspondente e toda leitura obtida é armazenada.
+
+Autor: Omar Henrique
+
+Dúvidas para os stakeholders:
+- D02
+- D06
+"""
+
+import os
+import unittest
+
+from faker import Faker
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+
+from specs.tests.support import TelemetryActions, create_driver
+
+BASE_URL = os.getenv("APP_BASE_URL", "http://localhost:8000").rstrip("/")
+BROWSER = os.getenv("SELENIUM_BROWSER", "firefox").lower()
+HEADLESS = os.getenv("SELENIUM_HEADLESS", "true").lower() in ("1", "true", "yes")
+WAIT_TIMEOUT = int(os.getenv("SELENIUM_TIMEOUT", "10"))
+
+ROUTES = {
+    "medicoes": f"{BASE_URL}/medicoes/",
+    "eventos": f"{BASE_URL}/eventos/",
+}
+
+LOCATORS = {
+    "table": (By.ID, "registros"),
+    "filter_inverter": (By.ID, "id_inverter"),
+    "filter": (By.ID, "filtrar"),
+    "readings": (By.CSS_SELECTOR, "#registros tbody tr"),
+    "events": (By.CSS_SELECTOR, "#registros tbody tr"),
+    "attempts": (By.CSS_SELECTOR, "#tentativas tbody tr"),
+    "cells": (By.TAG_NAME, "td"),
+}
+
+
+def build_driver():
+    """Inicializa Firefox ou Chrome conforme as variáveis de ambiente."""
+    return create_driver(BROWSER, HEADLESS)
+
+
+class UC002FunctionalTest(TelemetryActions, unittest.TestCase):
+    """Cenários funcionais de UC002 pelo navegador."""
+
+    routes = ROUTES
+    locators = LOCATORS
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.fake = Faker("pt_BR")
+        if seed := os.getenv("BVAPP_FAKER_SEED"):
+            cls.fake.seed_instance(int(seed) + 2)
+
+    def setUp(self) -> None:
+        self.driver = build_driver()
+        self.wait = WebDriverWait(self.driver, WAIT_TIMEOUT)
+
+    def tearDown(self) -> None:
+        self.driver.quit()
+
+    def _consultar_leitura_persistida(self):
+        inverter = self._gerar_inversor()
+        self._publicar_fonte(inverter)
+        self._registros("medicoes", inverter)
+        row, = self._aguardar_registros("readings", 1)
+        self.assertEqual(row[:4], [inverter["code"], inverter["plant"], inverter["now"], inverter["value"]])
+        self.driver.refresh()
+        self.assertEqual(self._aguardar_registros("readings", 1), [row])
+
+    def test_fp_registrar_leitura(self):
+        """Confere data, hora e associação à usina e ao inversor na consulta."""
+        self._consultar_leitura_persistida()
+
+    def test_rn1_associar_timestamp(self):
+        """Confere o timestamp de referência no mesmo registro que identifica o inversor."""
+        self._consultar_leitura_persistida()
+
+    def test_rn2_armazenar_leitura(self):
+        """Confere que o valor coletado continua disponível em nova requisição."""
+        self._consultar_leitura_persistida()
+
+    @unittest.skip("D02: resposta a uma associação inconclusiva em aberto.")
+    def test_a1_associacao_indefinida(self):
+        """D02: resposta a uma associação inconclusiva em aberto."""
+
+    @unittest.skip("D02: tolerância e fuso oficiais em aberto.")
+    def test_a2_precisao_timestamp(self):
+        """D02: tolerância e fuso oficiais em aberto."""
+
+    @unittest.skip("D06: escopo da análise em aberto.")
+    def test_a3_analise(self):
+        """D06: escopo da análise em aberto."""
+
+
+if __name__ == "__main__":
+    unittest.main()
