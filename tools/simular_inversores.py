@@ -50,7 +50,7 @@ class InverterHandler(BaseHTTPRequestHandler):
         if operation == "reading":
             if source["mode"] in ("offline", "timeout"):
                 return self.send_json({"error": source["mode"]}, 504)
-            return self.send_json({"value": source["value"]})
+            return self.send_json({field: source[field] for field in ("power", "energy")})
         if operation == "events":
             if source["mode"] in ("offline", "event_failure"):
                 return self.send_json({"error": "Falha de comunicação"}, 503)
@@ -76,9 +76,9 @@ if __name__ == "__main__":
             ("INV-03", "Solar Beta", False, "750"),
         ):
             INVERTERS[code] = {
-                "code": code, "plant": plant, "active": active, "now": None, "value": value,
+                "code": code, "plant": plant, "active": active, "now": None, "power": "8.5", "energy": value,
                 "mode": "online", "events": [
-                    {"occurred_at": now, "kind": "Operação", "description": "Inversor iniciado."},
+                    {"occurred_at": now, "kind": "aviso", "description": "Inversor iniciado.", "severity": "Informação"},
                 ],
             }
     with ThreadingHTTPServer(("127.0.0.1", options.port), InverterHandler) as server:

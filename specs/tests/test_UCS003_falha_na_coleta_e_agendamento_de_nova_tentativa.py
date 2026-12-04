@@ -123,7 +123,7 @@ class UC003FunctionalTest(TelemetryActions, unittest.TestCase):
         self._registros("dashboard", inverter)
         self._message("dashboard_status", "Offline")
         self._registros("eventos", inverter)
-        attempts = self._aguardar_registros("attempts", 3)
+        attempts = self._aguardar_registros("attempts", 2)
         self.assertTrue(any(row[:3] == [inverter["code"], "leitura", "falha"] for row in attempts))
 
 

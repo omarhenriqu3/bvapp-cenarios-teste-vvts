@@ -1,14 +1,17 @@
+from io import BytesIO
+
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
-from django.http import Http404
+from django.db.models import Exists, OuterRef, Q
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods
 
 from bvapp.forms import InvoiceDeletionForm, InvoiceForm
-from bvapp.models import Attempt, Event, Invoice, Reading
-from bvapp.rules import may_delete_invoice, may_write_invoice, parse_period
+from bvapp.models import Attempt, Event, Inverter, Invoice, Reading
+from bvapp.rules import may_delete_invoice, may_write_invoice, measurement_timestamp, parse_period
 
 
 def home(request):
@@ -26,7 +29,12 @@ def denied(request):
 @login_required
 def invoices(request):
     period = request.GET.get("period", "").strip()
-    queryset = Invoice.objects.select_related("plant").filter(deleted_at__isnull=True)
+    queryset = (
+        Invoice.objects.select_related("plant")
+        .defer("pdf_file")
+        .filter(deleted_at__isnull=True)
+        .annotate(has_pdf=Exists(Invoice.objects.filter(pk=OuterRef("pk"), pdf_file__isnull=False)))
+    )
     error = ""
     if period:
         try:
@@ -63,19 +71,25 @@ def invoice_edit(request, pk):
 
 def invoice_form(request, invoice=None):
     creating = invoice is None
-    form = InvoiceForm(request.POST if request.method == "POST" else None, instance=invoice)
+    form = InvoiceForm(
+        request.POST if request.method == "POST" else None,
+        request.FILES if request.method == "POST" else None,
+        instance=invoice,
+    )
     if request.method == "POST" and form.is_valid():
+        values = {field: form.cleaned_data[field] for field in InvoiceForm.Meta.fields}
+        if attachment := form.cleaned_data["pdf_file"]:
+            values["pdf_file"] = attachment.read()
         try:
             with transaction.atomic():
                 if creating:
-                    form.save()
+                    Invoice.objects.create(**values)
                 else:
-                    values = {field: form.cleaned_data[field] for field in InvoiceForm.Meta.fields}
                     if not Invoice.objects.filter(pk=invoice.pk, deleted_at__isnull=True).update(**values):
                         raise Http404("Fatura já excluída.")
         except IntegrityError:
             conflicting = Invoice.objects.filter(
-                plant=form.instance.plant, period=form.instance.period,
+                plant=values["plant"], period=values["period"],
             ).exclude(pk=invoice.pk if invoice else None)
             if not conflicting.exists():
                 raise
@@ -104,21 +118,43 @@ def invoice_delete(request, pk):
     return render(request, "bvapp/invoice_delete.html", {"invoice": invoice, "form": form})
 
 
+@login_required
+def invoice_pdf(request, pk):
+    invoice = get_object_or_404(Invoice, pk=pk, deleted_at__isnull=True, pdf_file__isnull=False)
+    return FileResponse(
+        BytesIO(invoice.pdf_file), as_attachment=True,
+        filename=f"fatura-{invoice.pk}.pdf", content_type="application/pdf",
+    )
+
+
+def dashboard(request):
+    code = request.GET.get("inverter", "").strip()
+    failures = Attempt.objects.filter(inverter_id=OuterRef("pk"), exhausted=True)
+    inverters = Inverter.objects.select_related("plant").annotate(
+        had_exhausted_failure=Exists(failures),
+    ).order_by("code")
+    if code:
+        inverters = inverters.filter(code=code)
+    return render(request, "bvapp/dashboard.html", {"inverters": inverters, "code": code})
+
+
 def measurements(request):
     code = request.GET.get("inverter", "").strip()
     readings = Reading.objects.select_related("inverter", "inverter__plant").order_by("collected_at", "pk")
     if code:
         readings = readings.filter(inverter__code=code)
     rows = [
-        (reading.inverter.code, reading.inverter.plant.name, reading.collected_at.isoformat(),
-         format(reading.value.normalize(), "f"), reading.completed_at.isoformat())
+        (reading.inverter.code, reading.inverter.plant.name, measurement_timestamp(reading.collected_at),
+         display_decimal(reading.power), display_decimal(reading.energy),
+         reading.completed_at.isoformat(), display_decimal(reading.value))
         for reading in readings
     ]
     return render_telemetry(
         request,
         code=code,
         title="Medições dos inversores",
-        headers=("Inversor", "Usina", "Coletado em", "Leitura", "Ciclo concluído em"),
+        headers=("Inversor", "Usina", "Coletado em", "Potência (kW)", "Energia gerada (kWh)",
+                 "Ciclo concluído em", "Leitura de versão anterior"),
         rows=rows,
         phases=("leitura",),
     )
@@ -130,21 +166,30 @@ def events(request):
     if code:
         events = events.filter(inverter__code=code)
     rows = [
-        (event.inverter.code, event.inverter.plant.name, event.occurred_at.isoformat(), event.kind, event.description)
+        (event.inverter.code, event.inverter.plant.name, event.occurred_at.isoformat(),
+         event.get_kind_display(), event.description, event.get_severity_display())
         for event in events
     ]
     return render_telemetry(
         request,
         code=code,
         title="Eventos dos inversores",
-        headers=("Inversor", "Usina", "Ocorrido em", "Tipo", "Descrição"),
+        headers=("Inversor", "Usina", "Ocorrido em", "Tipo", "Descrição", "Severidade"),
         rows=rows,
         phases=("sondagem", "eventos"),
+        include_exhausted=True,
     )
 
 
-def render_telemetry(request, *, code, title, headers, rows, phases):
-    attempts = Attempt.objects.select_related("inverter").filter(phase__in=phases).order_by("scheduled_at", "pk")
+def display_decimal(value):
+    return format(value.normalize(), "f") if value is not None else "—"
+
+
+def render_telemetry(request, *, code, title, headers, rows, phases, include_exhausted=False):
+    criteria = Q(phase__in=phases)
+    if include_exhausted:
+        criteria |= Q(exhausted=True)
+    attempts = Attempt.objects.select_related("inverter").filter(criteria).order_by("scheduled_at", "pk")
     if code:
         attempts = attempts.filter(inverter__code=code)
     return render(request, "bvapp/telemetry.html", {

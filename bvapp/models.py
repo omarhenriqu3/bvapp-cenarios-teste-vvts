@@ -20,6 +20,7 @@ class Invoice(models.Model):
     amount = models.DecimalField(max_digits=12, decimal_places=2)
     deleted_at = models.DateTimeField(null=True, blank=True)
     deletion_reason = models.CharField(max_length=500, blank=True)
+    pdf_file = models.BinaryField(null=True, blank=True)
 
     class Meta:
         ordering = ("-period", "plant__name")
@@ -36,13 +37,16 @@ class Inverter(models.Model):
     reading_due = models.DateTimeField(null=True)
     event_due = models.DateTimeField(null=True)
     retry_count = models.PositiveIntegerField(default=0)
+    offline = models.BooleanField(default=False)
 
 
 class Reading(models.Model):
     inverter = models.ForeignKey(Inverter, on_delete=models.PROTECT)
     scheduled_at = models.DateTimeField()
     collected_at = models.DateTimeField()
-    value = models.DecimalField(max_digits=16, decimal_places=4)
+    value = models.DecimalField(max_digits=16, decimal_places=4, null=True)
+    power = models.DecimalField(max_digits=16, decimal_places=4, null=True)
+    energy = models.DecimalField(max_digits=16, decimal_places=4, null=True)
     completed_at = models.DateTimeField()
 
     class Meta:
@@ -52,12 +56,24 @@ class Reading(models.Model):
 
 
 class Event(models.Model):
+    class Kind(models.TextChoices):
+        ALARM = "alarme", "Alarme"
+        FAILURE = "falha", "Falha"
+        WARNING = "aviso", "Aviso"
+
+    class Severity(models.TextChoices):
+        INFORMATION = "Informação", "Informação"
+        ALERT = "Alerta", "Alerta"
+        CRITICAL = "Crítico", "Crítico"
+
     inverter = models.ForeignKey(Inverter, on_delete=models.PROTECT)
     occurred_at = models.DateTimeField()
-    kind = models.CharField(max_length=100)
+    kind = models.CharField(max_length=100, choices=Kind.choices)
+    severity = models.CharField(max_length=16, choices=Severity.choices, blank=True)
     description = models.CharField(max_length=500)
 
     class Meta:
+        indexes = [models.Index(fields=("inverter", "kind", "occurred_at"), name="event_dedup_window_idx")]
         constraints = [
             models.UniqueConstraint(fields=("inverter", "occurred_at", "kind", "description"),
                                     name="event_occurrence_unique"),
@@ -71,3 +87,4 @@ class Attempt(models.Model):
     scheduled_at = models.DateTimeField()
     next_at = models.DateTimeField(null=True, blank=True)
     detail = models.CharField(max_length=240, blank=True)
+    exhausted = models.BooleanField(default=False)

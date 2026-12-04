@@ -1,17 +1,19 @@
 """Integração HTTP com a fonte de inversores e persistência das coletas."""
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone as utc_timezone
 from decimal import Decimal, InvalidOperation
-from urllib.error import URLError
+from threading import Lock
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import urlopen
 
-from django.db import transaction
+from django.db import connections, transaction
 from django.utils import timezone
 
 from bvapp.models import Attempt, Event, Inverter, Plant, Reading
-from bvapp.rules import next_cycle
+from bvapp.rules import EVENT_DEDUP_WINDOW, next_cycle
 
 logger = logging.getLogger(__name__)
 
@@ -29,6 +31,13 @@ class InverterSource:
         try:
             with urlopen(f"{self.url}/{path}", timeout=self.timeout) as response:
                 return json.load(response)
+        except HTTPError as error:
+            with error:
+                try:
+                    reason = json.load(error).get("error")
+                except (AttributeError, OSError, ValueError):
+                    reason = None
+            raise SourceError(str(reason or error)) from error
         except (URLError, OSError, ValueError) as error:
             raise SourceError(str(error)) from error
 
@@ -47,16 +56,29 @@ class Collector:
         self.source = source
         self.policy = policy
         self.use_source_clock = use_source_clock
+        self._writes = Lock()
 
     def tick(self):
-        for info in self.source.inventory():
-            try:
-                self.process_inverter(info)
-            except (KeyError, TypeError, ValueError) as error:
-                # Um item de inventário malformado não impede os demais.
-                logger.warning("Inversor ignorado: %s", error)
+        # Chamadas de rede independentes. As escritas SQLite permanecem serializadas.
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            list(pool.map(self.process_inverter, self.source.inventory()))
 
     def process_inverter(self, info):
+        try:
+            with self._writes:
+                inverter, now = self.prepare_inverter(info)
+            if not inverter.active:
+                return
+            if inverter.reading_due <= now:
+                self.collect_reading(inverter, now)
+            if inverter.event_due <= now:
+                self.collect_events(inverter, now)
+        except (KeyError, TypeError, ValueError) as error:
+            logger.warning("Inversor ignorado: %s", error)
+        finally:
+            connections.close_all()
+
+    def prepare_inverter(self, info):
         code = info["code"]
         plant_name = info["plant"]
         active = info["active"]
@@ -72,47 +94,61 @@ class Collector:
         plant, _ = Plant.objects.get_or_create(name=plant_name)
         inverter, _ = Inverter.objects.get_or_create(code=code, defaults={"plant": plant, "active": active})
         if inverter.plant_id != plant.pk or inverter.active != active:
-            Inverter.objects.filter(pk=inverter.pk).update(plant=plant, active=active)
-        if not active:
-            return
-        if inverter.reading_due is None:
+            inverter.plant = plant
+            inverter.active = active
+            inverter.save(update_fields=("plant", "active"))
+        if active and inverter.reading_due is None:
             Inverter.objects.filter(pk=inverter.pk, reading_due__isnull=True).update(
                 reading_cycle=now, reading_due=now, event_due=now,
             )
             inverter.refresh_from_db()
-        if inverter.reading_due <= now:
-            self.collect_reading(inverter, now)
-        if inverter.event_due <= now:
-            self.collect_events(inverter, now)
+        return inverter, now
 
     def collect_reading(self, inverter, now):
         due = inverter.reading_due
         error = ""
-        value = None
+        values = {}
         try:
             payload = self.source.call(inverter.code, "reading")
-            value = Decimal(str(payload["value"]))
-            if not value.is_finite() or abs(value) >= Decimal("1000000000000"):
-                raise ValueError("Grandeza inválida.")
+            for field in ("power", "energy"):
+                value = Decimal(str(payload[field]))
+                if not value.is_finite() or abs(value) >= Decimal("1000000000000"):
+                    raise ValueError(f"Grandeza inválida: {field}.")
+                values[field] = value
         except (SourceError, InvalidOperation, KeyError, TypeError, ValueError) as exc:
             error = str(exc) or type(exc).__name__
         completed = timezone.now()
         after_attempt = now if self.use_source_clock else completed
         retry_at = self.policy.retry_at(inverter.reading_cycle, after_attempt, inverter.retry_count) if error else None
+        exhausted = bool(error and retry_at is None)
         next_at = retry_at or next_cycle(inverter.reading_cycle, after_attempt)
         cycle = inverter.reading_cycle if retry_at else next_at
-        with transaction.atomic():
+        with self._writes, transaction.atomic():
             updated = Inverter.objects.filter(pk=inverter.pk, reading_due=due).update(
-                reading_cycle=cycle, reading_due=next_at,
+                reading_cycle=cycle,
+                reading_due=next_at,
                 retry_count=inverter.retry_count + 1 if retry_at else 0,
+                offline=exhausted or bool(error and inverter.offline),
             )
             if not updated:
                 return
             if not error:
-                Reading.objects.create(inverter=inverter, scheduled_at=due, collected_at=now,
-                                       value=value, completed_at=completed)
-            Attempt.objects.create(inverter=inverter, phase="leitura", status="falha" if error else "ok",
-                                   scheduled_at=due, next_at=next_at, detail=error[:240])
+                Reading.objects.create(
+                    inverter=inverter,
+                    scheduled_at=due,
+                    collected_at=now.replace(microsecond=0),
+                    completed_at=completed,
+                    **values,
+                )
+            Attempt.objects.create(
+                inverter=inverter,
+                phase="leitura",
+                status="falha" if error else "ok",
+                scheduled_at=due,
+                next_at=next_at,
+                detail=error[:240],
+                exhausted=exhausted,
+            )
 
     def collect_events(self, inverter, now):
         due = inverter.event_due
@@ -135,11 +171,18 @@ class Collector:
             except SourceError as error:
                 attempts.append(("eventos", "falha", str(error)))
         next_at = next_cycle(due, now if self.use_source_clock else timezone.now())
-        with transaction.atomic():
+        with self._writes, transaction.atomic():
             if not Inverter.objects.filter(pk=inverter.pk, event_due=due).update(event_due=next_at):
                 return
-            for event in events:
-                Event.objects.get_or_create(inverter=inverter, **event)
+            for event in sorted(events, key=lambda item: item["occurred_at"]):
+                occurrence = event["occurred_at"]
+                duplicate = Event.objects.filter(
+                    inverter=inverter, kind=event["kind"], description=event["description"],
+                    occurred_at__gt=occurrence - EVENT_DEDUP_WINDOW,
+                    occurred_at__lt=occurrence + EVENT_DEDUP_WINDOW,
+                ).exists()
+                if not duplicate:
+                    Event.objects.create(inverter=inverter, **event)
             for phase, status, detail in attempts:
                 Attempt.objects.create(inverter=inverter, phase=phase, status=status,
                                        scheduled_at=due, next_at=next_at, detail=detail[:240])
@@ -149,13 +192,15 @@ class Collector:
         events, errors = [], []
         for item in payload:
             try:
-                kind, description = item["kind"], item["description"]
-                if not isinstance(kind, str) or not kind.strip() or len(kind) > 100:
+                kind, description, severity = item["kind"], item["description"], item["severity"]
+                if kind not in Event.Kind.values:
                     raise ValueError("Tipo de evento inválido.")
+                if severity not in Event.Severity.values:
+                    raise ValueError("Nível de severidade inválido.")
                 if not isinstance(description, str) or not description.strip() or len(description) > 500:
                     raise ValueError("Descrição de evento inválida.")
                 events.append({"occurred_at": aware_datetime(item["occurred_at"]), "kind": kind,
-                               "description": description})
+                               "description": description, "severity": severity})
             except (KeyError, TypeError, ValueError) as error:
                 errors.append(str(error))
         return events, errors

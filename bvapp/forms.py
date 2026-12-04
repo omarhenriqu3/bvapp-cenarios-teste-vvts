@@ -1,4 +1,6 @@
 from django import forms
+from pypdf import PdfReader
+from pypdf.errors import PyPdfError
 
 from bvapp.models import Invoice
 from bvapp.rules import parse_period, validate_nonnegative
@@ -9,6 +11,12 @@ class InvoiceForm(forms.ModelForm):
         label="Mês/ano", max_length=7,
         widget=forms.TextInput(attrs={"placeholder": "AAAA-MM"}),
         error_messages={"required": "Campo obrigatório."},
+    )
+
+    pdf_file = forms.FileField(
+        label="PDF da fatura (opcional)",
+        required=False,
+        widget=forms.FileInput(attrs={"accept": ".pdf,application/pdf"}),
     )
 
     class Meta:
@@ -36,6 +44,19 @@ class InvoiceForm(forms.ModelForm):
             return parse_period(self.cleaned_data["period"])
         except ValueError as error:
             raise forms.ValidationError(str(error)) from error
+
+    def clean_pdf_file(self):
+        attachment = self.cleaned_data["pdf_file"]
+        if not attachment:
+            return None
+        if not attachment.name.lower().endswith(".pdf"):
+            raise forms.ValidationError("Anexe um PDF válido.")
+        try:
+            PdfReader(attachment, strict=True)
+        except (PyPdfError, OSError, ValueError, OverflowError, RecursionError) as error:
+            raise forms.ValidationError("Anexe um PDF válido.") from error
+        attachment.seek(0)
+        return attachment
 
     def clean(self):
         data = super().clean()

@@ -1,0 +1,31 @@
+{% extends "bvapp/base.html" %}
+{% block title %}Dashboard · BVapp{% endblock %}
+{% block content %}
+<h1>Situação dos inversores</h1>
+<form method="get" class="filter">
+  <div><label for="id_inverter">Identificador do inversor</label>
+  <input id="id_inverter" name="inverter" value="{{ code }}" placeholder="INV-01"></div>
+  <button id="filtrar" type="submit">Filtrar</button>
+</form>
+<div class="card table-wrap">
+  <table id="registros">
+    <thead><tr>
+      <th scope="col">Inversor</th><th scope="col">Usina</th><th scope="col">Situação</th><th scope="col">Falhas</th>
+    </tr></thead>
+    <tbody>
+      {% for inverter in inverters %}
+      <tr>
+        <td>{{ inverter.code }}</td><td>{{ inverter.plant }}</td>
+        {% if not inverter.active %}<td>Inativo</td>
+        {% elif inverter.offline %}<td data-status="offline">Offline</td>
+        {% else %}<td>Ativo</td>{% endif %}
+        <td>{% if inverter.had_exhausted_failure %}
+          <a href="{% url 'events' %}?inverter={{ inverter.code|urlencode }}">Consultar falha de coleta</a>
+        {% else %}—{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if not inverters %}<p class="muted">Nenhum inversor encontrado.</p>{% endif %}
+</div>
+{% endblock %}

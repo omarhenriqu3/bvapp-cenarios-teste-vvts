@@ -1,7 +1,7 @@
 """Regras do domínio usadas pelo coletor e pela injeção mensal."""
 import re
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date, timedelta, timezone
 from decimal import Decimal
 
 TREASURER = "Tesoureiro"
@@ -10,6 +10,13 @@ OPERATOR = "Operador de Usina"
 TECHNICIAN = "Técnico de Manutenção"
 
 COLLECTION_INTERVAL = timedelta(minutes=15)
+COLLECTION_TIMEOUT_SECONDS = 30
+COLLECTION_TIMEZONE = timezone(timedelta(hours=-3))
+EVENT_DEDUP_WINDOW = timedelta(minutes=1)
+
+
+def measurement_timestamp(value):
+    return value.astimezone(COLLECTION_TIMEZONE).isoformat(timespec="seconds")
 
 
 def may_write_invoice(roles):

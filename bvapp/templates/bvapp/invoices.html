@@ -18,6 +18,7 @@
       <th scope="col">Usina</th><th scope="col">Mês/ano</th>
       <th scope="col">Injetada (kWh)</th><th scope="col">Consumida (kWh)</th>
       <th scope="col">Créditos (kWh)</th><th scope="col">Valor (R$)</th>
+      <th scope="col">Comprovante</th>
       {% if may_write or may_delete %}<th scope="col">Ações</th>{% endif %}
     </tr></thead>
     <tbody>
@@ -26,6 +27,7 @@
         <td>{{ invoice.plant }}</td><td>{{ invoice.period|date:'Y-m' }}</td>
         <td>{{ invoice.injected|unlocalize }}</td><td>{{ invoice.consumed|unlocalize }}</td>
         <td>{{ invoice.credits|unlocalize }}</td><td>{{ invoice.amount|unlocalize }}</td>
+        <td>{% if invoice.has_pdf %}<a href="{% url 'invoice_pdf' invoice.pk %}">Baixar PDF</a>{% else %}—{% endif %}</td>
         {% if may_write or may_delete %}<td>
           {% if may_write %}<a data-action="editar" href="{% url 'invoice_edit' invoice.pk %}">Editar</a>{% endif %}
           {% if may_delete %}<a data-action="excluir" href="{% url 'invoice_delete' invoice.pk %}">Excluir</a>{% endif %}

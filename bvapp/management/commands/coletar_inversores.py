@@ -5,7 +5,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import OperationalError, close_old_connections
 
 from bvapp.collector import Collector, InverterSource, SourceError
-from bvapp.rules import CollectionPolicy
+from bvapp.rules import COLLECTION_TIMEOUT_SECONDS, CollectionPolicy
 
 
 class Command(BaseCommand):
@@ -19,7 +19,7 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         try:
             policy = CollectionPolicy(
-                timeout=float(os.getenv("BVAPP_SOURCE_TIMEOUT", "2")),
+                timeout=float(os.getenv("BVAPP_SOURCE_TIMEOUT", str(COLLECTION_TIMEOUT_SECONDS))),
                 retry_interval=int(os.getenv("BVAPP_RETRY_INTERVAL", "60")),
                 retries=int(os.getenv("BVAPP_RETRIES", "2")),
             )

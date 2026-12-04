@@ -147,7 +147,6 @@ class TelemetryActions(BrowserActions):
             "plant": plant,
             "mode": "online",
             "active": True,
-            "value": str(self.fake.random_int(50, 2000)),
             "power": str(self.fake.random_int(5, 49)),
             "energy": str(self.fake.random_int(50, 2000)),
             "events": [],

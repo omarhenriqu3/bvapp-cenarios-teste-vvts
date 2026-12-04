@@ -2,7 +2,7 @@
 {% block title %}{{ title }} · BVapp{% endblock %}
 {% block content %}
 <h1>{{ title }}</h1>
-<form method="post" class="card narrow" novalidate>
+<form id="form-fatura" method="post" enctype="multipart/form-data" class="card narrow" novalidate>
   {% csrf_token %}
   {{ form.as_p }}
   <div class="actions"><button id="salvar" type="submit">Salvar</button>
