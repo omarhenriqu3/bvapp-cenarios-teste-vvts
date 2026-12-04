@@ -88,3 +88,4 @@ class Attempt(models.Model):
     next_at = models.DateTimeField(null=True, blank=True)
     detail = models.CharField(max_length=240, blank=True)
     exhausted = models.BooleanField(default=False)
+    recorded_at = models.DateTimeField(null=True, blank=True)

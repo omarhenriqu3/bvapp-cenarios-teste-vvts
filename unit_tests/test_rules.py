@@ -5,7 +5,7 @@ from decimal import Decimal
 
 from bvapp.rules import (
     MANAGER, OPERATOR, TECHNICIAN, TREASURER, CollectionPolicy,
-    may_delete_invoice, may_write_invoice, next_cycle, parse_period, validate_nonnegative,
+    may_delete_invoice, may_write_invoice, measurement_timestamp, next_cycle, parse_period, validate_nonnegative,
 )
 
 CYCLE = datetime(2026, 3, 1, 13, tzinfo=timezone.utc)
@@ -44,6 +44,10 @@ class InvoiceRulesTest(unittest.TestCase):
 
 
 class CollectionRulesTest(unittest.TestCase):
+    def test_measurement_timestamp_uses_fixed_offset_and_whole_second(self):
+        utc_time = datetime(2026, 3, 1, 1, 2, 3, 456789, tzinfo=timezone.utc)
+        self.assertEqual(measurement_timestamp(utc_time), "2026-02-28T22:02:03-03:00")
+
     def test_next_cycle_is_fifteen_minutes_after_reference(self):
         self.assertEqual(next_cycle(CYCLE, CYCLE), CYCLE + timedelta(minutes=15))
 

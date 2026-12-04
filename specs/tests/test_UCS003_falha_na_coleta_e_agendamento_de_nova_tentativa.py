@@ -47,6 +47,7 @@ ROUTES = {
 }
 
 LOCATORS = {
+    "failure_reason": (By.CSS_SELECTOR, "[data-failure-reason]"),
     "dashboard_status": (By.CSS_SELECTOR, "[data-status='offline']"),
     "table": (By.ID, "registros"),
     "filter_inverter": (By.ID, "id_inverter"),
@@ -122,6 +123,7 @@ class UC003FunctionalTest(TelemetryActions, unittest.TestCase):
                 self._avancar_relogio(inverter, seconds=delay)
         self._registros("dashboard", inverter)
         self._message("dashboard_status", "Offline")
+        self._message("failure_reason", "timeout")
         self._registros("eventos", inverter)
         attempts = self._aguardar_registros("attempts", 2)
         self.assertTrue(any(row[:3] == [inverter["code"], "leitura", "falha"] for row in attempts))

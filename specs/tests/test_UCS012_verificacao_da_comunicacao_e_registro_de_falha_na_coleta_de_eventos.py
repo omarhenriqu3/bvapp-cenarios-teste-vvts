@@ -121,6 +121,7 @@ class UC012FunctionalTest(TelemetryActions, unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0][:4], [inverter["code"], "sondagem", "falha", inverter["now"]])
         self.assertTrue(rows[0][5].strip())
+        self.assertEqual(rows[0][6], inverter["now"])
         self.assertEqual(self.driver.find_elements(*LOCATORS["events"]), [])
 
     @unittest.skip("D13: timeout normativo em aberto.")

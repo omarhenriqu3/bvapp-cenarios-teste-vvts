@@ -3,7 +3,7 @@ from io import BytesIO
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import IntegrityError, transaction
-from django.db.models import Exists, OuterRef, Q
+from django.db.models import Exists, OuterRef, Q, Subquery
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -129,9 +129,9 @@ def invoice_pdf(request, pk):
 
 def dashboard(request):
     code = request.GET.get("inverter", "").strip()
-    failures = Attempt.objects.filter(inverter_id=OuterRef("pk"), exhausted=True)
+    failures = Attempt.objects.filter(inverter_id=OuterRef("pk"), exhausted=True).order_by("-pk")
     inverters = Inverter.objects.select_related("plant").annotate(
-        had_exhausted_failure=Exists(failures),
+        last_failure=Subquery(failures.values("detail")[:1]),
     ).order_by("code")
     if code:
         inverters = inverters.filter(code=code)
@@ -198,7 +198,8 @@ def render_telemetry(request, *, code, title, headers, rows, phases, include_exh
         "rows": rows,
         "attempts": [
             (attempt.inverter.code, attempt.phase, attempt.status, attempt.scheduled_at.isoformat(),
-             attempt.next_at.isoformat() if attempt.next_at else "", attempt.detail)
+             attempt.next_at.isoformat() if attempt.next_at else "", attempt.detail,
+             (attempt.recorded_at or attempt.scheduled_at).isoformat())
             for attempt in attempts
         ],
         "code": code,

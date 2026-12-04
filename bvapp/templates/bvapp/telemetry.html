@@ -22,7 +22,7 @@
   <table id="tentativas">
     <thead><tr>
       <th scope="col">Inversor</th><th scope="col">Etapa</th><th scope="col">Resultado</th>
-      <th scope="col">Agendado para</th><th scope="col">Próxima execução</th><th scope="col">Detalhe</th>
+      <th scope="col">Agendado para</th><th scope="col">Próxima execução</th><th scope="col">Detalhe</th><th scope="col">Registrado em</th>
     </tr></thead>
     <tbody>
       {% for row in attempts %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}

@@ -19,7 +19,8 @@
         {% if not inverter.active %}<td>Inativo</td>
         {% elif inverter.offline %}<td data-status="offline">Offline</td>
         {% else %}<td>Ativo</td>{% endif %}
-        <td>{% if inverter.had_exhausted_failure %}
+        <td>{% if inverter.last_failure %}
+          <span data-failure-reason>{{ inverter.last_failure }}</span>
           <a href="{% url 'events' %}?inverter={{ inverter.code|urlencode }}">Consultar falha de coleta</a>
         {% else %}—{% endif %}</td>
       </tr>

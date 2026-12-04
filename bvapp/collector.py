@@ -148,44 +148,63 @@ class Collector:
                 next_at=next_at,
                 detail=error[:240],
                 exhausted=exhausted,
+                recorded_at=after_attempt,
             )
 
     def collect_events(self, inverter, now):
         due = inverter.event_due
-        attempts = []
-        events = []
-        try:
-            response = self.source.call(inverter.code, "probe")
-            if not isinstance(response, dict) or response.get("online") is not True:
-                raise SourceError("Comunicação indisponível.")
-            attempts.append(("sondagem", "ok", ""))
-        except SourceError as error:
-            attempts.append(("sondagem", "falha", str(error)))
-        if attempts[-1][1] == "ok":
-            try:
-                payload = self.source.call(inverter.code, "events")
-                if not isinstance(payload, list):
-                    raise SourceError("Lista de eventos inválida.")
-                events, errors = self.process_events_payload(payload)
-                attempts.append(("eventos", "falha" if errors else "ok", "; ".join(errors)))
-            except SourceError as error:
-                attempts.append(("eventos", "falha", str(error)))
-        next_at = next_cycle(due, now if self.use_source_clock else timezone.now())
+        attempts, events = self.fetch_events(inverter.code, now)
+        next_at = next_cycle(due, attempts[-1][3])
         with self._writes, transaction.atomic():
             if not Inverter.objects.filter(pk=inverter.pk, event_due=due).update(event_due=next_at):
                 return
             for event in sorted(events, key=lambda item: item["occurred_at"]):
-                occurrence = event["occurred_at"]
-                duplicate = Event.objects.filter(
-                    inverter=inverter, kind=event["kind"], description=event["description"],
-                    occurred_at__gt=occurrence - EVENT_DEDUP_WINDOW,
-                    occurred_at__lt=occurrence + EVENT_DEDUP_WINDOW,
-                ).exists()
-                if not duplicate:
-                    Event.objects.create(inverter=inverter, **event)
-            for phase, status, detail in attempts:
-                Attempt.objects.create(inverter=inverter, phase=phase, status=status,
-                                       scheduled_at=due, next_at=next_at, detail=detail[:240])
+                self.persist_occurrence(inverter, event)
+            for phase, status, detail, recorded_at in attempts:
+                Attempt.objects.create(
+                    inverter=inverter,
+                    phase=phase,
+                    status=status,
+                    scheduled_at=due,
+                    next_at=next_at,
+                    detail=detail[:240],
+                    recorded_at=recorded_at,
+                )
+
+    def fetch_events(self, code, now):
+        # Em produção registra a hora da resposta; no Selenium usa o relógio da fonte.
+        def recorded_at():
+            return now if self.use_source_clock else timezone.now()
+
+        try:
+            response = self.source.call(code, "probe")
+            if not isinstance(response, dict) or response.get("online") is not True:
+                raise SourceError("Comunicação indisponível.")
+        except SourceError as error:
+            return [("sondagem", "falha", str(error), recorded_at())], []
+
+        probe = ("sondagem", "ok", "", recorded_at())
+        try:
+            payload = self.source.call(code, "events")
+            if not isinstance(payload, list):
+                raise SourceError("Lista de eventos inválida.")
+        except SourceError as error:
+            return [probe, ("eventos", "falha", str(error), recorded_at())], []
+
+        events, errors = self.process_events_payload(payload)
+        attempt = ("eventos", "falha" if errors else "ok", "; ".join(errors), recorded_at())
+        return [probe, attempt], events
+
+    @staticmethod
+    def persist_occurrence(inverter, event):
+        occurrence = event["occurred_at"]
+        duplicate = Event.objects.filter(
+            inverter=inverter, kind=event["kind"], description=event["description"],
+            occurred_at__gt=occurrence - EVENT_DEDUP_WINDOW,
+            occurred_at__lt=occurrence + EVENT_DEDUP_WINDOW,
+        ).exists()
+        if not duplicate:
+            Event.objects.create(inverter=inverter, **event)
 
     @staticmethod
     def process_events_payload(payload):
