@@ -1,0 +1,27 @@
+Commit sob teste: 7b8bd1ef0b56c9ba2da76c2ac244c28f7f25fe5e
+$ uv run python -m unittest discover -s unit_tests -v
+test_concurrent_duplicate_creates_one_record (test_invoice_store.InvoiceStoreTest.test_concurrent_duplicate_creates_one_record) ... ok
+test_create_and_reopen_store (test_invoice_store.InvoiceStoreTest.test_create_and_reopen_store) ... ok
+test_delete_hides_record_and_keeps_unique_key (test_invoice_store.InvoiceStoreTest.test_delete_hides_record_and_keeps_unique_key) ... ok
+test_invalid_json_is_preserved_on_attempted_write (test_invoice_store.InvoiceStoreTest.test_invalid_json_is_preserved_on_attempted_write) ... ok
+test_query_filters_by_period (test_invoice_store.InvoiceStoreTest.test_query_filters_by_period) ... ok
+test_update_preserves_existing_pdf (test_invoice_store.InvoiceStoreTest.test_update_preserves_existing_pdf) ... ok
+test_invalid_policy_is_rejected (test_rules.CollectionRulesTest.test_invalid_policy_is_rejected) ... ok
+test_late_polling_keeps_the_original_cycle_alignment (test_rules.CollectionRulesTest.test_late_polling_keeps_the_original_cycle_alignment) ... ok
+test_measurement_timestamp_uses_fixed_offset_and_whole_second (test_rules.CollectionRulesTest.test_measurement_timestamp_uses_fixed_offset_and_whole_second) ... ok
+test_next_cycle_is_fifteen_minutes_after_reference (test_rules.CollectionRulesTest.test_next_cycle_is_fifteen_minutes_after_reference) ... ok
+test_retry_limit_and_overlap (test_rules.CollectionRulesTest.test_retry_limit_and_overlap) ... ok
+test_retry_uses_configured_delay (test_rules.CollectionRulesTest.test_retry_uses_configured_delay) ... ok
+test_only_manager_can_delete_an_invoice (test_rules.InvoiceRulesTest.test_only_manager_can_delete_an_invoice) ... ok
+test_only_treasurer_can_write_an_invoice (test_rules.InvoiceRulesTest.test_only_treasurer_can_write_an_invoice) ... ok
+test_parse_period_rejects_invalid_formats_and_months (test_rules.InvoiceRulesTest.test_parse_period_rejects_invalid_formats_and_months) ... ok
+test_parse_period_uses_first_day (test_rules.InvoiceRulesTest.test_parse_period_uses_first_day) ... ok
+test_reject_negative_and_nonfinite_amounts (test_rules.InvoiceRulesTest.test_reject_negative_and_nonfinite_amounts) ... ok
+test_validate_zero_and_positive_amounts (test_rules.InvoiceRulesTest.test_validate_zero_and_positive_amounts) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.057s
+
+OK
+
+Código de saída: 0
