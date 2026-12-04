@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 
 from selenium import webdriver
-from selenium.common.exceptions import StaleElementReferenceException, TimeoutException
+from selenium.common.exceptions import StaleElementReferenceException, TimeoutException, WebDriverException
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import Select
 
@@ -33,14 +33,29 @@ def create_driver(browser, headless):
 
 
 class BrowserActions:
+    def _wait_for_dom(self, condition, *, timeout=None, message=""):
+        def during_navigation(driver):
+            try:
+                return condition(driver)
+            except StaleElementReferenceException:
+                return False
+            except WebDriverException as error:
+                # O ChromeDriver também pode reportar a troca do documento via CDP.
+                if "Node with given id does not belong to the document" in (error.msg or ""):
+                    return False
+                raise
+
+        wait = self.wait if timeout is None else type(self.wait)(self.driver, timeout)
+        return wait.until(during_navigation, message)
+
     def _find(self, key):
         try:
-            return self.wait.until(EC.visibility_of_element_located(self.locators[key]))
+            return self._wait_for_dom(EC.visibility_of_element_located(self.locators[key]))
         except TimeoutException:
             self.fail(f"Elemento {key!r} ausente em {self.driver.current_url} — {self.driver.title}")
 
     def _click(self, key):
-        self.wait.until(EC.element_to_be_clickable(self.locators[key])).click()
+        self._wait_for_dom(EC.element_to_be_clickable(self.locators[key])).click()
 
     def _fill_text(self, key, value):
         element = self._find(key)
@@ -55,20 +70,25 @@ class BrowserActions:
         self.driver.get(self.routes[name])
 
     def _aplicar_filtro(self, field, value):
-        table = self._find("table")
+        initial_url = self.driver.current_url
         self._fill_text(field, value)
         self._click("filter")
-        self.wait.until(EC.staleness_of(table))
+        self.wait.until(EC.url_changes(initial_url))
         self._find("table")
 
     def _message(self, key, expected):
-        self.assertIn(expected, self._find(key).text)
+        self._wait_for_dom(
+            EC.text_to_be_present_in_element(self.locators[key], expected),
+            message=f"Mensagem esperada em {key!r}: {expected!r}",
+        )
 
     def _login(self, username):
         self._visit("login")
         self._fill_text("username", username)
         self._fill_text("password", DEMO_PASSWORD)
+        login_url = self.driver.current_url
         self._click("login")
+        self.wait.until(EC.url_changes(login_url))
         self._message("user", username)
 
 
@@ -162,11 +182,6 @@ class TelemetryActions(BrowserActions):
             driver.refresh()
             return False
 
-        def rows_after_navigation(driver):
-            try:
-                return expected_rows(driver)
-            except StaleElementReferenceException:
-                return False
-
-        wait = self.wait if timeout is None else type(self.wait)(self.driver, timeout)
-        return wait.until(rows_after_navigation, f"{minimum} linha(s) esperada(s) em {table}")
+        return self._wait_for_dom(
+            expected_rows, timeout=timeout, message=f"{minimum} linha(s) esperada(s) em {table}",
+        )
