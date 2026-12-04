@@ -69,6 +69,7 @@ LOCATORS = {
     "edit": (By.CSS_SELECTOR, "[data-action='editar']"),
     "delete": (By.CSS_SELECTOR, "[data-action='excluir']"),
     "confirm": (By.ID, "confirmar"),
+    "deletion_reason": (By.ID, "id_reason"),
 }
 
 
@@ -114,6 +115,7 @@ class UC006FunctionalTest(InvoiceActions, unittest.TestCase):
         self._login("gestor")
         row = self._verificar_fatura(data)
         row.find_element(*LOCATORS["delete"]).click()
+        self._fill_text("deletion_reason", self.fake.sentence())
         self._click("confirm")
         self._message("success", "Fatura excluída")
         self.assertEqual(self._linhas_periodo(data["period"]), [])

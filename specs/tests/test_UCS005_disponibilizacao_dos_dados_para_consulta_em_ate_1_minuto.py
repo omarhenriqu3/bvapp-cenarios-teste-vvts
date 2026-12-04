@@ -40,11 +40,16 @@ HEADLESS = os.getenv("SELENIUM_HEADLESS", "true").lower() in ("1", "true", "yes"
 WAIT_TIMEOUT = int(os.getenv("SELENIUM_TIMEOUT", "10"))
 
 ROUTES = {
+    "login": f"{BASE_URL}/entrar/",
     "medicoes": f"{BASE_URL}/medicoes/",
     "eventos": f"{BASE_URL}/eventos/",
 }
 
 LOCATORS = {
+    "username": (By.ID, "id_username"),
+    "password": (By.ID, "id_password"),
+    "login": (By.ID, "entrar"),
+    "user": (By.ID, "usuario-atual"),
     "table": (By.ID, "registros"),
     "filter_inverter": (By.ID, "id_inverter"),
     "filter": (By.ID, "filtrar"),
@@ -81,6 +86,7 @@ class UC005FunctionalTest(TelemetryActions, unittest.TestCase):
 
     def _verificar_prazo(self):
         inverter = self._gerar_inversor()
+        self._login("operador")
         self._publicar_fonte(inverter)
         self._registros("medicoes", inverter)
         row, = self._aguardar_registros("readings", 1, timeout=60)
