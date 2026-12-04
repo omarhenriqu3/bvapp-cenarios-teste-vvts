@@ -2,6 +2,7 @@
 import json
 import os
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
 from urllib.request import Request, urlopen
 from uuid import uuid4
 
@@ -72,13 +73,20 @@ class BrowserActions:
 
 
 class InvoiceActions(BrowserActions):
+    _periodos_gerados = set()
+
     def _gerar_fatura(self):
-        # Período reservado ao caso em uma base dedicada aos testes.
+        # Reserva períodos distintos na mesma execução, inclusive com semente fixa.
+        while True:
+            period = self.fake.date_between_dates(
+                date_start=datetime(2000, 1, 1), date_end=datetime(2099, 12, 1)
+            ).strftime("%Y-%m")
+            if period not in self._periodos_gerados:
+                self._periodos_gerados.add(period)
+                break
         return {
             "plant": "Solar Alfa",
-            "period": self.fake.date_between_dates(
-                date_start=datetime(2000, 1, 1), date_end=datetime(2099, 12, 1)
-            ).strftime("%Y-%m"),
+            "period": period,
             "injected": str(self.fake.random_int(800, 1800)),
             "consumed": str(self.fake.random_int(300, 600)),
             "credits": str(self.fake.random_int(100, 250)),
@@ -106,7 +114,7 @@ class InvoiceActions(BrowserActions):
         self.assertEqual(len(rows), 1)
         cells = [cell.text for cell in rows[0].find_elements(*self.locators["cells"])]
         self.assertEqual(cells[:6], [
-            data["plant"], data["period"], *(f"{float(data[k]):.2f}" for k in
+            data["plant"], data["period"], *(f"{Decimal(data[k]):.2f}" for k in
                                               ("injected", "consumed", "credits", "amount")),
         ])
         return rows[0]

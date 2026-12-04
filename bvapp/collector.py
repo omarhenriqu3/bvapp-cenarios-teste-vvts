@@ -1,5 +1,6 @@
 """Integração HTTP com a fonte de inversores e persistência das coletas."""
 import json
+import logging
 from datetime import datetime, timezone as utc_timezone
 from decimal import Decimal, InvalidOperation
 from urllib.error import URLError
@@ -11,6 +12,8 @@ from django.utils import timezone
 
 from bvapp.models import Attempt, Event, Inverter, Plant, Reading
 from bvapp.rules import next_cycle
+
+logger = logging.getLogger(__name__)
 
 
 class SourceError(Exception):
@@ -51,8 +54,7 @@ class Collector:
                 self.process_inverter(info)
             except (KeyError, TypeError, ValueError) as error:
                 # Um item de inventário malformado não impede os demais.
-                import logging
-                logging.getLogger(__name__).warning("Inversor ignorado: %s", error)
+                logger.warning("Inversor ignorado: %s", error)
 
     def process_inverter(self, info):
         code = info["code"]
@@ -128,7 +130,7 @@ class Collector:
                 payload = self.source.call(inverter.code, "events")
                 if not isinstance(payload, list):
                     raise SourceError("Lista de eventos inválida.")
-                errors = self.process_events_payload(payload, events)
+                events, errors = self.process_events_payload(payload)
                 attempts.append(("eventos", "falha" if errors else "ok", "; ".join(errors)))
             except SourceError as error:
                 attempts.append(("eventos", "falha", str(error)))
@@ -143,8 +145,8 @@ class Collector:
                                        scheduled_at=due, next_at=next_at, detail=detail[:240])
 
     @staticmethod
-    def process_events_payload(payload, events):
-        errors = []
+    def process_events_payload(payload):
+        events, errors = [], []
         for item in payload:
             try:
                 kind, description = item["kind"], item["description"]
@@ -156,7 +158,7 @@ class Collector:
                                "description": description})
             except (KeyError, TypeError, ValueError) as error:
                 errors.append(str(error))
-        return errors
+        return events, errors
 
 
 def aware_datetime(value):

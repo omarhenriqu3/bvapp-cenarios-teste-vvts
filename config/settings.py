@@ -15,6 +15,7 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
+    "django.contrib.staticfiles",
     "bvapp",
 ]
 MIDDLEWARE = [
@@ -46,3 +47,5 @@ TIME_ZONE = "America/Sao_Paulo"
 USE_TZ = True
 LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "invoices"
+
+STATIC_URL = "/static/"
