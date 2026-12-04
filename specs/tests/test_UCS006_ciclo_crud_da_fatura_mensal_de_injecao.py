@@ -24,13 +24,14 @@ Autor: Omar Henrique
 
 import os
 import unittest
+from decimal import Decimal
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import monotonic
 
 from faker import Faker
 from selenium.webdriver.common.by import By
-from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support.ui import Select, WebDriverWait
 
 from specs.tests.support import InvoiceActions, create_driver
 
@@ -139,6 +140,21 @@ class UC006FunctionalTest(InvoiceActions, unittest.TestCase):
         self._find("table")
         self.assertTrue(any(row.get_dom_attribute("data-period") == data["period"]
                             for row in self.driver.find_elements(*LOCATORS["rows"])))
+
+    def test_a1_preencher_exemplo_de_fatura(self):
+        """Abre o cadastro com um exemplo editável e um período livre, sem salvar a ficha."""
+        self._login("tesoureiro")
+        self._visit("cadastrar")
+        first_period = self._find("period").get_property("value")
+        self.assertRegex(first_period, r"^[0-9]{4}-[0-9]{2}$")
+        self.assertIn("Solar Alfa", Select(self._find("plant")).first_selected_option.text)
+        self.assertEqual(Decimal(self._find("injected").get_property("value")), Decimal("950"))
+        self.assertEqual(self._linhas_periodo(first_period), [])
+        self._visit("cadastrar")
+        self._click("save")
+        self._message("success", "Fatura cadastrada")
+        self._visit("cadastrar")
+        self.assertNotEqual(self._find("period").get_property("value"), first_period)
 
     def test_a1_campos_e_unidades(self):
         """Salva zero e centavos nos campos obrigatórios sem exigir anexo."""

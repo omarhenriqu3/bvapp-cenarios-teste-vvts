@@ -121,13 +121,24 @@ class UC001FunctionalTest(TelemetryActions, unittest.TestCase):
         """Verifica 15 minutos entre as coletas sem ação de coleta na interface."""
         self._verificar_ciclos_automaticos()
 
-    @unittest.skip("D01: critério de classificação de ativo em aberto.")
     def test_a1_inversor_sem_classificacao(self):
-        """D01: critério de classificação de ativo em aberto."""
+        """Só coleta quando o inventário confirma que o inversor está ativo."""
+        inverter = self._gerar_inversor(active=None)
+        control = self._gerar_inversor("INV-CONTROLE")
+        self._publicar_fonte(inverter, control)
+        self._registros("medicoes", control)
+        self._aguardar_registros("readings", 1)
+        self._registros("medicoes", inverter)
+        self.assertEqual(self.driver.find_elements(*LOCATORS["attempts"]), [])
+        self.assertEqual(self.driver.find_elements(*LOCATORS["readings"]), [])
 
-    @unittest.skip("D01: comportamento do ciclo global em aberto.")
     def test_a2_nenhum_inversor_ativo(self):
-        """D01: comportamento do ciclo global em aberto."""
+        """Um inversor inativo permanece sem leituras e sem tentativas."""
+        inverter = self._gerar_inversor(active=False)
+        self._publicar_fonte(inverter)
+        self._registros("medicoes", inverter)
+        self.assertEqual(self.driver.find_elements(*LOCATORS["attempts"]), [])
+        self.assertEqual(self.driver.find_elements(*LOCATORS["readings"]), [])
 
 
 if __name__ == "__main__":

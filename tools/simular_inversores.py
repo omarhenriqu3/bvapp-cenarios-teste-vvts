@@ -45,12 +45,17 @@ class InverterHandler(BaseHTTPRequestHandler):
             return self.send_json({"error": "Inversor desconhecido"}, 404)
         operation = parts[2]
         if operation == "probe":
+            if source["mode"] == "probe_timeout":
+                return self.send_json({"error": "Tempo limite da comunicação"}, 504)
             online = source["mode"] != "offline"
             return self.send_json({"online": online}, 200 if online else 503)
         if operation == "reading":
             if source["mode"] in ("offline", "timeout"):
                 return self.send_json({"error": source["mode"]}, 504)
-            return self.send_json({field: source[field] for field in ("power", "energy")})
+            reading = {field: source[field] for field in ("power", "energy")}
+            if "reading_code" in source:
+                reading["code"] = source["reading_code"]
+            return self.send_json(reading)
         if operation == "events":
             if source["mode"] in ("offline", "event_failure"):
                 return self.send_json({"error": "Falha de comunicação"}, 503)

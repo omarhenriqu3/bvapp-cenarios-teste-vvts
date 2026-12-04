@@ -105,9 +105,21 @@ class UC003FunctionalTest(TelemetryActions, unittest.TestCase):
         """Compara o reagendamento com o intervalo parametrizado do ambiente didático."""
         self._verificar_falha_e_retentativa()
 
-    @unittest.skip("D03: texto da RF-4.1.03 não fornecido.")
     def test_a1_rf_nao_disponivel(self):
-        """D03: texto da RF-4.1.03 não fornecido."""
+        """Confere a política configurável adotada para a demonstração."""
+        inverter = self._gerar_inversor(mode="timeout")
+        self._publicar_fonte(inverter)
+        delay = int(os.getenv("BVAPP_RETRY_INTERVAL", "60"))
+        retries = int(os.getenv("BVAPP_RETRIES", "2"))
+        initial = datetime.fromisoformat(inverter["now"])
+        for index in range(retries + 1):
+            self._registros("medicoes", inverter)
+            rows = self._aguardar_registros("attempts", index + 1)
+            self.assertEqual(rows[index][2], "falha")
+            self.assertEqual(datetime.fromisoformat(rows[index][3]), initial + timedelta(seconds=index * delay))
+            if index < retries:
+                self._avancar_relogio(inverter, seconds=delay)
+        self.assertEqual(len(rows), retries + 1)
 
     def test_a2_tentativas_esgotadas(self):
         """Mostra o inversor offline e a falha de coleta nas duas consultas."""

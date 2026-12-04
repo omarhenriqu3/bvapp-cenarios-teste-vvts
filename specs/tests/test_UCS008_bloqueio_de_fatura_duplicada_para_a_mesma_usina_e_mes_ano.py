@@ -45,6 +45,10 @@ ROUTES = {
 }
 
 LOCATORS = {
+    "edit": (By.CSS_SELECTOR, "[data-action='editar']"),
+    "delete": (By.CSS_SELECTOR, "[data-action='excluir']"),
+    "confirm": (By.ID, "confirmar"),
+    "deletion_reason": (By.ID, "id_reason"),
     "username": (By.ID, "id_username"),
     "password": (By.ID, "id_password"),
     "login": (By.ID, "entrar"),
@@ -116,13 +120,36 @@ class UC008FunctionalTest(InvoiceActions, unittest.TestCase):
         """Confere que mudar os valores não contorna a unicidade por usina e período."""
         self._verificar_duplicidade()
 
-    @unittest.skip("D08: efeito da exclusão lógica na unicidade em aberto.")
     def test_a2_fatura_excluida_logicamente(self):
-        """D08: efeito da exclusão lógica na unicidade em aberto."""
+        """A exclusão retira a fatura do histórico e conserva a chave de unicidade."""
+        data = self._gerar_fatura()
+        self._login("tesoureiro")
+        self._cadastrar(data)
+        self._message("success", "Fatura cadastrada")
+        self._login("gestor")
+        row = self._verificar_fatura(data)
+        row.find_element(*LOCATORS["delete"]).click()
+        self._fill_text("deletion_reason", "Exclusão de exemplo")
+        self._click("confirm")
+        self._message("success", "Fatura excluída")
+        self.assertEqual(self._linhas_periodo(data["period"]), [])
+        self._login("tesoureiro")
+        self._cadastrar(data)
+        self._message("error", "Já existe uma fatura")
 
-    @unittest.skip("D08: significado do status substituída em aberto.")
     def test_a3_fatura_substituida(self):
-        """D08: significado do status substituída em aberto."""
+        """Uma correção altera o registro existente e conserva um único item no histórico."""
+        data = self._gerar_fatura()
+        self._login("tesoureiro")
+        self._cadastrar(data)
+        self._message("success", "Fatura cadastrada")
+        row = self._verificar_fatura(data)
+        row.find_element(*LOCATORS["edit"]).click()
+        data["amount"] = str(int(data["amount"]) + 10)
+        self._fill_text("amount", data["amount"])
+        self._click("save")
+        self._message("success", "Fatura atualizada")
+        self._verificar_fatura(data)
 
 
 if __name__ == "__main__":

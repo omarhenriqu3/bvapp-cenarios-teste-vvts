@@ -102,9 +102,15 @@ class UC002FunctionalTest(TelemetryActions, unittest.TestCase):
         """Confere que o valor coletado continua disponível em nova requisição."""
         self._consultar_leitura_persistida()
 
-    @unittest.skip("D02: resposta a uma associação inconclusiva em aberto.")
     def test_a1_associacao_indefinida(self):
-        """D02: resposta a uma associação inconclusiva em aberto."""
+        """Rejeita uma leitura que a fonte identifica como sendo de outro inversor."""
+        inverter = self._gerar_inversor(reading_code="INV-DIFERENTE")
+        self._publicar_fonte(inverter)
+        self._registros("medicoes", inverter)
+        attempt, = self._aguardar_registros("attempts", 1)
+        self.assertEqual(attempt[:3], [inverter["code"], "leitura", "falha"])
+        self.assertIn("outro inversor", attempt[5])
+        self.assertEqual(self.driver.find_elements(*LOCATORS["readings"]), [])
 
     def test_a2_precisao_timestamp(self):
         """Exibe a hora de coleta em UTC-03:00 com precisão de um segundo."""
@@ -114,9 +120,15 @@ class UC002FunctionalTest(TelemetryActions, unittest.TestCase):
         reading, = self._aguardar_registros("readings", 1)
         self.assertEqual(reading[2], "2026-03-01T10:00:00-03:00")
 
-    @unittest.skip("D06: escopo da análise em aberto.")
     def test_a3_analise(self):
-        """D06: escopo da análise em aberto."""
+        """Consulta leituras pela identificação do inversor, separadas por usina."""
+        alfa = self._gerar_inversor()
+        beta = self._gerar_inversor("INV-03", "Solar Beta")
+        self._publicar_fonte(alfa, beta)
+        for inverter in (alfa, beta):
+            self._registros("medicoes", inverter)
+            reading, = self._aguardar_registros("readings", 1)
+            self.assertEqual(reading[:2], [inverter["code"], inverter["plant"]])
 
 
 if __name__ == "__main__":

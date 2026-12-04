@@ -99,13 +99,29 @@ class UC004FunctionalTest(TelemetryActions, unittest.TestCase):
         """Confere que a falha registrada para um inversor não afeta o outro."""
         self._verificar_continuidade()
 
-    @unittest.skip("D05: classificação oficial em aberto.")
     def test_a1_indisponibilidade_indefinida(self):
-        """D05: classificação oficial em aberto."""
+        """Considera a indisponibilidade uma falha de resposta da fonte."""
+        inverter = self._gerar_inversor(mode="offline")
+        self._publicar_fonte(inverter)
+        self._registros("medicoes", inverter)
+        attempt, = self._aguardar_registros("attempts", 1)
+        self.assertEqual(attempt[:3], [inverter["code"], "leitura", "falha"])
+        self.assertIn("offline", attempt[5])
+        self.assertEqual(self.driver.find_elements(*LOCATORS["readings"]), [])
 
-    @unittest.skip("D05: resultado do cenário adicional em aberto.")
     def test_a2_varios_indisponiveis(self):
-        """D05: resultado do cenário adicional em aberto."""
+        """Duas falhas de comunicação não impedem a leitura de um terceiro inversor."""
+        first = self._gerar_inversor(mode="offline")
+        second = self._gerar_inversor("INV-02", mode="timeout")
+        healthy = self._gerar_inversor("INV-03", "Solar Beta")
+        self._publicar_fonte(first, second, healthy)
+        for inverter in (first, second):
+            self._registros("medicoes", inverter)
+            attempt, = self._aguardar_registros("attempts", 1)
+            self.assertEqual(attempt[2], "falha")
+        self._registros("medicoes", healthy)
+        reading, = self._aguardar_registros("readings", 1)
+        self.assertEqual(reading[:2], [healthy["code"], healthy["plant"]])
 
 
 if __name__ == "__main__":

@@ -107,9 +107,17 @@ class UC010FunctionalTest(TelemetryActions, unittest.TestCase):
         """Confere a persistência do evento em nova consulta à aplicação."""
         self._verificar_evento()
 
-    @unittest.skip("D11: tratamento de evento incompleto em aberto.")
     def test_a1_dados_incompletos(self):
-        """D11: tratamento de evento incompleto em aberto."""
+        """Uma ocorrência incompleta gera diagnóstico, sem entrar na listagem."""
+        inverter = self._gerar_inversor()
+        inverter["events"] = [{"occurred_at": REFERENCE.isoformat(), "kind": "aviso",
+                               "description": "Sem severidade"}]
+        self._publicar_fonte(inverter)
+        self._registros("eventos", inverter)
+        attempts = self._aguardar_registros("attempts", 2)
+        self.assertEqual(attempts[-1][1:3], ["eventos", "falha"])
+        self.assertTrue(attempts[-1][5].strip())
+        self.assertEqual(self.driver.find_elements(*LOCATORS["events"]), [])
 
     def test_a2_severidade(self):
         """Exibe a severidade e o tipo informados pela fonte."""
@@ -125,9 +133,18 @@ class UC010FunctionalTest(TelemetryActions, unittest.TestCase):
         self.assertEqual({(row[3], row[-1]) for row in rows},
                          {("Alarme", "Alerta"), ("Aviso", "Informação"), ("Falha", "Crítico")})
 
-    @unittest.skip("D14: relação normativa entre CAs em aberto.")
     def test_a3_sobreposicao_dos_criterios(self):
-        """D14: relação normativa entre CAs em aberto."""
+        """Captura e persistência mantêm uma ocorrência após duas coletas do mesmo feed."""
+        inverter = self._gerar_inversor()
+        inverter["events"] = [{"occurred_at": REFERENCE.isoformat(), "kind": "aviso",
+                               "description": "Inversor iniciado", "severity": "Informação"}]
+        self._publicar_fonte(inverter)
+        self._registros("eventos", inverter)
+        first = self._aguardar_registros("events", 1)
+        self._avancar_relogio(inverter, seconds=15 * 60)
+        self._registros("eventos", inverter)
+        self._aguardar_registros("attempts", 4)
+        self.assertEqual(self._aguardar_registros("events", 1), first)
 
 
 if __name__ == "__main__":

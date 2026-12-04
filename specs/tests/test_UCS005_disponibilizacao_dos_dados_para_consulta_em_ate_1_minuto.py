@@ -46,6 +46,7 @@ ROUTES = {
 }
 
 LOCATORS = {
+    "empty": (By.ID, "sem-registros"),
     "username": (By.ID, "id_username"),
     "password": (By.ID, "id_password"),
     "login": (By.ID, "entrar"),
@@ -110,9 +111,19 @@ class UC005FunctionalTest(TelemetryActions, unittest.TestCase):
         """Calcula o tempo entre a conclusão registrada e a disponibilidade observada."""
         self._verificar_prazo()
 
-    @unittest.skip("UC005 A2: resultado anterior à conclusão em aberto.")
     def test_a2_consultar_antes_da_conclusao(self):
-        """UC005 A2: resultado anterior à conclusão em aberto."""
+        """Antes da primeira coleta bem-sucedida, a consulta fica vazia."""
+        inverter = self._gerar_inversor(mode="timeout")
+        self._login("operador")
+        self._publicar_fonte(inverter)
+        self._registros("medicoes", inverter)
+        self._aguardar_registros("attempts", 1)
+        self.assertEqual(self.driver.find_elements(*LOCATORS["readings"]), [])
+        self._message("empty", "Nenhum registro encontrado")
+        self._avancar_relogio(inverter, seconds=int(os.getenv("BVAPP_RETRY_INTERVAL", "60")), mode="online")
+        self._registros("medicoes", inverter)
+        reading, = self._aguardar_registros("readings", 1)
+        self.assertEqual(reading[0], inverter["code"])
 
 
 if __name__ == "__main__":

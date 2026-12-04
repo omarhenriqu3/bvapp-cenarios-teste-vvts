@@ -124,9 +124,18 @@ class UC012FunctionalTest(TelemetryActions, unittest.TestCase):
         self.assertEqual(rows[0][6], inverter["now"])
         self.assertEqual(self.driver.find_elements(*LOCATORS["events"]), [])
 
-    @unittest.skip("D13: timeout normativo em aberto.")
     def test_a3_timeout_da_comunicacao(self):
-        """D13: timeout normativo em aberto."""
+        """Registra o timeout da sondagem e adia a coleta para o próximo ciclo."""
+        inverter = self._gerar_inversor("INV-03", mode="probe_timeout")
+        self._publicar_fonte(inverter)
+        self._registros("eventos", inverter)
+        attempt, = self._aguardar_registros("attempts", 1)
+        self.assertEqual(attempt[1:3], ["sondagem", "falha"])
+        self.assertIn("Tempo limite", attempt[5])
+        self._avancar_relogio(inverter, seconds=15 * 60, mode="online")
+        self._registros("eventos", inverter)
+        attempts = self._aguardar_registros("attempts", 3)
+        self.assertEqual([row[1:3] for row in attempts[1:]], [["sondagem", "ok"], ["eventos", "ok"]])
 
 
 if __name__ == "__main__":
