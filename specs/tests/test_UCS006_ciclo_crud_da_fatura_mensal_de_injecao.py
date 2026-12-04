@@ -22,6 +22,7 @@ Resultado esperado (resumo):
 Autor: Omar Henrique
 """
 
+import json
 import os
 import unittest
 from decimal import Decimal
@@ -99,6 +100,22 @@ class UC006FunctionalTest(InvoiceActions, unittest.TestCase):
     def tearDown(self) -> None:
         self.driver.quit()
 
+    def _verificar_arquivo_fatura(self, data, *, excluida=False):
+        path = os.getenv("BVAPP_INVOICE_FILE")
+        if not path:
+            return
+        file = Path(path)
+        self.assertTrue(file.is_file(), "A interface deve persistir o CRUD em faturas.json.")
+        with file.open(encoding="utf-8") as stream:
+            records = json.load(stream)
+        matching = [item for item in records if item["plant"] == data["plant"]
+                    and item["period"] == f'{data["period"]}-01']
+        self.assertEqual(len(matching), 1)
+        record = matching[0]
+        for field in ("injected", "consumed", "credits", "amount"):
+            self.assertEqual(Decimal(record[field]), Decimal(data[field]))
+        self.assertEqual(bool(record["deleted_at"]), excluida)
+
     def test_fp_cadastrar_consultar_editar_excluir_fatura(self):
         """Executa cadastro, consulta, atualização e exclusão lógica com os perfis prescritos."""
         data = self._gerar_fatura()
@@ -106,6 +123,7 @@ class UC006FunctionalTest(InvoiceActions, unittest.TestCase):
         self._cadastrar(data)
         self._message("success", "Fatura cadastrada")
         row = self._verificar_fatura(data)
+        self._verificar_arquivo_fatura(data)
 
         row.find_element(*LOCATORS["edit"]).click()
         data["injected"] = str(int(data["injected"]) + 50)
@@ -113,6 +131,7 @@ class UC006FunctionalTest(InvoiceActions, unittest.TestCase):
         self._click("save")
         self._message("success", "Fatura atualizada")
         self._verificar_fatura(data)
+        self._verificar_arquivo_fatura(data)
 
         self._login("gestor")
         row = self._verificar_fatura(data)
@@ -121,6 +140,7 @@ class UC006FunctionalTest(InvoiceActions, unittest.TestCase):
         self._click("confirm")
         self._message("success", "Fatura excluída")
         self.assertEqual(self._linhas_periodo(data["period"]), [])
+        self._verificar_arquivo_fatura(data, excluida=True)
 
     def test_rn1_salvar_fatura(self):
         """Salva todos os dados da fatura informados pelo Tesoureiro."""

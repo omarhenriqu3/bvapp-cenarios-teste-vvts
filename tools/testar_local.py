@@ -57,6 +57,7 @@ def main():
         logs = {}
         env.update(
             BVAPP_DATABASE=str(Path(temp) / "test.sqlite3"),
+            BVAPP_INVOICE_FILE=str(Path(temp) / "faturas.json"),
             BVAPP_SECRET_KEY=uuid4().hex,
             BVAPP_DEMO_PASSWORD=uuid4().hex,
             BVAPP_SIMULATOR_URL=simulator_url,
