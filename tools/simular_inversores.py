@@ -2,6 +2,7 @@
 import argparse
 import json
 from copy import deepcopy
+from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock
 
@@ -65,7 +66,21 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--demo", action="store_true", help="Oferece três inversores de demonstração.")
     options = parser.parse_args()
+    if options.demo:
+        now = datetime.now(timezone.utc).isoformat()
+        for code, plant, active, value in (
+            ("INV-01", "Solar Alfa", True, "1225"),
+            ("INV-02", "Solar Alfa", True, "1080"),
+            ("INV-03", "Solar Beta", False, "750"),
+        ):
+            INVERTERS[code] = {
+                "code": code, "plant": plant, "active": active, "now": None, "value": value,
+                "mode": "online", "events": [
+                    {"occurred_at": now, "kind": "Operação", "description": "Inversor iniciado."},
+                ],
+            }
     with ThreadingHTTPServer(("127.0.0.1", options.port), InverterHandler) as server:
         server.verbose = options.verbose
         server.serve_forever()

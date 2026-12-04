@@ -1,0 +1,7 @@
+{% extends "bvapp/base.html" %}
+{% block title %}Acesso restrito · BVapp{% endblock %}
+{% block content %}
+<h1 id="acesso-negado">Acesso restrito</h1>
+<p>Seu perfil não tem permissão para esta operação.</p>
+<a href="{% url 'invoices' %}">Voltar ao histórico</a>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "bvapp/base.html" %}
+{% block title %}Excluir fatura · BVapp{% endblock %}
+{% block content %}
+<h1>Excluir fatura</h1>
+<form method="post" class="card narrow">
+  {% csrf_token %}
+  <p>{{ invoice.plant }} — {{ invoice.period|date:'Y-m' }}</p>
+  {{ form.as_p }}
+  <div class="actions"><button id="confirmar" type="submit" class="danger">Confirmar exclusão</button>
+  <a href="{% url 'invoices' %}">Cancelar</a></div>
+</form>
+{% endblock %}
